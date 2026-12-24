@@ -1,0 +1,6 @@
+{
+  "name": "Little Steps, Big Learning",
+  "description": "A cheerful bilingual (Hindi and English) kids learning portal with fairy stories, interactive study cards, animated mini-videos, quizzes, and a parent zone.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

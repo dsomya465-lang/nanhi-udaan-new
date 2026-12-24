@@ -1,0 +1,2344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nanhi Udaan · Little Steps — Kids Stories, Study, Mantras &amp; Screen Writing</title>
+  <meta name="description" content="A colorful bilingual (Hindi and English) kids learning app with A-Z, complete Hindi Varnamala, 1-100 counting, 8 GK categories, fairy stories, devotional mantras, animated videos, quizzes, and a magic screen writing slate." />
+  <meta property="og:title" content="Nanhi Udaan · Little Steps" />
+  <meta property="og:description" content="Bilingual Hindi & English learning app for kids with Pari Fairy & Spider Hero." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — Girl (Purple-Pink Fairy) & Boy (Blue-Red Spider Hero)
+       ===================================================================== */
+    :root {
+      --bg-canvas: #fcf9ff;
+      --bg-surface: #ffffff;
+      --bg-soft: #f5eeff;
+      --bg-accent-soft: #fff0f6;
+      --border-hairline: rgba(109, 40, 217, 0.12);
+      --border-strong: rgba(109, 40, 217, 0.24);
+
+      --ink-primary: #2e1547;
+      --ink-secondary: #583c74;
+      --ink-muted: #72588c;
+
+      --accent-1: #7c3aed;
+      --accent-1-dark: #6d28d9;
+      --accent-2: #ec4899;
+      --accent-2-dark: #db2777;
+      --hero-sky-a: #efe1ff;
+      --hero-sky-b: #f9dcf5;
+      --hero-sky-c: #ffe4ee;
+
+      --ok: #059669;
+      --err: #dc2626;
+      --gold: #d97706;
+
+      --shadow-soft: 0 12px 30px -14px rgba(91, 33, 182, 0.18);
+      --shadow-hover: 0 18px 36px -12px rgba(91, 33, 182, 0.26);
+      --r-xl: 28px;
+      --r-lg: 20px;
+      --r-md: 14px;
+      --font-display: 'Fredoka', 'Noto Sans Devanagari', sans-serif;
+      --font-body: 'Nunito', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    body[data-kid-mode="boy"] {
+      --bg-canvas: #f6faff;
+      --bg-soft: #e8f1ff;
+      --bg-accent-soft: #fff1f2;
+      --border-hairline: rgba(37, 99, 235, 0.14);
+      --border-strong: rgba(37, 99, 235, 0.28);
+
+      --ink-primary: #172554;
+      --ink-secondary: #334155;
+      --ink-muted: #4b5d7b;
+
+      --accent-1: #2563eb;
+      --accent-1-dark: #1d4ed8;
+      --accent-2: #ef4444;
+      --accent-2-dark: #dc2626;
+      --hero-sky-a: #dbeafe;
+      --hero-sky-b: #ede9fe;
+      --hero-sky-c: #ffe4e6;
+      --shadow-soft: 0 12px 30px -14px rgba(29, 78, 216, 0.2);
+      --shadow-hover: 0 18px 36px -12px rgba(29, 78, 216, 0.28);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid var(--accent-1);
+      outline-offset: 2px;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 22px; }
+
+    /* =====================================================================
+       TOP HEADER — Single Line 3-Zone Bar
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 66px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-mascots { display: inline-flex; align-items: center; }
+    .brand-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #fff;
+      background: #fff;
+      box-shadow: 0 3px 10px rgba(91, 33, 182, 0.22);
+      flex-shrink: 0;
+    }
+    .brand-avatar.spider { margin-left: -10px; }
+    .brand-avatar img, .brand-avatar svg { width: 100%; height: 100%; object-fit: cover; }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .main-nav { display: flex; align-items: center; gap: 22px; }
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      padding: 6px 2px;
+      position: relative;
+      transition: color 160ms ease;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 2.5px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+    .nav-link:hover { color: var(--accent-1-dark); }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    .lang-toggle {
+      display: inline-flex;
+      padding: 3px;
+      background: #fff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(91, 33, 182, 0.08);
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      padding: 6px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-radius: 999px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      min-height: 32px;
+      transition: background 160ms ease, color 160ms ease;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--accent-1-dark), var(--accent-2-dark));
+      color: #fff;
+    }
+
+    /* =====================================================================
+       HERO SECTION — Dreamy Sky + Attached Fairy / Matching Spider-Hero
+       ===================================================================== */
+    .hero-wrapper {
+      position: relative;
+      background: linear-gradient(135deg, var(--hero-sky-a) 0%, var(--hero-sky-b) 52%, var(--hero-sky-c) 100%);
+      overflow: hidden;
+      padding: 40px 0 74px;
+    }
+    .hero-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 12% 20%, rgba(255,255,255,0.72) 0 18px, transparent 19px),
+        radial-gradient(circle at 86% 18%, rgba(255,255,255,0.65) 0 12px, transparent 13px),
+        radial-gradient(circle at 46% 14%, rgba(255,255,255,0.5) 0 6px, transparent 7px),
+        radial-gradient(circle at 72% 82%, rgba(255,255,255,0.55) 0 10px, transparent 11px);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 40px;
+    }
+    .hero-kicker {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--accent-1-dark);
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.5vw, 3.7rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      margin-bottom: 14px;
+    }
+    .hero-title .accent {
+      background: linear-gradient(120deg, var(--accent-1-dark), var(--accent-2-dark));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-subtitle {
+      font-size: 1.04rem;
+      color: var(--ink-secondary);
+      max-width: 54ch;
+      margin-bottom: 20px;
+    }
+
+    /* Girl / Boy Switcher */
+    .kid-mode-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px;
+      margin-bottom: 20px;
+      background: rgba(255,255,255,0.92);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+    }
+    .kid-mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px 7px 7px;
+      min-height: 44px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+    .kid-mode-btn.active.girl {
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      color: #fff;
+      box-shadow: 0 8px 18px -6px rgba(219, 39, 119, 0.45);
+    }
+    .kid-mode-btn.active.boy {
+      background: linear-gradient(135deg, #2563eb, #dc2626);
+      color: #fff;
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.45);
+    }
+    .kid-mode-avatar {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #fff;
+      border: 2px solid #fff;
+      flex-shrink: 0;
+    }
+    .kid-mode-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .btn-primary, .btn-secondary, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.98rem;
+      padding: 12px 24px;
+      min-height: 46px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-1-dark), var(--accent-2-dark));
+      color: #fff;
+      box-shadow: 0 10px 24px -8px rgba(109, 40, 217, 0.45);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--accent-1-dark);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-secondary:hover { transform: translateY(-2px); background: var(--bg-soft); }
+    .btn-ghost {
+      background: var(--bg-soft);
+      color: var(--accent-1-dark);
+      padding: 9px 16px;
+      min-height: 40px;
+      font-size: 0.9rem;
+    }
+    .btn-ghost:hover { filter: brightness(0.96); }
+
+    /* Hero Progress Ribbon with Pari & Spider Mascot Badge */
+    .hero-progress-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 440px;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(255,255,255,0.96);
+      border-radius: 18px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow-soft);
+    }
+    .hero-progress-meta { flex: 1; min-width: 0; }
+    .hero-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .mascot-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14);
+      overflow: visible;
+    }
+    .mascot-fill {
+      height: 100%;
+      width: 8%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      transition: width 300ms ease;
+    }
+    .mascot-runner {
+      position: absolute;
+      top: 50%;
+      left: 8%;
+      width: 24px;
+      height: 24px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      overflow: hidden;
+      background: #fff;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      transition: left 300ms ease;
+    }
+    .mascot-runner img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Hero Visual Card */
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
+    .hero-art-frame {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 4 / 3;
+      border-radius: 38px;
+      overflow: hidden;
+      background: #fff;
+      border: 7px solid rgba(255,255,255,0.96);
+      box-shadow: 0 28px 56px -18px rgba(109, 40, 217, 0.34);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatSoft 5s ease-in-out infinite;
+    }
+    body[data-kid-mode="boy"] .hero-art-frame {
+      box-shadow: 0 28px 56px -18px rgba(37, 99, 235, 0.32);
+    }
+    .hero-art-frame img { width: 100%; height: 100%; object-fit: contain; border-radius: 26px; }
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .hero-cloud-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 48px; display: block; pointer-events: none; }
+
+    /* =====================================================================
+       QUICK NAVIGATION STRIP — 6 Worlds
+       ===================================================================== */
+    .worlds-section { margin-top: -20px; position: relative; z-index: 2; padding-bottom: 32px; }
+    .worlds-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .world-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-lg);
+      padding: 16px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    .world-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--border-strong); }
+    .world-emoji {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.75rem;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+    .world-emoji img { width: 100%; height: 100%; object-fit: cover; }
+    .world-title { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--ink-primary); }
+    .world-meta { font-size: 0.76rem; font-weight: 700; color: var(--accent-1-dark); }
+
+    /* =====================================================================
+       SHARED SECTIONS & TABS
+       ===================================================================== */
+    .section { padding: 52px 0; }
+    .section.tinted {
+      background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-accent-soft) 100%);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .section.devotional {
+      background: linear-gradient(180deg, #fff8eb 0%, #fff1e6 55%, #fef6ff 100%);
+      border-top: 1px solid rgba(217, 119, 6, 0.2);
+      border-bottom: 1px solid rgba(217, 119, 6, 0.2);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .section-title-group { display: flex; align-items: center; gap: 14px; }
+    .section-badge-icon {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+      background: #fff;
+      box-shadow: 0 8px 18px -8px rgba(91, 33, 182, 0.26);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.65rem;
+    }
+    .section-badge-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .section-heading { font-family: var(--font-display); font-size: clamp(1.55rem, 2.6vw, 2.1rem); font-weight: 700; line-height: 1.15; }
+    .section-sub { font-size: 0.94rem; color: var(--ink-muted); margin-top: 3px; }
+
+    .tab-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      background: rgba(124, 58, 237, 0.08);
+      border-radius: 16px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      border-radius: 12px;
+      white-space: nowrap;
+      min-height: 38px;
+      transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--accent-1-dark);
+      box-shadow: 0 4px 12px rgba(91, 33, 182, 0.14);
+    }
+
+    .sub-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .sub-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #fff;
+      border: 1.5px solid var(--border-hairline);
+      color: var(--ink-secondary);
+      min-height: 36px;
+      transition: all 150ms ease;
+    }
+    .sub-chip.active {
+      background: linear-gradient(135deg, var(--accent-1-dark), var(--accent-2-dark));
+      border-color: transparent;
+      color: #fff;
+    }
+
+    /* =====================================================================
+       STUDY BOARD (A-Z, Varnamala, 1-100 Counting, 8 GK Categories)
+       ===================================================================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 14px;
+    }
+    .flash-card {
+      background: #fff;
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--r-md);
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 5px;
+      min-height: 146px;
+      box-shadow: 0 6px 16px -12px rgba(91, 33, 182, 0.16);
+      transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+    }
+    .flash-card:hover { transform: translateY(-3px); border-color: var(--accent-1); }
+    .flash-card.active { background: var(--bg-soft); border-color: var(--accent-1); transform: scale(1.02); }
+    .flash-card.learned { border-color: rgba(5, 150, 105, 0.45); background: #f2fdf8; }
+    .flash-symbol { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1.1; color: var(--accent-1-dark); }
+    .flash-art { font-size: 2.15rem; line-height: 1.1; }
+    .flash-swatch { width: 46px; height: 46px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,0.14); }
+    .flash-word { font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; color: var(--ink-primary); }
+    .flash-meaning { font-size: 0.84rem; font-weight: 700; color: var(--accent-2-dark); }
+    .count-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; max-width: 96px; margin-top: 2px; }
+    .count-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); }
+
+    .flash-detail-bar {
+      margin-top: 20px;
+      background: #fff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--r-lg);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: var(--shadow-soft);
+    }
+    .flash-detail-left { display: flex; align-items: center; gap: 16px; }
+    .flash-detail-badge {
+      width: 66px; height: 66px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--hero-sky-a), var(--hero-sky-c));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 2rem; font-weight: 700;
+      color: var(--accent-1-dark); flex-shrink: 0;
+    }
+    .flash-detail-title { font-family: var(--font-display); font-size: 1.26rem; font-weight: 700; color: var(--ink-primary); }
+    .flash-detail-desc { font-size: 0.94rem; color: var(--ink-secondary); }
+
+    /* =====================================================================
+       MAGIC SCREEN WRITING SLATE (Canvas Tracing + Free Draw)
+       ===================================================================== */
+    .slate-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .slate-card {
+      background: #fff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--r-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .slate-canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px dashed rgba(109, 40, 217, 0.28);
+      background: #fffdf9;
+    }
+    #writingCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .slate-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .swatch-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ink-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      transition: transform 140ms ease;
+    }
+    .ink-btn.active { transform: scale(1.18); box-shadow: 0 0 0 3px var(--ink-primary); }
+    .slate-side {
+      background: #fff;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .trace-preview-box {
+      background: linear-gradient(135deg, var(--hero-sky-a), var(--hero-sky-c));
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+    }
+    .trace-big { font-family: var(--font-display); font-size: 3.4rem; font-weight: 700; line-height: 1.05; color: var(--accent-1-dark); }
+    .trace-sub { font-size: 0.94rem; font-weight: 700; color: var(--ink-secondary); margin-top: 4px; }
+    .trace-picker {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 180px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .trace-key {
+      padding: 7px 4px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--ink-primary);
+    }
+    .trace-key.active { background: var(--accent-1-dark); color: #fff; }
+
+    /* =====================================================================
+       DEVOTIONAL MANTRAS SECTION (भगवान के मंत्र)
+       ===================================================================== */
+    .mantras-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .mantra-card {
+      background: #ffffff;
+      border: 1px solid rgba(217, 119, 6, 0.24);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      box-shadow: 0 14px 30px -16px rgba(180, 83, 9, 0.22);
+      display: flex;
+      flex-direction: column;
+    }
+    .mantra-art { aspect-ratio: 4 / 3; overflow: hidden; background: #fff3db; }
+    .mantra-art img { width: 100%; height: 100%; object-fit: cover; }
+    .mantra-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .mantra-deity { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: #7c2d12; }
+    .mantra-sanskrit {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      font-weight: 600;
+      color: #451a03;
+      background: #fffbeb;
+      border: 1px solid rgba(217, 119, 6, 0.2);
+      border-radius: 14px;
+      padding: 12px 14px;
+      white-space: pre-line;
+    }
+    .mantra-meaning { font-size: 0.88rem; color: #78350f; line-height: 1.5; }
+    .mantra-actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; padding-top: 6px; }
+    .btn-saffron {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; min-height: 42px;
+      border-radius: 999px;
+      font-family: var(--font-display); font-weight: 600; font-size: 0.92rem;
+      background: linear-gradient(135deg, #d97706, #ea580c);
+      color: #fff;
+      box-shadow: 0 8px 18px -8px rgba(217, 119, 6, 0.55);
+    }
+
+    /* =====================================================================
+       STORIES, VIDEOS & QUIZ
+       ===================================================================== */
+    .stories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .story-card {
+      background: #fff; border: 1px solid var(--border-hairline); border-radius: var(--r-lg);
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-soft);
+      text-align: left; transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+    .story-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .story-cover { aspect-ratio: 4 / 3; overflow: hidden; background: #fff; }
+    .story-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .story-body { padding: 16px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .story-meta { font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); }
+    .story-title { font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; color: var(--ink-primary); }
+    .story-excerpt { font-size: 0.86rem; color: var(--ink-secondary); }
+    .story-footer { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; color: var(--accent-1-dark); }
+    .story-done { color: var(--ok); }
+
+    .video-layout { display: grid; grid-template-columns: 1.4fr 0.9fr; gap: 22px; }
+    .video-stage-card { background: #fff; border: 1px solid var(--border-hairline); border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; }
+    .video-screen { aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; color: #fff; text-align: center; }
+    .video-scene-visual { width: 160px; height: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .video-screen.playing .video-scene-visual { animation: videoBounce 2s ease-in-out infinite; }
+    @keyframes videoBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.04); } }
+    .video-subtitle-bar { background: rgba(20, 10, 40, 0.72); border-radius: 14px; padding: 10px 16px; max-width: 92%; font-family: var(--font-display); font-size: 1.1rem; }
+    .video-controls { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--border-hairline); }
+    .scene-dots { display: flex; gap: 6px; }
+    .scene-dot { width: 26px; height: 8px; border-radius: 999px; background: rgba(124,58,237,0.16); }
+    .scene-dot.active { background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); }
+    .video-playlist { display: flex; flex-direction: column; gap: 12px; }
+    .episode-btn { background: #fff; border: 1.5px solid var(--border-hairline); border-radius: var(--r-lg); padding: 14px; display: flex; align-items: center; gap: 12px; text-align: left; box-shadow: var(--shadow-soft); }
+    .episode-btn.active { border-color: var(--accent-1); background: var(--bg-soft); }
+    .episode-thumb { width: 58px; height: 58px; border-radius: 14px; overflow: hidden; flex-shrink: 0; background: #fff; }
+    .episode-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .quiz-shell {
+      background: #fff; border: 1px solid var(--border-hairline); border-radius: var(--r-xl);
+      padding: 28px; box-shadow: var(--shadow-soft);
+      display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 28px; align-items: center;
+    }
+    .quiz-buddy-panel { background: linear-gradient(160deg, var(--hero-sky-a), var(--hero-sky-c)); border-radius: var(--r-lg); padding: 22px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .quiz-buddy-img { width: 124px; height: 124px; border-radius: 26px; overflow: hidden; border: 4px solid #fff; background: #fff; padding: 6px; box-shadow: var(--shadow-soft); }
+    .quiz-buddy-img img { width: 100%; height: 100%; object-fit: contain; }
+    .quiz-question { font-family: var(--font-display); font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 700; margin-bottom: 18px; }
+    .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+    .quiz-opt {
+      padding: 15px 14px; border-radius: var(--r-md); background: var(--bg-canvas); border: 1.5px solid var(--border-strong);
+      font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; min-height: 54px;
+      transition: transform 140ms ease, background 140ms ease;
+    }
+    .quiz-opt:hover:not(:disabled) { transform: translateY(-2px); background: var(--bg-soft); }
+    .quiz-opt.correct { background: #ecfdf5; border-color: var(--ok); color: #065f46; }
+    .quiz-opt.wrong { background: #fef2f2; border-color: var(--err); color: #991b1b; }
+
+    /* =====================================================================
+       ADSTERRA AD SLOTS
+       ===================================================================== */
+    .ad-slot { width: 100%; display: flex; justify-content: center; align-items: center; padding: 14px 0; overflow: hidden; }
+    .ad-slot-inner { display: flex; justify-content: center; align-items: center; border-radius: 12px; overflow: hidden; }
+    .ad-slot-banner { min-width: 320px; min-height: 50px; }
+    .ad-slot-box { min-width: 300px; min-height: 250px; }
+
+    /* =====================================================================
+       FOOTER & MODALS (Including Cute Reward Popup!)
+       ===================================================================== */
+    .site-footer { background: #26123f; color: #f3e8ff; padding: 34px 0; margin-top: 18px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.9rem; font-weight: 600; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(34, 12, 58, 0.58); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto;
+      background: #fff; border-radius: var(--r-xl); padding: 26px;
+      box-shadow: 0 30px 60px -20px rgba(34, 12, 58, 0.45);
+    }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .modal-title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; }
+    .modal-close { width: 38px; height: 38px; border-radius: 50%; background: var(--bg-soft); font-size: 1.3rem; font-weight: 700; }
+    .reader-art { aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: #fff; margin-bottom: 16px; }
+    .reader-art img { width: 100%; height: 100%; object-fit: cover; }
+    .reader-text { font-size: 1.15rem; line-height: 1.7; margin-bottom: 12px; }
+    .reader-moral { background: var(--bg-soft); border-radius: var(--r-md); padding: 12px 16px; font-weight: 700; color: var(--accent-1-dark); margin-bottom: 16px; }
+    .reader-controls { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .stat-tile { background: var(--bg-soft); border-radius: var(--r-md); padding: 12px; text-align: center; }
+    .stat-val { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; color: var(--accent-1-dark); font-variant-numeric: tabular-nums; }
+    .stat-lbl { font-size: 0.76rem; color: var(--ink-secondary); }
+    .parent-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--border-hairline); }
+    .gate-input { width: 100px; padding: 10px; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; text-align: center; border: 2px solid var(--border-strong); border-radius: 12px; }
+
+    /* Reward Popup Card */
+    .reward-card { max-width: 390px; text-align: center; padding: 28px 24px; }
+    .reward-mascots { display: flex; justify-content: center; gap: 14px; margin-bottom: 14px; }
+    .reward-img { width: 88px; height: 88px; border-radius: 22px; background: #fff; border: 3px solid var(--border-strong); overflow: hidden; padding: 4px; box-shadow: var(--shadow-soft); }
+    .reward-img img { width: 100%; height: 100%; object-fit: contain; }
+    .reward-stars { font-family: var(--font-display); font-size: 1.85rem; font-weight: 700; color: var(--gold); margin: 8px 0; }
+
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: var(--ink-primary); color: #fff; padding: 11px 20px; border-radius: 999px;
+      font-family: var(--font-display); font-size: 0.94rem; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: transform 220ms ease, opacity 220ms ease; z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1040px) {
+      .hero-grid, .slate-grid, .video-layout, .quiz-shell { grid-template-columns: 1fr; }
+      .hero-grid { text-align: center; }
+      .hero-subtitle, .hero-progress-strip { margin-left: auto; margin-right: auto; }
+      .hero-actions, .kid-mode-switch { justify-content: center; }
+      .worlds-grid { grid-template-columns: repeat(3, 1fr); }
+      .stories-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .main-nav { display: none; }
+      .header-inner { height: 60px; }
+      .worlds-grid { grid-template-columns: repeat(2, 1fr); }
+      .stories-grid, .quiz-options, .stats-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .cards-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+      .mantras-grid { grid-template-columns: 1fr; }
+      .container { padding: 0 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body data-kid-mode="girl">
+  <!-- =====================================================================
+       HEADER — Pari & Spider-Hero Badges | Nav | English / हिंदी
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Nanhi Udaan Home">
+        <span class="brand-mascots" aria-hidden="true">
+          <span class="brand-avatar"><img src="/assets/aistudio/fairy_6bc25dc3.jpg" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=window.SVG_PARI" /></span>
+          <span class="brand-avatar spider"><img src="/src/assets/images/boy_spider_cloud_read_1798104543401.jpg" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=window.SVG_SPIDER" /></span>
+        </span>
+        <span class="brand-title" data-i18n="brand">Nanhi Udaan</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main Menu">
+        <a href="#study" class="nav-link" data-i18n="navStudy">Study</a>
+        <a href="#writing" class="nav-link" data-i18n="navWrite">Write</a>
+        <a href="#mantras" class="nav-link" data-i18n="navMantras">Mantras</a>
+        <a href="#stories" class="nav-link" data-i18n="navStories">Stories</a>
+        <a href="#quiz" class="nav-link" data-i18n="navQuiz">Quiz</a>
+      </nav>
+
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" id="btnLangEn" onclick="setLanguage('en')">English</button>
+        <button type="button" class="lang-btn" id="btnLangHi" onclick="setLanguage('hi')">हिंदी</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =====================================================================
+         HERO — Girl (Pari Fairy) / Boy (Spider-Hero) Cloud Reading Theme
+         ===================================================================== -->
+    <section class="hero-wrapper">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker" data-i18n="heroKicker">Welcome, little learners!</p>
+          <h1 class="hero-title" id="heroTitle">Little Steps,<br /><span class="accent">Big Learning</span></h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Learn complete A to Z, Hindi Varnamala, 1–100 counting, 8 GK worlds, screen writing, peaceful mantras, stories, videos &amp; fun quizzes.
+          </p>
+
+          <div class="kid-mode-switch" role="group" aria-label="Choose buddy">
+            <button type="button" class="kid-mode-btn girl active" id="btnModeGirl" onclick="setKidMode('girl')">
+              <span class="kid-mode-avatar"><img src="/assets/aistudio/fairy_6bc25dc3.jpg" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=window.SVG_PARI" /></span>
+              <span data-i18n="modeGirl">Girl · Pari</span>
+            </button>
+            <button type="button" class="kid-mode-btn boy" id="btnModeBoy" onclick="setKidMode('boy')">
+              <span class="kid-mode-avatar"><img src="/src/assets/images/boy_spider_cloud_read_1798104543401.jpg" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=window.SVG_SPIDER" /></span>
+              <span data-i18n="modeBoy">Boy · Spider Hero</span>
+            </button>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#study" class="btn-primary" data-i18n="btnStart">Start Learning</a>
+            <button type="button" class="btn-secondary" onclick="openParentZone()" data-i18n="btnParent">Parent Zone</button>
+          </div>
+
+          <div class="hero-progress-strip" aria-label="Learning Stars Progress">
+            <div class="brand-avatar" style="width:42px;height:42px;"><img id="progressBuddyIcon" src="/assets/aistudio/fairy_6bc25dc3.jpg" alt="" referrerpolicy="no-referrer" /></div>
+            <div class="hero-progress-meta">
+              <div class="hero-progress-label">
+                <span id="heroStarsLabel">Stars: 0</span>
+                <span id="heroLevelLabel">Level 1</span>
+              </div>
+              <div class="mascot-track">
+                <div class="mascot-fill" id="heroMascotFill"></div>
+                <span class="mascot-runner" id="heroMascotRunner"><img id="runnerImg" src="/src/assets/images/boy_spider_cloud_read_1798104543401.jpg" alt="" referrerpolicy="no-referrer" /></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-art-frame" id="heroArtFrame">
+            <img id="heroMainImg" src="/assets/aistudio/fairy_6bc25dc3.jpg" alt="Cute fairy reading a book on a fluffy cloud" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+      </div>
+      <svg class="hero-cloud-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,28 C120,62 240,0 380,26 C520,52 640,8 780,30 C920,52 1060,6 1200,28 C1310,45 1385,20 1440,30 L1440,60 L0,60 Z" fill="var(--bg-canvas)" />
+      </svg>
+    </section>
+
+    <!-- =====================================================================
+         6 QUICK WORLDS STRIP
+         ===================================================================== -->
+    <section class="worlds-section" aria-label="All Sections">
+      <div class="container worlds-grid">
+        <button type="button" class="world-card" onclick="scrollToSection('study')">
+          <span class="world-emoji">📚</span>
+          <span class="world-title" data-i18n="cardStudyTitle">Study</span>
+          <span class="world-meta" data-i18n="cardStudyMeta">A-Z · अ-ज्ञ · 1-100</span>
+        </button>
+        <button type="button" class="world-card" onclick="scrollToSection('writing')">
+          <span class="world-emoji">✍️</span>
+          <span class="world-title" data-i18n="cardWriteTitle">Write</span>
+          <span class="world-meta" data-i18n="cardWriteMeta">Magic Slate</span>
+        </button>
+        <button type="button" class="world-card" onclick="scrollToSection('mantras')">
+          <span class="world-emoji">🪔</span>
+          <span class="world-title" data-i18n="cardMantrasTitle">Mantras</span>
+          <span class="world-meta" data-i18n="cardMantrasMeta">5 Prayers</span>
+        </button>
+        <button type="button" class="world-card" onclick="scrollToSection('stories')">
+          <span class="world-emoji"><img src="/assets/aistudio/fairy_6bc25dc3.jpg" alt="" referrerpolicy="no-referrer" /></span>
+          <span class="world-title" data-i18n="cardStoriesTitle">Stories</span>
+          <span class="world-meta" data-i18n="cardStoriesMeta">4 Books</span>
+        </button>
+        <button type="button" class="world-card" onclick="scrollToSection('videos')">
+          <span class="world-emoji">🎬</span>
+          <span class="world-title" data-i18n="cardVideosTitle">Videos</span>
+          <span class="world-meta" data-i18n="cardVideosMeta">3 Shows</span>
+        </button>
+        <button type="button" class="world-card" onclick="scrollToSection('quiz')">
+          <span class="world-emoji"><img src="/src/assets/images/boy_spider_cloud_read_1798104543401.jpg" alt="" referrerpolicy="no-referrer" /></span>
+          <span class="world-title" data-i18n="cardQuizTitle">Quiz</span>
+          <span class="world-meta" data-i18n="cardQuizMeta">Spider Hero</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ADSTERRA AD CODE 1 (320x50 Banner)
+         ===================================================================== -->
+    <div class="container ad-slot" id="adsterraSlot1">
+      <div class="ad-slot-inner ad-slot-banner">
+        <!-- ==================== ADSTERRA_AD_CODE_1 START ==================== -->
+        <script>
+          atOptions = {
+            'key' : '321e91055440c8cd571169e78092bfe5',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/321e91055440c8cd571169e78092bfe5"></script>
+        <!-- ==================== ADSTERRA_AD_CODE_1 END ==================== -->
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         SECTION 1: COMPLETE STUDY BOARD (A-Z, पूरी वर्णमाला, 1-100, 8 GK Worlds)
+         ===================================================================== -->
+    <section class="section tinted" id="study">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-badge-icon">🎓</span>
+            <div>
+              <h2 class="section-heading" data-i18n="studyHeading">Complete Learning Board</h2>
+              <p class="section-sub" data-i18n="studySub">Tap any card to hear clear voice pronunciation and earn shiny stars.</p>
+            </div>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="Study Categories" id="studyTabs"></div>
+        </div>
+
+        <div class="sub-filter-bar" id="studySubFilters"></div>
+
+        <div class="cards-grid" id="studyGrid"></div>
+
+        <div class="flash-detail-bar">
+          <div class="flash-detail-left">
+            <div class="flash-detail-badge" id="detailBadge">A</div>
+            <div>
+              <div class="flash-detail-title" id="detailTitle">A — Apple</div>
+              <div class="flash-detail-desc" id="detailDesc">सेब</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-ghost" onclick="practiceCardOnSlate()" data-i18n="btnTraceThis">Write on Slate</button>
+            <button type="button" class="btn-primary" style="min-height:42px; padding:8px 20px;" onclick="speakCurrentCard()" data-i18n="btnListen">Listen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: MAGIC SCREEN WRITING SLATE (लिखना सीखें)
+         ===================================================================== -->
+    <section class="section" id="writing">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-badge-icon">✍️</span>
+            <div>
+              <h2 class="section-heading" data-i18n="writeHeading">Magic Writing Slate</h2>
+              <p class="section-sub" data-i18n="writeSub">Trace A–Z, Hindi letters, or numbers with your finger or mouse.</p>
+            </div>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="Writing Mode" id="writeTabs">
+            <button type="button" class="tab-btn active" onclick="setWriteSet('az', this)" data-i18n="writeTabAZ">A to Z</button>
+            <button type="button" class="tab-btn" onclick="setWriteSet('hi', this)" data-i18n="writeTabHI">अ से ज्ञ</button>
+            <button type="button" class="tab-btn" onclick="setWriteSet('num', this)" data-i18n="writeTabNum">1 to 20</button>
+            <button type="button" class="tab-btn" onclick="setWriteSet('free', this)" data-i18n="writeTabFree">Free Draw</button>
+          </div>
+        </div>
+
+        <div class="slate-grid">
+          <div class="slate-card">
+            <div class="slate-canvas-wrap">
+              <canvas id="writingCanvas"></canvas>
+            </div>
+
+            <div class="slate-toolbar">
+              <div class="swatch-row" aria-label="Ink Colors">
+                <button type="button" class="ink-btn active" style="background:#7c3aed;" onclick="setInk('#7c3aed', this)" aria-label="Purple ink"></button>
+                <button type="button" class="ink-btn" style="background:#ec4899;" onclick="setInk('#ec4899', this)" aria-label="Pink ink"></button>
+                <button type="button" class="ink-btn" style="background:#2563eb;" onclick="setInk('#2563eb', this)" aria-label="Blue ink"></button>
+                <button type="button" class="ink-btn" style="background:#dc2626;" onclick="setInk('#dc2626', this)" aria-label="Red ink"></button>
+                <button type="button" class="ink-btn" style="background:#059669;" onclick="setInk('#059669', this)" aria-label="Green ink"></button>
+                <button type="button" class="ink-btn" style="background:#d97706;" onclick="setInk('#d97706', this)" aria-label="Gold ink"></button>
+                <button type="button" class="btn-ghost" id="eraserBtn" onclick="toggleEraser()" data-i18n="btnEraser">Eraser</button>
+              </div>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <select id="brushSizeSel" aria-label="Brush size" style="padding:8px 12px; border-radius:999px; border:1.5px solid var(--border-strong); background:#fff; font-weight:700;">
+                  <option value="8">Thin</option>
+                  <option value="14" selected>Medium</option>
+                  <option value="22">Thick</option>
+                </select>
+                <button type="button" class="btn-ghost" onclick="clearSlate()" data-i18n="btnClearSlate">Clear</button>
+                <button type="button" class="btn-primary" style="min-height:42px; padding:8px 18px;" onclick="completeWriting()" data-i18n="btnFinishWrite">Done! +5 Stars</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="slate-side">
+            <div class="trace-preview-box">
+              <div class="trace-big" id="traceBigLabel">A</div>
+              <div class="trace-sub" id="traceSubLabel">Apple · सेब</div>
+            </div>
+
+            <div style="display:flex; gap:8px; justify-content:space-between;">
+              <button type="button" class="btn-ghost" style="flex:1;" onclick="stepTrace(-1)" data-i18n="btnPrev">Previous</button>
+              <button type="button" class="btn-ghost" onclick="speakTraceGuide()" data-i18n="btnListen">Listen</button>
+              <button type="button" class="btn-ghost" style="flex:1;" onclick="stepTrace(1)" data-i18n="btnNext">Next</button>
+            </div>
+
+            <div class="trace-picker" id="tracePicker"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: DEVOTIONAL MANTRAS (मंत्र और प्रार्थना)
+         ===================================================================== -->
+    <section class="section devotional" id="mantras">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-badge-icon" style="background:#fff3db;">🪔</span>
+            <div>
+              <h2 class="section-heading" style="color:#7c2d12;" data-i18n="mantrasHeading">Mantras &amp; Prayers</h2>
+              <p class="section-sub" style="color:#9a3412;" data-i18n="mantrasSub">Listen peacefully to timeless prayers for calm minds and good values.</p>
+            </div>
+          </div>
+          <button type="button" class="btn-ghost" style="background:#fde68a; color:#78350f;" onclick="stopMantraAudio()" data-i18n="btnStopAudio">Stop Audio</button>
+        </div>
+
+        <div class="mantras-grid" id="mantrasGrid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: STORIES (कहानियाँ)
+         ===================================================================== -->
+    <section class="section" id="stories">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-badge-icon"><img src="/assets/aistudio/fairy_6bc25dc3.jpg" alt="" referrerpolicy="no-referrer" /></span>
+            <div>
+              <h2 class="section-heading" data-i18n="storiesHeading">Story Corner</h2>
+              <p class="section-sub" data-i18n="storiesSub">Pick a book to read aloud in English or Hindi.</p>
+            </div>
+          </div>
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" onclick="filterStories('all', this)" data-i18n="filterAll">All</button>
+            <button type="button" class="tab-btn" onclick="filterStories('fairy', this)" data-i18n="filterFairy">Fairy Tales</button>
+            <button type="button" class="tab-btn" onclick="filterStories('space', this)" data-i18n="filterSpace">Sky &amp; Stars</button>
+            <button type="button" class="tab-btn" onclick="filterStories('hero', this)" data-i18n="filterHero">Kind Heroes</button>
+          </div>
+        </div>
+        <div class="stories-grid" id="storiesGrid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: ANIMATED MINI-VIDEOS (वीडियो)
+         ===================================================================== -->
+    <section class="section tinted" id="videos">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-badge-icon">🎬</span>
+            <div>
+              <h2 class="section-heading" data-i18n="videosHeading">Animated Mini-Shows</h2>
+              <p class="section-sub" data-i18n="videosSub">Press play to watch playful learning episodes with voice.</p>
+            </div>
+          </div>
+        </div>
+        <div class="video-layout">
+          <div class="video-stage-card">
+            <div class="video-screen" id="videoScreen">
+              <div class="video-scene-visual" id="videoSceneVisual"></div>
+              <div class="video-subtitle-bar" id="videoSubtitle">Press Play to start!</div>
+            </div>
+            <div class="video-controls">
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-primary" style="min-height:40px; padding:8px 20px;" id="videoPlayBtn" onclick="toggleVideoPlay()">Play</button>
+                <button type="button" class="btn-ghost" onclick="nextVideoScene()" data-i18n="btnNext">Next</button>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div class="scene-dots" id="videoSceneDots"></div>
+                <span id="videoEpisodeLabel" style="font-size:0.84rem; font-weight:700; color:var(--ink-muted);">1 / 4</span>
+              </div>
+            </div>
+          </div>
+          <div class="video-playlist" id="videoPlaylist"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6: SPIDER HERO QUIZ (क्विज़)
+         ===================================================================== -->
+    <section class="section" id="quiz">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-badge-icon"><img src="/src/assets/images/boy_spider_cloud_read_1798104543401.jpg" alt="" referrerpolicy="no-referrer" /></span>
+            <div>
+              <h2 class="section-heading" data-i18n="quizHeading">Spider Hero Quiz</h2>
+              <p class="section-sub" data-i18n="quizSub">Answer fun questions and unlock reward stars.</p>
+            </div>
+          </div>
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" onclick="setQuizTopic('letters', this)" data-i18n="quizTabLetters">Letters</button>
+            <button type="button" class="tab-btn" onclick="setQuizTopic('counting', this)" data-i18n="quizTabCounting">Counting</button>
+            <button type="button" class="tab-btn" onclick="setQuizTopic('gk', this)" data-i18n="quizTabGK">GK World</button>
+            <button type="button" class="tab-btn" onclick="setQuizTopic('stories', this)" data-i18n="quizTabStories">Stories</button>
+          </div>
+        </div>
+
+        <div class="quiz-shell">
+          <div class="quiz-buddy-panel">
+            <div class="quiz-buddy-img"><img id="quizBuddyImg" src="/src/assets/images/boy_spider_cloud_read_1798104543401.jpg" alt="Friendly Spider Hero" referrerpolicy="no-referrer" /></div>
+            <div style="font-family:var(--font-display);font-weight:600;font-size:1.06rem;" id="quizBuddyMsg">Ready?</div>
+            <div style="font-weight:700;font-size:0.9rem;color:var(--accent-1-dark);" id="quizScoreLine">Total Stars: 0</div>
+            <button type="button" class="btn-ghost" onclick="restartQuiz()" data-i18n="btnRestartQuiz">Restart Quiz</button>
+          </div>
+          <div>
+            <div style="font-size:0.84rem;font-weight:700;color:var(--ink-muted);margin-bottom:8px;" id="quizMeta">Question 1 of 4</div>
+            <h3 class="quiz-question" id="quizQuestion"></h3>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div style="min-height:26px;font-weight:700;color:var(--accent-1-dark);margin-bottom:10px;" id="quizFeedback" aria-live="polite"></div>
+            <button type="button" class="btn-primary" id="quizNextBtn" style="display:none;" onclick="nextQuizQuestion()" data-i18n="btnNextQuestion">Next Question</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ADSTERRA AD CODE 2 (300x250 Banner)
+         ===================================================================== -->
+    <div class="container ad-slot" id="adsterraSlot2">
+      <div class="ad-slot-inner ad-slot-box">
+        <!-- ==================== ADSTERRA_AD_CODE_2 START ==================== -->
+        <script>
+          atOptions = {
+            'key' : '86e101f8203b5e86bcabb80662d4d3a4',
+            'format' : 'iframe',
+            'height' : 250,
+            'width' : 300,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/86e101f8203b5e86bcabb80662d4d3a4"></script>
+        <!-- ==================== ADSTERRA_AD_CODE_2 END ==================== -->
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:#fff;" data-i18n="footerBrand">Nanhi Udaan · Little Steps</div>
+        <p style="font-size:0.86rem;color:#d8c2f4;margin-top:4px;" data-i18n="footerNote">Made with care for curious kids, story lovers, and families.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#study" data-i18n="navStudy">Study</a>
+        <a href="#writing" data-i18n="navWrite">Write</a>
+        <a href="#mantras" data-i18n="navMantras">Mantras</a>
+        <a href="#stories" data-i18n="navStories">Stories</a>
+        <button type="button" onclick="openParentZone()" data-i18n="btnParent" style="color:#fff;">Parent Zone</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STORY READER MODAL -->
+  <div class="modal-backdrop" id="storyModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="storyModalTitle">Story</h2>
+        <button type="button" class="modal-close" aria-label="Close" onclick="closeModal('storyModal')">&times;</button>
+      </div>
+      <div class="reader-art" id="readerArt"></div>
+      <p class="reader-text" id="readerText"></p>
+      <div class="reader-moral" id="readerMoral" style="display:none;"></div>
+      <div class="reader-controls">
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="btn-ghost" id="storyPrevBtn" onclick="changeStoryPage(-1)" data-i18n="btnPrev">Previous</button>
+          <span id="storyPageNum" style="font-size:0.88rem;font-weight:700;color:var(--ink-muted);">1 / 3</span>
+          <button type="button" class="btn-ghost" id="storyNextBtn" onclick="changeStoryPage(1)" data-i18n="btnNext">Next</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" style="min-height:40px;padding:8px 16px;" onclick="readCurrentStoryPage()" data-i18n="btnListen">Listen</button>
+          <button type="button" class="btn-primary" style="min-height:40px;padding:8px 16px;" id="markStoryDoneBtn" onclick="markStoryComplete()" data-i18n="btnMarkRead">Finish +10★</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REWARD CELEBRATION POPUP (With Pari & Spider-Hero!) -->
+  <div class="modal-backdrop" id="rewardModal" role="dialog" aria-modal="true">
+    <div class="modal-card reward-card">
+      <div class="reward-mascots">
+        <div class="reward-img"><img src="/assets/aistudio/fairy_6bc25dc3.jpg" alt="Pari Fairy" referrerpolicy="no-referrer" /></div>
+        <div class="reward-img"><img src="/src/assets/images/boy_spider_cloud_read_1798104543401.jpg" alt="Spider Hero" referrerpolicy="no-referrer" /></div>
+      </div>
+      <h2 class="modal-title" id="rewardTitle">Awesome Job!</h2>
+      <div class="reward-stars" id="rewardStars">+5 Stars</div>
+      <p style="color:var(--ink-secondary);margin-bottom:18px;" id="rewardDesc">Keep shining, little learner!</p>
+      <button type="button" class="btn-primary" onclick="closeModal('rewardModal')" data-i18n="btnAwesome">Yay! Continue</button>
+    </div>
+  </div>
+
+  <!-- PARENT ZONE MODAL -->
+  <div class="modal-backdrop" id="parentModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="parentTitle">Parent Zone</h2>
+        <button type="button" class="modal-close" aria-label="Close" onclick="closeModal('parentModal')">&times;</button>
+      </div>
+      <div id="parentGateView" style="text-align:center;padding:10px 0;">
+        <p style="color:var(--ink-secondary);margin-bottom:14px;" data-i18n="gatePrompt">Quick grown-up check: Solve to open Parent Zone.</p>
+        <div style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <span id="gateQuestion" style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;">6 + 5 = ?</span>
+          <input type="number" id="gateInput" class="gate-input" inputmode="numeric" onkeydown="if(event.key==='Enter') checkParentGate()" />
+          <button type="button" class="btn-primary" style="min-height:42px;padding:8px 20px;" onclick="checkParentGate()" data-i18n="btnUnlock">Unlock</button>
+        </div>
+        <p id="gateError" style="color:var(--err);font-weight:700;min-height:20px;"></p>
+      </div>
+
+      <div id="parentDashView" style="display:none;">
+        <div class="stats-grid">
+          <div class="stat-tile"><div class="stat-val" id="statStars">0</div><div class="stat-lbl" data-i18n="statStarsLbl">Total Stars</div></div>
+          <div class="stat-tile"><div class="stat-val" id="statStories">0 / 4</div><div class="stat-lbl" data-i18n="statStoriesLbl">Stories Read</div></div>
+          <div class="stat-tile"><div class="stat-val" id="statCards">0</div><div class="stat-lbl" data-i18n="statCardsLbl">Cards Learned</div></div>
+          <div class="stat-tile"><div class="stat-val" id="statBestQuiz">0%</div><div class="stat-lbl" data-i18n="statBestQuizLbl">Best Quiz</div></div>
+        </div>
+        <div class="parent-row">
+          <div><strong data-i18n="settingSoundTitle">Voice &amp; Sound Effects</strong><div style="font-size:0.84rem;color:var(--ink-muted);" data-i18n="settingSoundDesc">Read cards, mantras, and stories aloud.</div></div>
+          <button type="button" class="btn-ghost" id="soundToggleBtn" onclick="toggleSound()">On</button>
+        </div>
+        <div class="parent-row">
+          <div><strong data-i18n="settingResetTitle">Reset Progress</strong><div style="font-size:0.84rem;color:var(--ink-muted);" data-i18n="settingResetDesc">Clear stars and learned items on this device.</div></div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-ghost" id="resetInitBtn" style="color:var(--err);background:#fef2f2;" onclick="showResetConfirm(true)" data-i18n="btnReset">Reset</button>
+            <button type="button" class="btn-primary" id="resetConfirmBtn" style="display:none;background:var(--err);min-height:40px;padding:6px 14px;" onclick="confirmResetProgress()" data-i18n="btnConfirmReset">Yes, Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       FALLBACK SVGs
+       ===================================================================== */
+    window.SVG_PARI = `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#f5e6ff"/><ellipse cx="32" cy="54" rx="22" ry="12" transform="rotate(-24 32 54)" fill="#fff"/><ellipse cx="68" cy="54" rx="22" ry="12" transform="rotate(24 68 54)" fill="#fff"/><circle cx="50" cy="46" r="20" fill="#fde2d2"/><circle cx="43" cy="46" r="2.6" fill="#2e1547"/><circle cx="57" cy="46" r="2.6" fill="#2e1547"/><path d="M44 54 Q50 59 56 54" stroke="#db2777" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
+    window.SVG_SPIDER = `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e0f2fe"/><circle cx="50" cy="48" r="25" fill="#ef4444"/><path d="M32 42 Q40 34 47 48 Q39 54 32 42 Z" fill="#fff" stroke="#1e293b" stroke-width="3"/><path d="M68 42 Q60 34 53 48 Q61 54 68 42 Z" fill="#fff" stroke="#1e293b" stroke-width="3"/></svg>`;
+
+    const STORAGE_KEY = 'nanhi_udaan_v2';
+    const defaultState = {
+      lang: 'en',
+      kidMode: 'girl',
+      sound: true,
+      stars: 0,
+      readStories: [],
+      learnedCards: [],
+      bestQuizPct: 0,
+      writingsDone: 0
+    };
+    let state = loadState();
+    function loadState() { try { return { ...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; } catch { return { ...defaultState }; } }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+
+    const HERO_IMAGES = {
+      girl: { src: '/assets/aistudio/fairy_6bc25dc3.jpg', alt: { en: 'Cute fairy reading on a cloud', hi: 'बादल पर किताब पढ़ती प्यारी परी' } },
+      boy: { src: '/src/assets/images/boy_spider_cloud_read_1798104543401.jpg', alt: { en: 'Cute spider hero reading on a cloud', hi: 'बादल पर किताब पढ़ता प्यारा स्पाइडर हीरो' } }
+    };
+
+    /* =====================================================================
+       UI STRINGS (Pure English vs Pure Hindi — Zero Mismatches)
+       ===================================================================== */
+    const I18N = {
+      en: {
+        brand: 'Nanhi Udaan',
+        navStudy: 'Study', navWrite: 'Write', navMantras: 'Mantras', navStories: 'Stories', navQuiz: 'Quiz',
+        heroKicker: 'Welcome, little learners!',
+        heroTitleHtml: 'Little Steps,<br /><span class="accent">Big Learning</span>',
+        heroSubtitle: 'Learn complete A to Z, Hindi Varnamala, 1–100 counting, 8 GK categories, screen writing, peaceful mantras, stories, videos & quizzes.',
+        modeGirl: 'Girl · Pari', modeBoy: 'Boy · Spider Hero',
+        btnStart: 'Start Learning', btnParent: 'Parent Zone',
+        cardStudyTitle: 'Study', cardStudyMeta: 'A-Z · अ-ज्ञ · 1-100',
+        cardWriteTitle: 'Write', cardWriteMeta: 'Magic Slate',
+        cardMantrasTitle: 'Mantras', cardMantrasMeta: '5 Prayers',
+        cardStoriesTitle: 'Stories', cardStoriesMeta: '4 Books',
+        cardVideosTitle: 'Videos', cardVideosMeta: '3 Shows',
+        cardQuizTitle: 'Quiz', cardQuizMeta: 'Spider Hero',
+        studyHeading: 'Complete Learning Board',
+        studySub: 'Tap any card to hear clear voice pronunciation and earn shiny stars.',
+        btnTraceThis: 'Write on Slate', btnListen: 'Listen',
+        writeHeading: 'Magic Writing Slate',
+        writeSub: 'Trace A–Z, Hindi letters, or numbers with your finger or mouse.',
+        writeTabAZ: 'A to Z', writeTabHI: 'अ से ज्ञ', writeTabNum: '1 to 20', writeTabFree: 'Free Draw',
+        btnEraser: 'Eraser', btnClearSlate: 'Clear', btnFinishWrite: 'Done! +5 Stars',
+        mantrasHeading: 'Mantras & Prayers',
+        mantrasSub: 'Listen peacefully to timeless prayers for calm minds and good values.',
+        btnStopAudio: 'Stop Audio',
+        storiesHeading: 'Story Corner', storiesSub: 'Pick a book to read aloud.',
+        filterAll: 'All', filterFairy: 'Fairy Tales', filterSpace: 'Sky & Stars', filterHero: 'Kind Heroes',
+        videosHeading: 'Animated Mini-Shows', videosSub: 'Press play to watch playful learning episodes with voice.',
+        quizHeading: 'Spider Hero Quiz', quizSub: 'Answer fun questions and unlock reward stars.',
+        quizTabLetters: 'Letters', quizTabCounting: 'Counting', quizTabGK: 'GK World', quizTabStories: 'Stories',
+        btnRestartQuiz: 'Restart Quiz', btnNextQuestion: 'Next Question',
+        btnPrev: 'Previous', btnNext: 'Next', btnMarkRead: 'Finish +10★',
+        alreadyRead: 'Completed', readNow: 'Read Story',
+        parentTitle: 'Parent Zone', gatePrompt: 'Quick grown-up check: Solve to open Parent Zone.', btnUnlock: 'Unlock',
+        statStarsLbl: 'Total Stars', statStoriesLbl: 'Stories Read', statCardsLbl: 'Cards Learned', statBestQuizLbl: 'Best Quiz',
+        settingSoundTitle: 'Voice & Sound Effects', settingSoundDesc: 'Read cards, mantras, and stories aloud.',
+        settingResetTitle: 'Reset Progress', settingResetDesc: 'Clear stars and learned items on this device.',
+        btnReset: 'Reset', btnConfirmReset: 'Yes, Clear',
+        footerBrand: 'Nanhi Udaan · Little Steps', footerNote: 'Made with care for curious kids, story lovers, and families.',
+        btnAwesome: 'Yay! Continue',
+        btnPlay: 'Play', btnPause: 'Pause',
+        soundOn: 'On', soundOff: 'Off',
+        buddyReady: 'Ready for a quiz?', buddyGreat: 'Awesome job! +5 stars!', buddyTry: 'Nice try! See the right answer.',
+        starsFmt: (n) => `Stars: ${n}`, levelFmt: (l) => `Level ${l}`,
+        qMetaFmt: (i, t) => `Question ${i} of ${t}`,
+        totalStarsFmt: (n) => `Total Stars: ${n}`
+      },
+      hi: {
+        brand: 'नन्ही उड़ान',
+        navStudy: 'पढ़ाई', navWrite: 'लिखना', navMantras: 'मंत्र', navStories: 'कहानियाँ', navQuiz: 'क्विज़',
+        heroKicker: 'प्यारे नन्हे बच्चों, स्वागत है!',
+        heroTitleHtml: 'छोटे कदम,<br /><span class="accent">बड़ी सीख</span>',
+        heroSubtitle: 'पूरी A–Z, संपूर्ण हिंदी वर्णमाला, 1 से 100 गिनती, 8 सामान्य ज्ञान विषय, मैजिक लेखन स्लेट, भगवान के मंत्र, कहानियाँ, वीडियो और क्विज़।',
+        modeGirl: 'लड़की · परी', modeBoy: 'लड़का · स्पाइडर हीरो',
+        btnStart: 'सीखना शुरू करें', btnParent: 'पैरेंट ज़ोन',
+        cardStudyTitle: 'पढ़ाई', cardStudyMeta: 'अ-ज्ञ · 1-100 · GK',
+        cardWriteTitle: 'लिखना', cardWriteMeta: 'मैजिक स्लेट',
+        cardMantrasTitle: 'मंत्र', cardMantrasMeta: '5 प्रार्थनाएँ',
+        cardStoriesTitle: 'कहानियाँ', cardStoriesMeta: '4 किताबें',
+        cardVideosTitle: 'वीडियो', cardVideosMeta: '3 मिनी-शो',
+        cardQuizTitle: 'क्विज़', cardQuizMeta: 'स्पाइडर हीरो',
+        studyHeading: 'संपूर्ण पढ़ाई बोर्ड',
+        studySub: 'किसी भी कार्ड को दबाएँ, सही आवाज़ सुनें और चमकीले तारे जीतें।',
+        btnTraceThis: 'स्लेट पर लिखें', btnListen: 'सुनें',
+        writeHeading: 'मैजिक लेखन स्लेट',
+        writeSub: 'अपनी उँगली या माउस से अक्षर, वर्णमाला या गिनती ट्रेस करके लिखें।',
+        writeTabAZ: 'A से Z', writeTabHI: 'अ से ज्ञ', writeTabNum: '1 से 20', writeTabFree: 'खाली स्लेट',
+        btnEraser: 'रबर', btnClearSlate: 'साफ़ करें', btnFinishWrite: 'हो गया! +5 तारे',
+        mantrasHeading: 'मंत्र और प्रार्थना',
+        mantrasSub: 'शांत मन और अच्छे संस्कारों के लिए भगवान के पावन मंत्र सुनें।',
+        btnStopAudio: 'आवाज़ रोकें',
+        storiesHeading: 'कहानी कोना', storiesSub: 'किसी भी कहानी को चुनें और सुनें।',
+        filterAll: 'सभी', filterFairy: 'परी कथा', filterSpace: 'चाँद-तारे', filterHero: 'अच्छे हीरो',
+        videosHeading: 'एनीमेटेड मिनी-शो', videosSub: 'चलाएँ दबाएँ और आवाज़ के साथ प्यारे वीडियो देखें।',
+        quizHeading: 'स्पाइडर हीरो क्विज़', quizSub: 'सही जवाब चुनें और तारे इकट्ठा करें।',
+        quizTabLetters: 'अक्षर', quizTabCounting: 'गिनती', quizTabGK: 'सामान्य ज्ञान', quizTabStories: 'कहानी',
+        btnRestartQuiz: 'फिर से शुरू करें', btnNextQuestion: 'अगला सवाल',
+        btnPrev: 'पिछला', btnNext: 'अगला', btnMarkRead: 'पढ़ लिया +10★',
+        alreadyRead: 'पढ़ी गई', readNow: 'कहानी पढ़ें',
+        parentTitle: 'पैरेंट ज़ोन', gatePrompt: 'माता-पिता जाँच: छोटा जोड़ हल करके खोलें।', btnUnlock: 'खोलें',
+        statStarsLbl: 'कुल तारे', statStoriesLbl: 'पढ़ी कहानियाँ', statCardsLbl: 'सीखे कार्ड्स', statBestQuizLbl: 'बेस्ट क्विज़',
+        settingSoundTitle: 'आवाज़ और साउंड', settingSoundDesc: 'कार्ड्स, मंत्र और कहानियों की आवाज़ चालू या बंद करें।',
+        settingResetTitle: 'प्रोग्रेस रीसेट करें', settingResetDesc: 'इस डिवाइस से सभी तारे और सीखा डेटा साफ़ करें।',
+        btnReset: 'रीसेट', btnConfirmReset: 'हाँ, साफ़ करें',
+        footerBrand: 'नन्ही उड़ान · छोटे कदम', footerNote: 'नन्हे बच्चों और परिवारों के लिए प्यार से बनाया गया।',
+        btnAwesome: 'वाह! आगे बढ़ें',
+        btnPlay: 'चलाएँ', btnPause: 'रोकें',
+        soundOn: 'चालू', soundOff: 'बंद',
+        buddyReady: 'क्विज़ के लिए तैयार हो?', buddyGreat: 'शाबाश! +5 तारे मिले!', buddyTry: 'कोई बात नहीं, सही जवाब देखो।',
+        starsFmt: (n) => `तारे: ${n}`, levelFmt: (l) => `लेवल ${l}`,
+        qMetaFmt: (i, t) => `सवाल ${i} / ${t}`,
+        totalStarsFmt: (n) => `कुल तारे: ${n}`
+      }
+    };
+
+    /* =====================================================================
+       1. COMPLETE A TO Z (EXACT ENGLISH WORD + EXACT HINDI MEANING)
+       ===================================================================== */
+    const AZ_DATA = [
+      ['A','Apple','सेब','🍎'],['B','Ball','गेंद','⚽'],['C','Cat','बिल्ली','🐱'],['D','Dog','कुत्ता','🐶'],
+      ['E','Elephant','हाथी','🐘'],['F','Fish','मछली','🐟'],['G','Grapes','अंगूर','🍇'],['H','House','घर','🏠'],
+      ['I','Ice Cream','आइसक्रीम','🍦'],['J','Juice','जूस','🧃'],['K','Kite','पतंग','🪁'],['L','Lion','शेर','🦁'],
+      ['M','Mango','आम','🥭'],['N','Nest','घोंसला','🪺'],['O','Orange','संतरा','🍊'],['P','Parrot','तोता','🦜'],
+      ['Q','Queen','रानी','👑'],['R','Rabbit','खरगोश','🐰'],['S','Sun','सूरज','☀️'],['T','Tiger','बाघ','🐯'],
+      ['U','Umbrella','छाता','☂️'],['V','Van','वैन','🚐'],['W','Watch','घड़ी','⌚'],['X','Xylophone','ज़ाइलोफोन','🎵'],
+      ['Y','Yak','याक','🐃'],['Z','Zebra','ज़ेबरा','🦓']
+    ].map(([l, en, hi, icon]) => ({ id: `az-${l}`, sym: l, en, hi, icon }));
+
+    /* =====================================================================
+       2. COMPLETE HINDI VARNAMALA (13 स्वर + 36 व्यंजन)
+       ===================================================================== */
+    const VARNAMALA_SWAR = [
+      ['अ','अनार','🍎'],['आ','आम','🥭'],['इ','इमली','🌿'],['ई','ईख','🎋'],['उ','उल्लू','🦉'],
+      ['ऊ','ऊन','🧶'],['ऋ','ऋषि','🧘'],['ए','एड़ी','🦶'],['ऐ','ऐनक','👓'],['ओ','ओखली','🥣'],
+      ['औ','औरत','👩'],['अं','अंगूर','🍇'],['अः','प्रातः','🌅']
+    ].map(([l, hi, icon], i) => ({ id: `sw-${i}`, sym: l, hi, icon }));
+
+    const VARNAMALA_VYANJAN = [
+      ['क','कमल','🪷'],['ख','खरगोश','🐰'],['ग','गाय','🐄'],['घ','घर','🏠'],['ङ','रंग','🎨'],
+      ['च','चम्मच','🥄'],['छ','छतरी','☂️'],['ज','जहाज','🚢'],['झ','झंडा','🇮🇳'],['ञ','पंजा','🐾'],
+      ['ट','टमाटर','🍅'],['ठ','ठेला','🛒'],['ड','डमरू','🥁'],['ढ','ढोलक','🪘'],['ण','बाण','🏹'],
+      ['त','तरबूज','🍉'],['थ','थर्मस','🥤'],['द','दवात','🖋️'],['ध','धनुष','🏹'],['न','नल','🚰'],
+      ['प','पतंग','🪁'],['फ','फल','🧺'],['ब','बत्तख','🦆'],['भ','भालू','🐻'],['म','मछली','🐟'],
+      ['य','यज्ञ','🔥'],['र','रथ','🛞'],['ल','लड्डू','🟡'],['व','वन','🌳'],['श','शेर','🦁'],
+      ['ष','षट्कोण','⬡'],['स','सूरज','☀️'],['ह','हाथी','🐘'],['क्ष','क्षत्रिय','🛡️'],['त्र','त्रिशूल','🔱'],
+      ['ज्ञ','ज्ञानी','📖']
+    ].map(([l, hi, icon], i) => ({ id: `vy-${i}`, sym: l, hi, icon }));
+
+    /* =====================================================================
+       3. COMPLETE COUNTING 1 TO 100 (Exact English & Hindi Names)
+       ===================================================================== */
+    const HI_NUMS = [
+      '','एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस',
+      'ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस',
+      'इक्कीस','बाईस','तेईस','चौबीस','पच्चीस','छब्बीस','सत्ताईस','अट्ठाईस','उनतीस','तीस',
+      'इकतीस','बत्तीस','तैंतीस','चौंतीस','पैंतीस','छत्तीस','सैंतीस','अड़तीस','उनतालीस','चालीस',
+      'इकतालीस','बयालीस','तैंतालीस','चवालीस','पैंतालीस','छियालीस','सैंतालीस','अड़तालीस','उनचास','पचास',
+      'इक्यावन','बावन','तिरेपन','चौवन','पचपन','छप्पन','सत्तावन','अट्ठावन','उनसठ','साठ',
+      'इकसठ','बासठ','तिरेसठ','चौंसठ','पैंसठ','छियासठ','सड़सठ','अड़सठ','उनहत्तर','सत्तर',
+      'इकहत्तर','बहत्तर','तिहत्तर','चौहत्तर','पचहत्तर','छिहत्तर','सतहत्तर','अठहत्तर','उन्नासी','अस्सी',
+      'इक्यासी','बयासी','तिरासी','चौरासी','पचासी','छियासी','सतासी','अठासी','नवासी','नब्बे',
+      'इक्यानवे','बानवे','तिरानवे','चौरानवे','पचानवे','छियानवे','सत्तानवे','अट्ठानवे','निन्यानवे','सौ'
+    ];
+    function enNumberName(n) {
+      const ones = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+      const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+      if (n === 100) return 'One Hundred';
+      if (n < 20) return ones[n];
+      return tens[Math.floor(n / 10)] + (n % 10 ? '-' + ones[n % 10] : '');
+    }
+    const NUMBERS_100 = Array.from({ length: 100 }, (_, i) => {
+      const n = i + 1;
+      return { id: `num-${n}`, num: n, sym: String(n), en: enNumberName(n), hi: HI_NUMS[n] };
+    });
+
+    /* =====================================================================
+       4. COMPLETE KIDS GK — 8 FULL CATEGORIES
+       ===================================================================== */
+    const GK_CATEGORIES = {
+      fruits: {
+        en: 'Fruits', hi: 'फल',
+        items: [
+          ['Apple','सेब','🍎'],['Mango','आम','🥭'],['Banana','केला','🍌'],['Orange','संतरा','🍊'],['Grapes','अंगूर','🍇'],
+          ['Watermelon','तरबूज','🍉'],['Strawberry','स्ट्रॉबेरी','🍓'],['Pineapple','अनानास','🍍'],['Papaya','पपीता','🍈'],['Pear','नाशपाती','🍐']
+        ]
+      },
+      vegetables: {
+        en: 'Vegetables', hi: 'सब्जियाँ',
+        items: [
+          ['Potato','आलू','🥔'],['Tomato','टमाटर','🍅'],['Carrot','गाजर','🥕'],['Brinjal','बैंगन','🍆'],['Onion','प्याज','🧅'],
+          ['Peas','मटर','🫛'],['Broccoli','ब्रोकली','🥦'],['Corn','भुट्टा','🌽'],['Cucumber','खीरा','🥒'],['Chilli','मिर्च','🌶️']
+        ]
+      },
+      animals: {
+        en: 'Animals', hi: 'जानवर',
+        items: [
+          ['Lion','शेर','🦁'],['Tiger','बाघ','🐯'],['Elephant','हाथी','🐘'],['Cow','गाय','🐄'],['Horse','घोड़ा','🐴'],
+          ['Rabbit','खरगोश','🐰'],['Monkey','बंदर','🐒'],['Dog','कुत्ता','🐶'],['Cat','बिल्ली','🐱'],['Bear','भालू','🐻']
+        ]
+      },
+      birds: {
+        en: 'Birds', hi: 'पक्षी',
+        items: [
+          ['Peacock','मोर','🦚'],['Parrot','तोता','🦜'],['Owl','उल्लू','🦉'],['Duck','बत्तख','🦆'],['Swan','हंस','🦢'],
+          ['Eagle','गरुड़','🦅'],['Penguin','पेंगुइन','🐧'],['Hen','मुर्गी','🐔'],['Flamingo','राजहंस','🦩'],['Dove','कबूतर','🕊️']
+        ]
+      },
+      colors: {
+        en: 'Colors', hi: 'रंग',
+        items: [
+          ['Red','लाल','#ef4444'],['Blue','नीला','#2563eb'],['Yellow','पीला','#facc15'],['Green','हरा','#10b981'],['Pink','गुलाबी','#ec4899'],
+          ['Purple','बैंगनी','#8b5cf6'],['Orange','नारंगी','#f97316'],['Brown','भूरा','#92400e'],['Black','काला','#1e293b'],['White','सफेद','#f8fafc']
+        ]
+      },
+      shapes: {
+        en: 'Shapes', hi: 'आकार',
+        items: [
+          ['Circle','गोला','circle'],['Square','वर्ग','square'],['Triangle','त्रिभुज','triangle'],['Rectangle','आयत','rectangle'],
+          ['Star','तारा','star'],['Heart','दिल','heart'],['Oval','अंडाकार','oval'],['Diamond','हीरा','diamond']
+        ]
+      },
+      vehicles: {
+        en: 'Vehicles', hi: 'वाहन',
+        items: [
+          ['Car','कार','🚗'],['Bus','बस','🚌'],['Train','रेलगाड़ी','🚂'],['Airplane','हवाई जहाज','✈️'],['Bicycle','साइकिल','🚲'],
+          ['Boat','नाव','⛵'],['Ship','जहाज','🚢'],['Helicopter','हेलीकॉप्टर','🚁'],['Truck','ट्रक','🚚'],['Rocket','रॉकेट','🚀']
+        ]
+      },
+      body: {
+        en: 'Body Parts', hi: 'शरीर के अंग',
+        items: [
+          ['Eyes','आँखें','👀'],['Ear','कान','👂'],['Nose','नाक','👃'],['Mouth','मुँह','👄'],['Hand','हाथ','✋'],
+          ['Foot','पैर','🦶'],['Brain','दिमाग','🧠'],['Heart','दिल','❤️'],['Tooth','दाँत','🦷'],['Tongue','जीभ','👅']
+        ]
+      }
+    };
+
+    /* =====================================================================
+       5. DEVOTIONAL MANTRAS (भगवान के मंत्र)
+       ===================================================================== */
+    const MANTRAS = [
+      {
+        id: 'vishnu',
+        img: '/src/assets/images/mantra_vishnu_1798109459754.jpg',
+        title: { en: 'Lord Vishnu (भगवान विष्णु)', hi: 'भगवान विष्णु' },
+        text: 'ॐ नमो भगवते वासुदेवाय।\nशान्ताकारं भुजगशयनं पद्मनाभं सुरेशं\nविश्वाधारं गगनसदृशं मेघवर्णं शुभाङ्गम्॥',
+        meaning: {
+          en: 'Meaning: I bow to peaceful Lord Vishnu, who brings calm, protection, and harmony to all.',
+          hi: 'भावार्थ: शांत स्वरूप भगवान विष्णु को मेरा प्रणाम, जो सबकी रक्षा और सुख देते हैं।'
+        }
+      },
+      {
+        id: 'ganesha',
+        img: '/src/assets/images/mantra_ganesha_1798109460347.jpg',
+        title: { en: 'Lord Ganesha (भगवान गणेश)', hi: 'भगवान गणेश' },
+        text: 'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥',
+        meaning: {
+          en: 'Meaning: O Lord Ganesha, remove all obstacles and bless every good beginning.',
+          hi: 'भावार्थ: हे गणेश जी, हमारे सभी अच्छे कामों को बिना बाधा के पूरा कीजिए।'
+        }
+      },
+      {
+        id: 'gayatri',
+        img: '/src/assets/images/mantra_gayatri_1798109460198.jpg',
+        title: { en: 'Gayatri Mantra (गायत्री मंत्र)', hi: 'गायत्री मंत्र' },
+        text: 'ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं\nभर्गो देवस्य धीमहि धियो यो नः प्रचोदयात्॥',
+        meaning: {
+          en: 'Meaning: May the radiant divine light guide our minds toward wisdom and goodness.',
+          hi: 'भावार्थ: प्रभु का प्रकाश हमारी बुद्धि को सही और अच्छे रास्ते पर चलाए।'
+        }
+      },
+      {
+        id: 'saraswati',
+        img: '/src/assets/images/mantra_saraswati_1798109460652.jpg',
+        title: { en: 'Saraswati Vandana (सरस्वती वंदना)', hi: 'सरस्वती वंदना' },
+        text: 'या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता\nया वीणावरदण्डमण्डितकरा या श्वेतपद्मासना॥',
+        meaning: {
+          en: 'Meaning: Prayer to Goddess Saraswati, giver of knowledge, music, and bright learning.',
+          hi: 'भावार्थ: ज्ञान, विद्या और संगीत की देवी माँ सरस्वती को मेरा कोटि-कोटि प्रणाम।'
+        }
+      },
+      {
+        id: 'hanuman',
+        img: '/src/assets/images/mantra_hanuman_1798109461337.jpg',
+        title: { en: 'Hanuman Chalisa (हनुमान चालीसा)', hi: 'हनुमान चालीसा' },
+        text: 'श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि।\nबरनऊँ रघुबर बिमल जसु, जो दायकु फल चारि॥\nजय हनुमान ज्ञान गुन सागर। जय कपीस तिहुँ लोक उजागर॥',
+        meaning: {
+          en: 'Meaning: Victory to wise and courageous Hanuman, who teaches devotion, kindness, and strength.',
+          hi: 'भावार्थ: ज्ञान, शक्ति और भक्ति के सागर वीर हनुमान जी की सदा जय हो।'
+        }
+      }
+    ];
+
+    /* Stories, Videos & Quiz Banks */
+    const STORIES = [
+      { id:'whispering-garden', category:'fairy', img:'/src/assets/images/story_magic_forest_1798093798991.jpg', age:'3–6', mins:3,
+        title:{en:'Pari & The Smiling Garden',hi:'परी और मुस्कुराता बगीचा'},
+        excerpt:{en:'A kind fairy helps Bunny cross the little brook.',hi:'प्यारी परी नन्हे खरगोश को पुल पार कराती है।'},
+        moral:{en:'Moral: Kindness makes every day brighter.',hi:'सीख: मदद और मीठे शब्द सबको खुश करते हैं।'},
+        pages:[
+          {en:'Pari fluttered over lavender hills and heard a tiny sneeze near the tulips.',hi:'सुबह-सुबह परी ने फूलों के पास से एक छोटी छींक सुनी।'},
+          {en:'Bunny wanted to meet the butterflies across the brook, so Pari showed him the wooden bridge.',hi:'खरगोश को तितलियों से मिलना था, तो परी ने उसे पुल दिखाया।'},
+          {en:'They crossed together and shared sweet berries with every friend!',hi:'दोनों हँसते-खेलते पार गए और सब दोस्तों के साथ खुशियाँ बाँटीं!'}
+        ]
+      },
+      { id:'moon-rocket', category:'space', img:'/src/assets/images/story_space_cloud_1798093800614.jpg', age:'4–7', mins:4,
+        title:{en:'Bedtime Moon Rocket',hi:'चाँद की मीठी सैर'},
+        excerpt:{en:'A little girl and teddy wave to smiling stars.',hi:'नन्ही मीरा और टेडी चाँद-तारों से मिलने जाते हैं।'},
+        moral:{en:'Moral: Curiosity turns bedtime into gentle magic.',hi:'सीख: सपने और जिज्ञासा हर रात सुंदर बनाते हैं।'},
+        pages:[
+          {en:'Mira packed her teddy bear into a colorful rocket filled with star pillows.',hi:'मीरा अपने टेडी के साथ रंगीन रॉकेट में बैठकर तारों की ओर चली।'},
+          {en:'They zoomed past pastel planets and counted golden stars.',hi:'उन्होंने चमकते ग्रहों को नमस्ते किया और सुनहरे तारे गिने।'},
+          {en:'The smiling moon sang a soft lullaby until dreamtime.',hi:'मुस्कुराते चाँद ने मीठी लोरी सुनाई और मीरा सो गई।'}
+        ]
+      },
+      { id:'cloud-book', category:'fairy', img:'/assets/aistudio/fairy_6bc25dc3.jpg', contain:true, age:'3–6', mins:3,
+        title:{en:'The Cloud Book Club',hi:'बादल वाली किताब'},
+        excerpt:{en:'Every day Pari opens her glowing storybook on a cloud.',hi:'परी बादल पर बैठकर चमकती किताब पढ़ती है।'},
+        moral:{en:'Moral: Reading daily gives wings to your imagination.',hi:'सीख: रोज़ थोड़ा पढ़ना हमें स्मार्ट बनाता है।'},
+        pages:[
+          {en:'On a soft white cloud, Pari kept a book that glowed with every new word.',hi:'मुलायम सफेद बादल पर परी की जादुई किताब हर नया शब्द सीखने पर चमकती थी।'},
+          {en:'Whenever a child counted to ten or said Thank you, golden sparks flew out!',hi:'जब बच्चे गिनती सीखते या धन्यवाद कहते, सुनहरे तारे चमक उठते!'},
+          {en:'Read one page every day and watch the stars shine.',hi:'रोज़ एक पन्ना पढ़ो और अपने ज्ञान के तारे चमकाओ!'}
+        ]
+      },
+      { id:'kind-spider', category:'hero', img:'/src/assets/images/boy_spider_cloud_read_1798104543401.jpg', contain:true, age:'3–7', mins:3,
+        title:{en:'Spider Hero & The Kite',hi:'स्पाइडर हीरो और पतंग'},
+        excerpt:{en:'Our friendly web hero saves a kite with kindness.',hi:'प्यारा स्पाइडर हीरो सबकी मदद करना सिखाता है।'},
+        moral:{en:'Moral: Helping friends is the greatest superpower.',hi:'सीख: दूसरों की मदद ही असली सुपरपावर है।'},
+        pages:[
+          {en:'A pink kite got stuck on a tall tree branch in the park.',hi:'पार्क में एक सुंदर पतंग पेड़ की ऊँची डाल पर अटक गई।'},
+          {en:'Spider Hero gently brought the kite down safely with a smile.',hi:'स्पाइडर हीरो ने मुस्कुराते हुए पतंग सुरक्षित नीचे ला दी।'},
+          {en:'Sharing and helping makes you a true hero every day!',hi:'बाँटना और मदद करना हमें हर दिन सच्चा हीरो बनाता है!'}
+        ]
+      }
+    ];
+
+    const EPISODES = [
+      { id:'ep-r', thumb:'/assets/aistudio/fairy_6bc25dc3.jpg', title:{en:"Pari's Rainbow Colors",hi:'परी के इंद्रधनुषी रंग'}, meta:{en:'4 Scenes · Colors',hi:'4 दृश्य · रंग'}, bg:'linear-gradient(145deg,#4c1d95,#9333ea,#ec4899)',
+        scenes:[
+          {svg:`<div style="font-size:5rem;">🌈</div>`,en:'Look! Seven bright colors shine in a rainbow!',hi:'देखो! इंद्रधनुष में सात सुंदर रंग चमक रहे हैं!'},
+          {svg:`<div style="font-size:5rem;">🍎</div>`,en:'Red like sweet apples and bright roses.',hi:'लाल रंग मीठे सेब और गुलाब जैसा है।'},
+          {svg:`<div style="font-size:5rem;">☀️</div>`,en:'Yellow like the warm smiling sun.',hi:'पीला रंग चमकते सूरज जैसा प्यारा है।'},
+          {svg:`<div style="font-size:5rem;">🌿</div>`,en:'Green like happy trees and park grass.',hi:'हरा रंग पेड़ों की पत्तियों और घास का है।'}
+        ]
+      },
+      { id:'ep-c', thumb:'/src/assets/images/story_space_cloud_1798093800614.jpg', title:{en:'Counting Stars 1–10',hi:'तारों संग गिनती 1–10'}, meta:{en:'4 Scenes · Numbers',hi:'4 दृश्य · गिनती'}, bg:'linear-gradient(145deg,#1e1b4b,#4c1d95,#9d174d)',
+        scenes:[
+          {svg:`<div style="font-family:Fredoka;font-size:3.8rem;color:#fde047;">1 2 3</div>`,en:'One, two, three—wave to the moon!',hi:'एक, दो, तीन—चाँद को हाथ हिलाओ!'},
+          {svg:`<div style="font-family:Fredoka;font-size:3.8rem;color:#f9a8d4;">4 5 6</div>`,en:'Four, five, six—count floating clouds.',hi:'चार, पाँच, छह—उड़ते बादल गिनो।'},
+          {svg:`<div style="font-family:Fredoka;font-size:3.8rem;color:#67e8f9;">7 8 9</div>`,en:'Seven, eight, nine—rocket climbs high!',hi:'सात, आठ, नौ—रॉकेट ऊपर गया!'},
+          {svg:`<div style="font-family:Fredoka;font-size:4.4rem;color:#fef08a;">10!</div>`,en:'Ten! Great counting, little star!',hi:'दस! शाबाश नन्हे सितारे!'}
+        ]
+      },
+      { id:'ep-h', thumb:'/src/assets/images/boy_spider_cloud_read_1798104543401.jpg', title:{en:'Spider Hero Good Habits',hi:'स्पाइडर हीरो की अच्छी आदतें'}, meta:{en:'4 Scenes · Values',hi:'4 दृश्य · अच्छी सीख'}, bg:'linear-gradient(145deg,#1d4ed8,#4338ca,#be123c)',
+        scenes:[
+          {svg:`<div style="font-size:5rem;">🙏</div>`,en:'Say Hello, Please, and Thank You every day.',hi:'रोज़ नमस्ते, कृपया और धन्यवाद कहो।'},
+          {svg:`<div style="font-size:5rem;">🤝</div>`,en:'Sharing toys with friends doubles the joy.',hi:'खिलौने बाँटने से खुशियाँ दोगुनी होती हैं।'},
+          {svg:`<div style="font-size:5rem;">🧼</div>`,en:'Wash hands and keep your room tidy.',hi:'हाथ धोकर अपना कमरा साफ रखो।'},
+          {svg:`<div style="font-size:5rem;">⭐</div>`,en:'Kindness makes you a true superhero!',hi:'दयालुता तुम्हें सच्चा सुपरहीरो बनाती है!'}
+        ]
+      }
+    ];
+
+    const QUIZ_BANK = {
+      letters: [
+        { q:{en:'What does A stand for?',hi:'"अ" से कौन-सा फल होता है?'}, opts:{en:['Apple','Bus','Sun','Cup'],hi:['अनार','कमल','गाय','नल']}, ans:0 },
+        { q:{en:'What is the Hindi meaning of Mango?',hi:'"क" से कौन-सा फूल खिलता है?'}, opts:{en:['आम','सेब','केला','अंगूर'],hi:['कमल','खरगोश','तारा','शेर']}, ans:0 },
+        { q:{en:'Which letter starts the word Kite?',hi:'"प" से आसमान में क्या उड़ती है?'}, opts:{en:['K','M','P','B'],hi:['पतंग','मछली','नल','हाथी']}, ans:0 },
+        { q:{en:'Which word starts with Z?',hi:'"श" से जंगल का राजा कौन है?'}, opts:{en:['Zebra','Apple','Lion','Duck'],hi:['शेर','खरगोश','बत्तख','हाथी']}, ans:0 }
+      ],
+      counting: [
+        { q:{en:'What number comes after 19?',hi:'19 के बाद कौन-सी गिनती आती है?'}, opts:{en:['18','20','21','15'],hi:['18','20','21','15']}, ans:1 },
+        { q:{en:'What is 50 in Hindi?',hi:'पचास को अंकों में क्या लिखते हैं?'}, opts:{en:['पचास','तीस','साठ','बीस'],hi:['50','30','40','60']}, ans:0 },
+        { q:{en:'How many colors are in a rainbow?',hi:'इंद्रधनुष में कितने रंग होते हैं?'}, opts:{en:['5','6','7','8'],hi:['5','6','7','8']}, ans:2 },
+        { q:{en:'What is the last number in 1 to 100?',hi:'1 से 100 की आखिरी गिनती क्या है?'}, opts:{en:['90','99','100','80'],hi:['90','99','100','80']}, ans:2 }
+      ],
+      gk: [
+        { q:{en:'Which bird is India’s national bird?',hi:'भारत का राष्ट्रीय पक्षी कौन-सा है?'}, opts:{en:['Peacock','Owl','Duck','Hen'],hi:['मोर','उल्लू','बत्तख','मुर्गी']}, ans:0 },
+        { q:{en:'Which vegetable is orange and good for eyes?',hi:'कौन-सी सब्जी नारंगी रंग की होती है?'}, opts:{en:['Potato','Carrot','Onion','Peas'],hi:['आलू','गाजर','प्याज','मटर']}, ans:1 },
+        { q:{en:'Which vehicle flies in the sky?',hi:'आसमान में कौन-सा वाहन उड़ता है?'}, opts:{en:['Bus','Boat','Airplane','Train'],hi:['बस','नाव','हवाई जहाज','रेलगाड़ी']}, ans:2 },
+        { q:{en:'What helps us see the colorful world?',hi:'हमें देखने में कौन मदद करता है?'}, opts:{en:['Eyes','Ear','Foot','Hand'],hi:['आँखें','कान','पैर','हाथ']}, ans:0 }
+      ],
+      stories: [
+        { q:{en:'Who reads a glowing book on a cloud?',hi:'बादल पर चमकती किताब कौन पढ़ती है?'}, opts:{en:['Pari Fairy','Truck','Apple','Clock'],hi:['परी','ट्रक','सेब','घड़ी']}, ans:0 },
+        { q:{en:'What makes you a true superhero?',hi:'असली सुपरहीरो कौन बनता है?'}, opts:{en:['Helping others','Shouting','Fighting','Hiding'],hi:['मदद करना','चिल्लाना','लड़ना','भागना']}, ans:0 },
+        { q:{en:'What magic word shows thanks?',hi:'धन्यवाद कहने का सही तरीका क्या है?'}, opts:{en:['Thank you','Go away','No','Later'],hi:['धन्यवाद','जाओ','नहीं','कल']}, ans:0 },
+        { q:{en:'Who flew a rocket to the smiling moon?',hi:'मुस्कुराते चाँद तक रॉकेट कौन ले गई?'}, opts:{en:['Mira','Cat','Duck','Bus'],hi:['मीरा','बिल्ली','बत्तख','बस']}, ans:0 }
+      ]
+    };
+
+    /* =====================================================================
+       STATE VARIABLES & AUDIO HELPERS
+       ===================================================================== */
+    let currentStudyCat = 'az';
+    let currentSubFilter = 'swar'; // for varnamala ('swar'|'vyanjan') or counting ('1-20', etc.)
+    let selectedStudyItem = AZ_DATA[0];
+    let currentStoryFilter = 'all';
+    let activeStory = null, storyPageIdx = 0;
+    let activeEpisodeIdx = 0, activeSceneIdx = 0, videoTimer = null, isVideoPlaying = false;
+    let currentQuizTopic = 'letters', quizIdx = 0, quizRoundScore = 0, quizLocked = false;
+    let gateAnswer = 11;
+
+    function playChime(type) {
+      if (!state.sound) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const freqs = type === 'bell' ? [528, 792] : type === 'good' ? [523, 659, 784] : type === 'wrong' ? [280, 220] : [600];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = f;
+          const dur = type === 'bell' ? 1.1 : 0.25;
+          g.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.1);
+          g.gain.exponentialRampToValueAtTime(type === 'bell' ? 0.06 : 0.08, ctx.currentTime + idx * 0.1 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.1 + dur);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.1); osc.stop(ctx.currentTime + idx * 0.1 + dur + 0.05);
+        });
+      } catch {}
+    }
+
+    function speakText(text, forceLang) {
+      if (!state.sound || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const l = forceLang || state.lang;
+        u.lang = l === 'hi' ? 'hi-IN' : 'en-US';
+        u.rate = l === 'hi' ? 0.88 : 0.92;
+        u.pitch = 1.04;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function showReward(title, stars, desc) {
+      state.stars += stars;
+      saveState();
+      updateProgressUI();
+      playChime('good');
+      document.getElementById('rewardTitle').textContent = title;
+      document.getElementById('rewardStars').textContent = `+${stars} ★`;
+      document.getElementById('rewardDesc').textContent = desc;
+      document.getElementById('rewardModal').classList.add('open');
+    }
+
+    function updateProgressUI() {
+      const level = 1 + Math.floor(state.stars / 50);
+      const pct = Math.max(8, Math.min(98, (state.stars % 50) * 2));
+      document.getElementById('heroStarsLabel').textContent = I18N[state.lang].starsFmt(state.stars);
+      document.getElementById('heroLevelLabel').textContent = I18N[state.lang].levelFmt(level);
+      document.getElementById('heroMascotFill').style.width = `${pct}%`;
+      document.getElementById('heroMascotRunner').style.left = `${pct}%`;
+      document.getElementById('quizScoreLine').textContent = I18N[state.lang].totalStarsFmt(state.stars);
+    }
+
+    function t(k) { return I18N[state.lang][k]; }
+    function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+
+    /* =====================================================================
+       LANGUAGE & KID MODE SWITCHING
+       ===================================================================== */
+    function setLanguage(lang) {
+      state.lang = lang; saveState();
+      document.documentElement.lang = lang;
+      document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
+      document.getElementById('btnLangHi').classList.toggle('active', lang === 'hi');
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[lang][k]) el.textContent = I18N[lang][k];
+      });
+      document.getElementById('heroTitle').innerHTML = t('heroTitleHtml');
+      document.getElementById('videoPlayBtn').textContent = isVideoPlaying ? t('btnPause') : t('btnPlay');
+      document.getElementById('soundToggleBtn').textContent = state.sound ? t('soundOn') : t('soundOff');
+      if (lang === 'hi' && currentStudyCat === 'az') currentStudyCat = 'varnamala';
+      if (lang === 'en' && currentStudyCat === 'varnamala') currentStudyCat = 'az';
+      renderStudyTabs();
+      renderStudyBoard();
+      renderWritePicker();
+      renderMantras();
+      renderStories();
+      renderVideoPlaylist();
+      renderVideoScene();
+      renderQuiz();
+      updateProgressUI();
+      if (activeStory) renderStoryPage();
+    }
+
+    function setKidMode(mode, announce = true) {
+      state.kidMode = mode === 'boy' ? 'boy' : 'girl';
+      saveState();
+      document.body.setAttribute('data-kid-mode', state.kidMode);
+      document.getElementById('btnModeGirl').classList.toggle('active', state.kidMode === 'girl');
+      document.getElementById('btnModeBoy').classList.toggle('active', state.kidMode === 'boy');
+      const h = HERO_IMAGES[state.kidMode];
+      document.getElementById('heroMainImg').src = h.src;
+      document.getElementById('heroMainImg').alt = h.alt[state.lang];
+      document.getElementById('progressBuddyIcon').src = h.src;
+      document.getElementById('runnerImg').src = state.kidMode === 'girl' ? HERO_IMAGES.boy.src : HERO_IMAGES.girl.src;
+      document.getElementById('quizBuddyImg').src = state.kidMode === 'boy' ? HERO_IMAGES.boy.src : HERO_IMAGES.girl.src;
+      if (announce) {
+        playChime('tap');
+        showToast(state.kidMode === 'boy' ? (state.lang === 'hi' ? 'स्पाइडर हीरो मोड चालू!' : 'Spider Hero mode on!') : (state.lang === 'hi' ? 'परी मोड चालू!' : 'Pari Fairy mode on!'));
+      }
+    }
+
+    /* =====================================================================
+       STUDY BOARD RENDERING (A-Z, Varnamala, 1-100, 8 GK Categories)
+       ===================================================================== */
+    const STUDY_TABS = [
+      { id: 'az', en: 'A to Z', hi: 'A–Z' },
+      { id: 'varnamala', en: 'Varnamala', hi: 'पूरी वर्णमाला' },
+      { id: 'counting', en: '1–100', hi: '1–100 गिनती' },
+      { id: 'fruits', en: 'Fruits', hi: 'फल' },
+      { id: 'vegetables', en: 'Vegetables', hi: 'सब्जियाँ' },
+      { id: 'animals', en: 'Animals', hi: 'जानवर' },
+      { id: 'birds', en: 'Birds', hi: 'पक्षी' },
+      { id: 'colors', en: 'Colors', hi: 'रंग' },
+      { id: 'shapes', en: 'Shapes', hi: 'आकार' },
+      { id: 'vehicles', en: 'Vehicles', hi: 'वाहन' },
+      { id: 'body', en: 'Body Parts', hi: 'शरीर के अंग' }
+    ];
+
+    function renderStudyTabs() {
+      document.getElementById('studyTabs').innerHTML = STUDY_TABS.map((tab) =>
+        `<button type="button" class="tab-btn ${tab.id === currentStudyCat ? 'active' : ''}" onclick="setStudyCategory('${tab.id}')">${tab[state.lang]}</button>`
+      ).join('');
+    }
+
+    function setStudyCategory(cat) {
+      currentStudyCat = cat;
+      if (cat === 'varnamala') currentSubFilter = 'swar';
+      if (cat === 'counting') currentSubFilter = '1-20';
+      renderStudyTabs();
+      renderStudyBoard();
+    }
+
+    function setSubFilter(val) {
+      currentSubFilter = val;
+      renderStudyBoard();
+    }
+
+    function shapeSvg(shape, size = 46) {
+      const s = size;
+      if (shape === 'circle') return `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#7c3aed"/></svg>`;
+      if (shape === 'square') return `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><rect x="10" y="10" width="44" height="44" rx="8" fill="#ec4899"/></svg>`;
+      if (shape === 'triangle') return `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><polygon points="32,8 56,54 8,54" fill="#2563eb"/></svg>`;
+      if (shape === 'rectangle') return `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><rect x="6" y="16" width="52" height="32" rx="7" fill="#059669"/></svg>`;
+      if (shape === 'star') return `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><polygon points="32,6 39,23 58,24 43,36 48,54 32,44 16,54 21,36 6,24 25,23" fill="#eab308"/></svg>`;
+      if (shape === 'oval') return `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="26" ry="18" fill="#f97316"/></svg>`;
+      if (shape === 'diamond') return `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><polygon points="32,6 56,32 32,58 8,32" fill="#06b6d4"/></svg>`;
+      return `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><path d="M32 54 C32 54 8 38 8 22 C8 13 15 8 22 8 C27 8 30 11 32 15 C34 11 37 8 42 8 C49 8 56 13 56 22 C56 38 32 54 32 54 Z" fill="#f43f5e"/></svg>`;
+    }
+
+    function getActiveStudyItems() {
+      const subEl = document.getElementById('studySubFilters');
+      subEl.innerHTML = '';
+      if (currentStudyCat === 'az') return AZ_DATA;
+      if (currentStudyCat === 'varnamala') {
+        subEl.innerHTML = `
+          <button type="button" class="sub-chip ${currentSubFilter === 'swar' ? 'active' : ''}" onclick="setSubFilter('swar')">स्वर (अ से अः · 13)</button>
+          <button type="button" class="sub-chip ${currentSubFilter === 'vyanjan' ? 'active' : ''}" onclick="setSubFilter('vyanjan')">व्यंजन (क से ज्ञ · 36)</button>
+        `;
+        return currentSubFilter === 'vyanjan' ? VARNAMALA_VYANJAN : VARNAMALA_SWAR;
+      }
+      if (currentStudyCat === 'counting') {
+        const ranges = ['1-20', '21-40', '41-60', '61-80', '81-100'];
+        subEl.innerHTML = ranges.map((r) => `<button type="button" class="sub-chip ${currentSubFilter === r ? 'active' : ''}" onclick="setSubFilter('${r}')">${r}</button>`).join('');
+        const [a, b] = currentSubFilter.split('-').map(Number);
+        return NUMBERS_100.slice(a - 1, b);
+      }
+      const gk = GK_CATEGORIES[currentStudyCat];
+      return gk.items.map(([en, hi, icon], i) => ({
+        id: `${currentStudyCat}-${i}`,
+        en, hi, icon,
+        isColor: currentStudyCat === 'colors',
+        isShape: currentStudyCat === 'shapes'
+      }));
+    }
+
+    function renderStudyBoard() {
+      const items = getActiveStudyItems();
+      if (!selectedStudyItem || !items.some((x) => x.id === selectedStudyItem.id)) selectedStudyItem = items[0];
+
+      document.getElementById('studyGrid').innerHTML = items.map((item) => {
+        const learned = state.learnedCards.includes(item.id);
+        const active = selectedStudyItem && selectedStudyItem.id === item.id;
+        let visual = '';
+        let topLine = '';
+        let subLine = '';
+
+        if (currentStudyCat === 'az') {
+          visual = `<span class="flash-symbol">${item.sym}</span><span class="flash-art">${item.icon}</span>`;
+          topLine = item.en;
+          subLine = `<span class="flash-meaning">${item.hi}</span>`;
+        } else if (currentStudyCat === 'varnamala') {
+          visual = `<span class="flash-symbol">${item.sym}</span><span class="flash-art">${item.icon}</span>`;
+          topLine = item.hi;
+          subLine = ''; // Pure Hindi only!
+        } else if (currentStudyCat === 'counting') {
+          visual = `<span class="flash-symbol">${item.sym}</span>` + (item.num <= 20 ? `<span class="count-dots">${'<span class="count-dot"></span>'.repeat(item.num)}</span>` : '');
+          topLine = state.lang === 'hi' ? item.hi : item.en;
+          subLine = state.lang === 'en' ? `<span class="flash-meaning">${item.hi}</span>` : '';
+        } else if (item.isColor) {
+          visual = `<span class="flash-swatch" style="background:${item.icon};"></span>`;
+          topLine = state.lang === 'hi' ? item.hi : item.en;
+          subLine = state.lang === 'en' ? `<span class="flash-meaning">${item.hi}</span>` : '';
+        } else if (item.isShape) {
+          visual = shapeSvg(item.icon, 48);
+          topLine = state.lang === 'hi' ? item.hi : item.en;
+          subLine = state.lang === 'en' ? `<span class="flash-meaning">${item.hi}</span>` : '';
+        } else {
+          visual = `<span class="flash-art" style="font-size:2.6rem;">${item.icon}</span>`;
+          topLine = state.lang === 'hi' ? item.hi : item.en;
+          subLine = state.lang === 'en' ? `<span class="flash-meaning">${item.hi}</span>` : '';
+        }
+
+        return `
+          <button type="button" class="flash-card ${active ? 'active' : ''} ${learned ? 'learned' : ''}" onclick="selectStudyCard('${item.id}')">
+            ${visual}
+            <span class="flash-word">${topLine}</span>
+            ${subLine}
+          </button>`;
+      }).join('');
+
+      updateStudyDetailBar(selectedStudyItem);
+    }
+
+    function selectStudyCard(id) {
+      const items = getActiveStudyItems();
+      const item = items.find((x) => x.id === id);
+      if (!item) return;
+      selectedStudyItem = item;
+      if (!state.learnedCards.includes(id)) {
+        state.learnedCards.push(id);
+        state.stars += 2;
+        saveState();
+        updateProgressUI();
+      }
+      playChime('tap');
+      renderStudyBoard();
+      speakCurrentCard();
+    }
+
+    function updateStudyDetailBar(item) {
+      if (!item) return;
+      const badge = document.getElementById('detailBadge');
+      if (item.isColor) badge.innerHTML = `<span style="width:38px;height:38px;border-radius:50%;background:${item.icon};display:block;border:2px solid #fff;"></span>`;
+      else if (item.isShape) badge.innerHTML = shapeSvg(item.icon, 42);
+      else badge.textContent = item.sym || item.icon;
+
+      if (currentStudyCat === 'az') {
+        document.getElementById('detailTitle').textContent = `${item.sym} — ${item.en}`;
+        document.getElementById('detailDesc').textContent = item.hi;
+      } else if (currentStudyCat === 'varnamala') {
+        document.getElementById('detailTitle').textContent = `${item.sym} — ${item.hi}`;
+        document.getElementById('detailDesc').textContent = 'हिंदी वर्णमाला';
+      } else if (state.lang === 'hi') {
+        document.getElementById('detailTitle').textContent = item.hi;
+        document.getElementById('detailDesc').textContent = item.sym ? `गिनती: ${item.sym}` : '';
+      } else {
+        document.getElementById('detailTitle').textContent = item.sym ? `${item.sym} — ${item.en}` : item.en;
+        document.getElementById('detailDesc').textContent = item.hi;
+      }
+    }
+
+    function speakCurrentCard() {
+      const item = selectedStudyItem;
+      if (!item) return;
+      if (currentStudyCat === 'varnamala') return speakText(`${item.sym} से ${item.hi}`, 'hi');
+      if (currentStudyCat === 'az') return speakText(`${item.sym} for ${item.en}`, 'en');
+      if (state.lang === 'hi') return speakText(item.hi, 'hi');
+      return speakText(item.en, 'en');
+    }
+
+    function practiceCardOnSlate() {
+      if (currentStudyCat === 'az') { setWriteSet('az'); traceIdx = AZ_DATA.findIndex((x) => x.id === selectedStudyItem.id); }
+      else if (currentStudyCat === 'varnamala') { setWriteSet('hi'); traceIdx = [...VARNAMALA_SWAR, ...VARNAMALA_VYANJAN].findIndex((x) => x.id === selectedStudyItem.id); }
+      else if (currentStudyCat === 'counting' && selectedStudyItem.num <= 20) { setWriteSet('num'); traceIdx = selectedStudyItem.num - 1; }
+      if (traceIdx < 0) traceIdx = 0;
+      renderWritePicker();
+      scrollToSection('writing');
+    }
+
+    /* =====================================================================
+       MAGIC SCREEN WRITING SLATE (Touch + Mouse HTML5 Canvas)
+       ===================================================================== */
+    let writeSet = 'az';
+    let traceIdx = 0;
+    let inkColor = '#7c3aed';
+    let isErasing = false;
+    let isDrawing = false;
+    let lastPt = null;
+    const canvas = document.getElementById('writingCanvas');
+    const cctx = canvas.getContext('2d');
+
+    function getWriteList() {
+      if (writeSet === 'az') return AZ_DATA.map((x) => ({ ch: x.sym, sub: `${x.en} · ${x.hi}` }));
+      if (writeSet === 'hi') return [...VARNAMALA_SWAR, ...VARNAMALA_VYANJAN].map((x) => ({ ch: x.sym, sub: x.hi }));
+      if (writeSet === 'num') return NUMBERS_100.slice(0, 20).map((x) => ({ ch: x.sym, sub: state.lang === 'hi' ? x.hi : `${x.en} · ${x.hi}` }));
+      return [{ ch: '', sub: state.lang === 'hi' ? 'अपनी मर्ज़ी से चित्र बनाएँ' : 'Draw anything you like!' }];
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(180, Math.floor(rect.height * dpr));
+      cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawTraceWatermark();
+    }
+
+    function drawTraceWatermark() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      cctx.clearRect(0, 0, rect.width, rect.height);
+      const list = getWriteList();
+      const item = list[traceIdx] || list[0];
+      // Faint notebook ruling
+      cctx.strokeStyle = 'rgba(124, 58, 237, 0.1)';
+      cctx.lineWidth = 1.5;
+      cctx.beginPath();
+      cctx.moveTo(20, rect.height * 0.25); cctx.lineTo(rect.width - 20, rect.height * 0.25);
+      cctx.moveTo(20, rect.height * 0.78); cctx.lineTo(rect.width - 20, rect.height * 0.78);
+      cctx.stroke();
+
+      if (item.ch) {
+        cctx.save();
+        cctx.font = `700 ${Math.min(rect.height * 0.68, 220)}px Fredoka, "Noto Sans Devanagari", sans-serif`;
+        cctx.textAlign = 'center';
+        cctx.textBaseline = 'middle';
+        cctx.fillStyle = 'rgba(124, 58, 237, 0.13)';
+        cctx.strokeStyle = 'rgba(124, 58, 237, 0.28)';
+        cctx.setLineDash([8, 8]);
+        cctx.lineWidth = 3;
+        cctx.fillText(item.ch, rect.width / 2, rect.height * 0.54);
+        cctx.strokeText(item.ch, rect.width / 2, rect.height * 0.54);
+        cctx.restore();
+      }
+    }
+
+    function setWriteSet(set, btn) {
+      writeSet = set; traceIdx = 0;
+      document.querySelectorAll('#writeTabs .tab-btn').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      else {
+        const idx = ['az', 'hi', 'num', 'free'].indexOf(set);
+        document.querySelectorAll('#writeTabs .tab-btn')[idx]?.classList.add('active');
+      }
+      renderWritePicker();
+      drawTraceWatermark();
+    }
+
+    function renderWritePicker() {
+      const list = getWriteList();
+      const item = list[traceIdx] || list[0];
+      document.getElementById('traceBigLabel').textContent = item.ch || '🎨';
+      document.getElementById('traceSubLabel').textContent = item.sub;
+      document.getElementById('tracePicker').innerHTML = writeSet === 'free'
+        ? ''
+        : list.map((x, i) => `<button type="button" class="trace-key ${i === traceIdx ? 'active' : ''}" onclick="pickTrace(${i})">${x.ch}</button>`).join('');
+    }
+
+    function pickTrace(i) { traceIdx = i; renderWritePicker(); drawTraceWatermark(); speakTraceGuide(); }
+    function stepTrace(d) { const len = getWriteList().length; traceIdx = (traceIdx + d + len) % len; renderWritePicker(); drawTraceWatermark(); }
+    function speakTraceGuide() {
+      const item = getWriteList()[traceIdx];
+      if (!item || !item.ch) return;
+      if (writeSet === 'hi') speakText(`${item.ch} से ${item.sub}`, 'hi');
+      else speakText(`${item.ch}. ${item.sub.split('·')[0]}`, state.lang);
+    }
+    function setInk(c, btn) { isErasing = false; inkColor = c; document.querySelectorAll('.ink-btn').forEach((b) => b.classList.remove('active')); btn.classList.add('active'); document.getElementById('eraserBtn').style.background = ''; }
+    function toggleEraser() { isErasing = !isErasing; document.getElementById('eraserBtn').style.background = isErasing ? '#fde68a' : ''; }
+    function clearSlate() { drawTraceWatermark(); }
+    function completeWriting() {
+      state.writingsDone += 1;
+      showReward(state.lang === 'hi' ? 'वाह! बहुत सुंदर लिखा!' : 'Super Neat Writing!', 5, state.lang === 'hi' ? 'परी और स्पाइडर हीरो तुमसे बहुत खुश हैं।' : 'Pari Fairy and Spider Hero are proud of you!');
+      drawTraceWatermark();
+    }
+
+    function getCanvasPt(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    canvas.addEventListener('pointerdown', (e) => { isDrawing = true; lastPt = getCanvasPt(e); canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing) return;
+      const pt = getCanvasPt(e);
+      cctx.lineCap = 'round';
+      cctx.lineJoin = 'round';
+      cctx.setLineDash([]);
+      cctx.lineWidth = Number(document.getElementById('brushSizeSel').value) * (isErasing ? 1.8 : 1);
+      cctx.strokeStyle = isErasing ? '#fffdf9' : inkColor;
+      cctx.beginPath();
+      cctx.moveTo(lastPt.x, lastPt.y);
+      cctx.lineTo(pt.x, pt.y);
+      cctx.stroke();
+      lastPt = pt;
+    });
+    canvas.addEventListener('pointerup', () => { isDrawing = false; });
+    canvas.addEventListener('pointercancel', () => { isDrawing = false; });
+    window.addEventListener('resize', resizeCanvas);
+
+    /* =====================================================================
+       DEVOTIONAL MANTRAS SECTION
+       ===================================================================== */
+    function renderMantras() {
+      document.getElementById('mantrasGrid').innerHTML = MANTRAS.map((m) => `
+        <article class="mantra-card">
+          <div class="mantra-art"><img src="${m.img}" alt="${m.title[state.lang]}" referrerpolicy="no-referrer" /></div>
+          <div class="mantra-body">
+            <h3 class="mantra-deity">${m.title[state.lang]}</h3>
+            <div class="mantra-sanskrit">${m.text}</div>
+            <p class="mantra-meaning">${m.meaning[state.lang]}</p>
+            <div class="mantra-actions">
+              <button type="button" class="btn-saffron" onclick="playMantra('${m.id}')">${state.lang === 'hi' ? 'मंत्र सुनें' : 'Listen Mantra'}</button>
+              <button type="button" class="btn-ghost" onclick="stopMantraAudio()">${t('btnStopAudio')}</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+    function playMantra(id) {
+      const m = MANTRAS.find((x) => x.id === id);
+      if (!m) return;
+      playChime('bell');
+      setTimeout(() => speakText(m.text.replace(/\n/g, ' '), 'hi'), 380);
+    }
+    function stopMantraAudio() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+
+    /* =====================================================================
+       STORIES, VIDEOS, QUIZ & PARENT ZONE
+       ===================================================================== */
+    function filterStories(cat, btn) {
+      currentStoryFilter = cat;
+      btn.parentElement.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderStories();
+    }
+    function renderStories() {
+      const items = currentStoryFilter === 'all' ? STORIES : STORIES.filter((s) => s.category === currentStoryFilter);
+      document.getElementById('storiesGrid').innerHTML = items.map((s) => {
+        const done = state.readStories.includes(s.id);
+        return `<button type="button" class="story-card" onclick="openStory('${s.id}')">
+          <div class="story-cover"><img src="${s.img}" alt="${s.title[state.lang]}" style="${s.contain ? 'object-fit:contain;padding:8px;' : ''}" referrerpolicy="no-referrer" /></div>
+          <div class="story-body">
+            <div class="story-meta">${state.lang === 'hi' ? 'उम्र' : 'Ages'} ${s.age} · ${s.mins} ${state.lang === 'hi' ? 'मिनट' : 'min'}</div>
+            <h3 class="story-title">${s.title[state.lang]}</h3>
+            <p class="story-excerpt">${s.excerpt[state.lang]}</p>
+            <div class="story-footer"><span>${t('readNow')} →</span>${done ? `<span class="story-done">${t('alreadyRead')}</span>` : ''}</div>
+          </div>
+        </button>`;
+      }).join('');
+    }
+    function openStory(id) { activeStory = STORIES.find((s) => s.id === id); storyPageIdx = 0; renderStoryPage(); document.getElementById('storyModal').classList.add('open'); }
+    function renderStoryPage() {
+      if (!activeStory) return;
+      document.getElementById('storyModalTitle').textContent = activeStory.title[state.lang];
+      document.getElementById('readerArt').innerHTML = `<img src="${activeStory.img}" style="${activeStory.contain ? 'object-fit:contain;padding:10px;' : ''}" alt="${activeStory.title[state.lang]}" referrerpolicy="no-referrer" />`;
+      document.getElementById('readerText').textContent = activeStory.pages[storyPageIdx][state.lang];
+      document.getElementById('storyPageNum').textContent = `${storyPageIdx + 1} / ${activeStory.pages.length}`;
+      const m = document.getElementById('readerMoral');
+      m.style.display = storyPageIdx === activeStory.pages.length - 1 ? 'block' : 'none';
+      m.textContent = activeStory.moral[state.lang];
+      const already = state.readStories.includes(activeStory.id);
+      const btn = document.getElementById('markStoryDoneBtn');
+      btn.textContent = already ? t('alreadyRead') : t('btnMarkRead');
+      btn.disabled = already;
+    }
+    function changeStoryPage(d) { storyPageIdx = Math.max(0, Math.min(activeStory.pages.length - 1, storyPageIdx + d)); renderStoryPage(); }
+    function readCurrentStoryPage() { speakText(activeStory.pages[storyPageIdx][state.lang]); }
+    function markStoryComplete() {
+      if (!activeStory || state.readStories.includes(activeStory.id)) return;
+      state.readStories.push(activeStory.id);
+      closeModal('storyModal');
+      renderStories();
+      showReward(state.lang === 'hi' ? 'कहानी पूरी!' : 'Story Completed!', 10, activeStory.moral[state.lang]);
+    }
+
+    function renderVideoPlaylist() {
+      document.getElementById('videoPlaylist').innerHTML = EPISODES.map((ep, i) => `
+        <button type="button" class="episode-btn ${i === activeEpisodeIdx ? 'active' : ''}" onclick="selectEpisode(${i})">
+          <span class="episode-thumb"><img src="${ep.thumb}" alt="" referrerpolicy="no-referrer" /></span>
+          <span><strong style="display:block;font-family:var(--font-display);">${ep.title[state.lang]}</strong><span style="font-size:0.82rem;color:var(--ink-muted);">${ep.meta[state.lang]}</span></span>
+        </button>`).join('');
+    }
+    function selectEpisode(i) { activeEpisodeIdx = i; activeSceneIdx = 0; stopVideo(); renderVideoPlaylist(); renderVideoScene(); }
+    function renderVideoScene() {
+      const ep = EPISODES[activeEpisodeIdx], sc = ep.scenes[activeSceneIdx];
+      document.getElementById('videoScreen').style.background = ep.bg;
+      document.getElementById('videoSceneVisual').innerHTML = sc.svg;
+      document.getElementById('videoSubtitle').textContent = sc[state.lang];
+      document.getElementById('videoEpisodeLabel').textContent = `${activeSceneIdx + 1} / ${ep.scenes.length}`;
+      document.getElementById('videoSceneDots').innerHTML = ep.scenes.map((_, i) => `<span class="scene-dot ${i === activeSceneIdx ? 'active' : ''}"></span>`).join('');
+    }
+    function toggleVideoPlay() {
+      if (isVideoPlaying) return stopVideo();
+      isVideoPlaying = true;
+      document.getElementById('videoScreen').classList.add('playing');
+      document.getElementById('videoPlayBtn').textContent = t('btnPause');
+      speakText(EPISODES[activeEpisodeIdx].scenes[activeSceneIdx][state.lang]);
+      videoTimer = setInterval(() => {
+        const ep = EPISODES[activeEpisodeIdx];
+        if (activeSceneIdx < ep.scenes.length - 1) { activeSceneIdx++; renderVideoScene(); speakText(ep.scenes[activeSceneIdx][state.lang]); }
+        else stopVideo();
+      }, 4200);
+    }
+    function stopVideo() { isVideoPlaying = false; clearInterval(videoTimer); document.getElementById('videoScreen').classList.remove('playing'); document.getElementById('videoPlayBtn').textContent = t('btnPlay'); }
+    function nextVideoScene() { const ep = EPISODES[activeEpisodeIdx]; activeSceneIdx = (activeSceneIdx + 1) % ep.scenes.length; renderVideoScene(); speakText(ep.scenes[activeSceneIdx][state.lang]); }
+
+    function setQuizTopic(topic, btn) { currentQuizTopic = topic; btn.parentElement.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active')); btn.classList.add('active'); restartQuiz(); }
+    function restartQuiz() { quizIdx = 0; quizRoundScore = 0; quizLocked = false; document.getElementById('quizBuddyMsg').textContent = t('buddyReady'); renderQuiz(); }
+    function renderQuiz() {
+      const list = QUIZ_BANK[currentQuizTopic], item = list[quizIdx];
+      document.getElementById('quizMeta').textContent = t('qMetaFmt')(quizIdx + 1, list.length);
+      document.getElementById('quizQuestion').textContent = item.q[state.lang];
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('quizNextBtn').style.display = 'none';
+      document.getElementById('quizOptions').innerHTML = item.opts[state.lang].map((label, i) => `<button type="button" class="quiz-opt" onclick="answerQuiz(${i}, this)">${label}</button>`).join('');
+      quizLocked = false;
+    }
+    function answerQuiz(choice, btn) {
+      if (quizLocked) return; quizLocked = true;
+      const item = QUIZ_BANK[currentQuizTopic][quizIdx];
+      const btns = document.querySelectorAll('#quizOptions .quiz-opt');
+      btns.forEach((b) => (b.disabled = true));
+      if (choice === item.ans) {
+        btn.classList.add('correct'); quizRoundScore++; state.stars += 5; saveState(); updateProgressUI(); playChime('good');
+        document.getElementById('quizFeedback').textContent = t('buddyGreat');
+        document.getElementById('quizBuddyMsg').textContent = t('buddyGreat');
+      } else {
+        btn.classList.add('wrong'); btns[item.ans].classList.add('correct'); playChime('wrong');
+        document.getElementById('quizFeedback').textContent = t('buddyTry');
+        document.getElementById('quizBuddyMsg').textContent = t('buddyTry');
+      }
+      document.getElementById('quizNextBtn').style.display = 'inline-flex';
+    }
+    function nextQuizQuestion() {
+      const list = QUIZ_BANK[currentQuizTopic];
+      if (quizIdx < list.length - 1) { quizIdx++; renderQuiz(); }
+      else {
+        const pct = Math.round((quizRoundScore / list.length) * 100);
+        if (pct > state.bestQuizPct) state.bestQuizPct = pct;
+        saveState();
+        showReward(state.lang === 'hi' ? 'क्विज़ पूरा!' : 'Quiz Complete!', 5, `${quizRoundScore} / ${list.length} (${pct}%)`);
+        restartQuiz();
+      }
+    }
+
+    function openParentZone() {
+      const a = 4 + Math.floor(Math.random() * 6), b = 3 + Math.floor(Math.random() * 6);
+      gateAnswer = a + b;
+      document.getElementById('gateQuestion').textContent = `${a} + ${b} = ?`;
+      document.getElementById('gateInput').value = '';
+      document.getElementById('gateError').textContent = '';
+      document.getElementById('parentGateView').style.display = 'block';
+      document.getElementById('parentDashView').style.display = 'none';
+      showResetConfirm(false);
+      document.getElementById('parentModal').classList.add('open');
+    }
+    function checkParentGate() {
+      if (parseInt(document.getElementById('gateInput').value, 10) === gateAnswer) {
+        document.getElementById('parentGateView').style.display = 'none';
+        document.getElementById('parentDashView').style.display = 'block';
+        refreshParentStats();
+      } else {
+        document.getElementById('gateError').textContent = state.lang === 'hi' ? 'सही जोड़ लिखें!' : 'Try again!';
+      }
+    }
+    function refreshParentStats() {
+      document.getElementById('statStars').textContent = state.stars;
+      document.getElementById('statStories').textContent = `${state.readStories.length} / ${STORIES.length}`;
+      document.getElementById('statCards').textContent = state.learnedCards.length;
+      document.getElementById('statBestQuiz').textContent = `${state.bestQuizPct}%`;
+      document.getElementById('soundToggleBtn').textContent = state.sound ? t('soundOn') : t('soundOff');
+    }
+    function toggleSound() { state.sound = !state.sound; saveState(); refreshParentStats(); }
+    function showResetConfirm(s) { document.getElementById('resetInitBtn').style.display = s ? 'none' : 'inline-flex'; document.getElementById('resetConfirmBtn').style.display = s ? 'inline-flex' : 'none'; }
+    function confirmResetProgress() {
+      const keepLang = state.lang, keepMode = state.kidMode;
+      state = { ...defaultState, lang: keepLang, kidMode: keepMode };
+      saveState(); showResetConfirm(false); refreshParentStats(); updateProgressUI(); renderStories(); renderStudyBoard();
+      showToast(state.lang === 'hi' ? 'प्रोग्रेस रीसेट हो गई' : 'Progress cleared');
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach((m) => m.addEventListener('click', (e) => { if (e.target === m) closeModal(m.id); }));
+
+    /* Boot */
+    (function init() {
+      setKidMode(state.kidMode || 'girl', false);
+      setLanguage(state.lang || 'en');
+      resizeCanvas();
+    })();
+  </script>
+</body>
+</html>
