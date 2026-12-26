@@ -297,6 +297,189 @@
     .df-tab:hover, .df-tab.active { transform: translateY(-2px); border-color: var(--df-col, var(--c1)); box-shadow: 0 0 0 3px rgba(139,92,246,.18); }
     .df-icon { width: 52px; height: 52px; border-radius: 16px; background: var(--df-col, var(--c1)); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--fd); font-weight: 700; font-size: 1.35rem; flex-shrink: 0; }
 
+    /* Auto-Play & Manual Mode Controls */
+    .ap-bar { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ap-toggle, .ap-stop {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+      font-family: var(--fd); font-size: .82rem; font-weight: 700; min-height: 36px;
+      transition: transform 140ms ease, background 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+      white-space: nowrap;
+    }
+    .ap-toggle {
+      background: #fff; color: var(--c1d); border: 2px solid var(--bdr2);
+      box-shadow: 0 4px 12px -6px rgba(76,29,149,.28);
+    }
+    .ap-toggle:hover { transform: translateY(-1px); border-color: var(--c1); }
+    .ap-toggle.on {
+      background: linear-gradient(135deg,#10b981,#059669); color: #fff; border-color: #047857;
+      box-shadow: 0 0 0 3px rgba(16,185,129,.25), 0 8px 18px -6px rgba(5,150,105,.45);
+    }
+    .ap-stop {
+      background: #fee2e2; color: #b91c1c; border: 2px solid #fca5a5;
+    }
+    .ap-stop:hover:not(:disabled) { background: #fecaca; transform: translateY(-1px); }
+    .ap-stop:disabled { opacity: .45; cursor: default; }
+    .ap-bar.dark .ap-toggle:not(.on) {
+      background: rgba(255,255,255,.16); color: #fef08a; border-color: rgba(253,224,71,.55);
+    }
+    .ap-bar.dark .ap-stop { background: rgba(239,68,68,.24); color: #fecaca; border-color: rgba(252,165,165,.55); }
+    .ap-active {
+      outline: 3.5px solid #f59e0b !important; outline-offset: 2px;
+      box-shadow: 0 0 0 6px rgba(250,204,21,.34), 0 14px 28px -10px rgba(124,58,237,.42) !important;
+      transform: translateY(-3px) scale(1.02) !important;
+      z-index: 3; position: relative;
+    }
+    .ap-status {
+      font-size: .78rem; font-weight: 700; color: var(--muted); padding: 3px 9px;
+      background: rgba(255,255,255,.75); border-radius: 999px; border: 1px solid var(--bdr);
+    }
+    .ap-bar.dark .ap-status { background: rgba(255,255,255,.14); color: #e2e8f0; border-color: rgba(255,255,255,.25); }
+
+    /* Upgraded 3D Sea Creature Cards */
+    .sea-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 14px; }
+    @media (max-width: 520px) { .sea-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+    .sea-card {
+      background: #fff; border: 2px solid #bae6fd; border-radius: 22px; padding: 11px;
+      text-align: center; display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 8px 20px -10px rgba(2,132,199,.28); transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .sea-card:hover { transform: translateY(-3px); border-color: #0284c7; box-shadow: 0 14px 26px -10px rgba(2,132,199,.38); }
+    .sea-img-wrap {
+      width: 100%; aspect-ratio: 1/1; border-radius: 16px; overflow: hidden;
+      background: linear-gradient(180deg,#cffafe,#e0f2fe); border: 1.5px solid #e0f2fe;
+    }
+    .sea-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 220ms ease; }
+    .sea-card:hover .sea-img-wrap img { transform: scale(1.05); }
+    .sea-en { font-family: var(--fd); font-size: 1.02rem; font-weight: 700; color: #0c4a6e; line-height: 1.2; }
+    .sea-hi { font-family: "Noto Sans Devanagari", sans-serif; font-size: .92rem; font-weight: 700; color: #0284c7; line-height: 1.25; }
+    .sea-fact { font-size: .79rem; color: #334155; line-height: 1.38; margin-top: auto; }
+
+    /* Rich Bilingual Parent Zone Section */
+    .pz-sec { background: linear-gradient(180deg,#fdf2f8,#f5f3ff 55%,#fff7ed); border-top: 2px solid #fbcfe8; border-bottom: 2px solid #fde68a; }
+    .pz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pz-tab {
+      padding: 8px 14px; border-radius: 999px; background: #fff; border: 1.8px solid var(--bdr2);
+      font-family: var(--fd); font-size: .84rem; font-weight: 600; color: var(--ink2);
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .pz-tab.active, .pz-tab:hover { background: var(--pz-col, var(--c1d)); color: #fff; border-color: var(--pz-col, var(--c1d)); }
+    .pz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; }
+    @media (max-width: 520px) { .pz-grid { grid-template-columns: 1fr; } }
+    .pz-card {
+      background: #fff; border: 2px solid var(--bdr); border-top: 5px solid var(--pz-col, var(--c1));
+      border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 9px;
+      box-shadow: 0 10px 24px -14px rgba(76,29,149,.26); transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+    .pz-card:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(76,29,149,.34); }
+    .pz-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pz-cat-badge {
+      padding: 3px 10px; border-radius: 999px; font-family: var(--fd); font-size: .72rem; font-weight: 700;
+      color: var(--pz-col, var(--c1d)); background: color-mix(in srgb, var(--pz-col, #8b5cf6) 13%, #fff);
+    }
+    .pz-age { font-size: .74rem; font-weight: 700; color: var(--muted); background: var(--soft); padding: 3px 9px; border-radius: 999px; }
+    .pz-title-en { font-family: var(--fd); font-size: 1.05rem; font-weight: 700; color: #1e1b4b; line-height: 1.28; }
+    .pz-title-hi { font-family: "Noto Sans Devanagari", sans-serif; font-size: .95rem; font-weight: 700; color: var(--pz-col, var(--c1d)); line-height: 1.3; }
+    .pz-body-en { font-size: .86rem; color: #334155; line-height: 1.5; }
+    .pz-body-hi { font-family: "Noto Sans Devanagari", sans-serif; font-size: .86rem; color: #475569; line-height: 1.55; background: #faf5ff; padding: 8px 10px; border-radius: 12px; border-left: 3px solid var(--pz-col, var(--c1)); }
+    .pz-ft { margin-top: auto; padding-top: 4px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pz-speak-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+      background: var(--pz-col, var(--c1d)); color: #fff; font-family: var(--fd); font-size: .82rem; font-weight: 700;
+      transition: transform 140ms ease, opacity 140ms ease;
+    }
+    .pz-speak-btn:hover { transform: translateY(-1px); opacity: .94; }
+    .pz-speak-btn.speaking { background: #dc2626; }
+
+    /* Global Full-App Auto-Play Master Switch & Floating Dock */
+    .hdr-ap-btn {
+      display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 11px;
+      border-radius: 999px; background: #fff; border: 1.8px solid var(--bdr2); color: var(--c1d);
+      font-family: var(--fd); font-size: .78rem; font-weight: 700; white-space: nowrap;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease, transform 140ms ease;
+    }
+    .hdr-ap-btn:hover { transform: translateY(-1px); border-color: var(--c1); }
+    .hdr-ap-btn.on {
+      background: linear-gradient(135deg,#10b981,#059669); color: #fff; border-color: #047857;
+      box-shadow: 0 0 0 3px rgba(16,185,129,.25);
+    }
+    @media (max-width: 640px) { .hdr-ap-btn .hap-txt { display: none; } .hdr-ap-btn { padding: 0 9px; } }
+
+    .app-mode-bar {
+      display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin-top: 14px; padding: 6px; border-radius: 999px;
+      background: rgba(255,255,255,.82); border: 1.8px solid var(--bdr2);
+      box-shadow: 0 8px 22px -12px rgba(76,29,149,.28); backdrop-filter: blur(8px);
+    }
+    .amb-btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: 999px;
+      font-family: var(--fd); font-size: .86rem; font-weight: 700; color: var(--ink2);
+      background: transparent; transition: all 160ms ease; min-height: 38px;
+    }
+    .amb-btn.active {
+      background: linear-gradient(135deg,#7c3aed,#ec4899); color: #fff;
+      box-shadow: 0 6px 14px -6px rgba(124,58,237,.5);
+    }
+    .amb-btn.auto.active {
+      background: linear-gradient(135deg,#10b981,#059669); color: #fff;
+      box-shadow: 0 6px 14px -6px rgba(5,150,105,.55);
+    }
+
+    .full-ap-dock {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%) translateY(130%);
+      z-index: 90; width: min(680px, calc(100vw - 24px));
+      background: rgba(24,16,48,.94); color: #fff; border: 2px solid rgba(250,204,21,.65);
+      border-radius: 22px; padding: 10px 14px; backdrop-filter: blur(12px);
+      box-shadow: 0 20px 44px rgba(0,0,0,.42);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      opacity: 0; pointer-events: none; transition: transform 240ms ease, opacity 220ms ease;
+    }
+    .full-ap-dock.open { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+    .fad-info { display: flex; flex-direction: column; gap: 1px; min-width: 150px; flex: 1; }
+    .fad-kicker { font-size: .7rem; font-weight: 700; color: #fde047; letter-spacing: .04em; text-transform: uppercase; }
+    .fad-title { font-family: var(--fd); font-size: .95rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fad-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .fad-b {
+      height: 34px; padding: 0 11px; border-radius: 999px; font-family: var(--fd); font-size: .78rem; font-weight: 700;
+      background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.25);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .fad-b:hover { background: rgba(255,255,255,.26); }
+    .fad-b.pause { background: #facc15; color: #1e1b4b; border-color: #fde047; }
+    .fad-b.stop { background: #ef4444; color: #fff; border-color: #fca5a5; }
+
+    /* In-Place Folder Viewer Stage (All features open right inside the folder!) */
+    #featurePool { display: none !important; }
+    .feature-stage-wrap {
+      display: none; margin-top: 6px; border-radius: 26px; overflow: hidden;
+      border: 2.5px solid var(--bdr2); background: #fff;
+      box-shadow: 0 22px 48px -20px rgba(76,29,149,.35);
+      animation: stagePop 220ms ease-out;
+    }
+    .feature-stage-wrap.open { display: block; }
+    @keyframes stagePop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .feature-stage-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 12px 18px; background: linear-gradient(90deg,#f5f3ff,#fdf2f8);
+      border-bottom: 1.5px solid var(--bdr);
+    }
+    .fsb-back {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 999px;
+      background: #fff; border: 2px solid var(--c1); color: var(--c1d);
+      font-family: var(--fd); font-size: .86rem; font-weight: 700; min-height: 38px;
+      box-shadow: 0 4px 12px -6px rgba(124,58,237,.35);
+    }
+    .fsb-back:hover { background: var(--c1d); color: #fff; }
+    .fsb-title { font-family: var(--fd); font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+    .fsb-close {
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px; border-radius: 999px;
+      background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5;
+      font-family: var(--fd); font-size: .82rem; font-weight: 700;
+    }
+    #featureStageMount > .sec { padding: 26px 0 30px; margin: 0; }
+    #featureStageMount .container { padding-left: 18px; padding-right: 18px; }
+    #appFolders.has-open-feature .play-folder-grid { display: none; }
+    .in-place-hint { font-size: .82rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
     /* Mantras & Adsterra */
     .mantra-sans { font-family: 'Noto Sans Devanagari',sans-serif; font-size: 1rem; line-height: 1.85; font-weight: 600; background: #fffbeb; border: 1px solid rgba(217,119,6,.22); border-radius: 12px; padding: 10px 12px; color: #451a03; }
     .mantra-line { display: block; padding: 2px 6px; border-radius: 8px; transition: background 220ms ease, color 220ms ease; }
@@ -361,12 +544,17 @@
         <a href="#appFolders" class="nav-a" data-i18n="navFolders">2 Folders</a>
         <a href="#relations" class="nav-a" data-i18n="navRelations">Relations</a>
         <a href="#solarSystem" class="nav-a" data-i18n="navSolar">Solar System</a>
+        <a href="#ocean" class="nav-a" data-i18n="navSea">Sea</a>
         <a href="#actionSection" class="nav-a" data-i18n="navActivities">Activities</a>
-        <a href="#game" class="nav-a" data-i18n="navGame">Games</a>
         <a href="#mantras" class="nav-a" data-i18n="navMantras">Mantras</a>
+        <a href="#parentZoneSection" class="nav-a" data-i18n="navParent">Parent Zone</a>
       </nav>
 
       <div class="hdr-right">
+        <button type="button" class="hdr-ap-btn" id="hdrApBtn" onclick="toggleFullAppAutoPlay()" aria-pressed="false" title="Full App Auto-Play / Manual Mode">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <span class="hap-txt" id="hdrApTxt">Manual</span>
+        </button>
         <button type="button" class="eye-btn" id="eyeProtectBtn" onclick="toggleEyeProtect()" aria-pressed="false" title="Eye Protection Mode">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
           <span class="eye-txt" data-i18n="eyeLabel">Eye Protection</span>
@@ -398,9 +586,18 @@
             </button>
           </div>
           <div class="h-acts">
-            <a href="#study" class="bp" data-i18n="btnStart">Start Learning</a>
-            <button type="button" class="bs" onclick="openParentZone()" data-i18n="btnParent">Parent Zone</button>
+            <a href="#appFolders" class="bp" data-i18n="btnStart">Open 2 Folders</a>
+            <button type="button" class="bs" onclick="scrollToId('parentZoneSection')" data-i18n="btnParent">Parent Zone</button>
             <button type="button" class="bg" onclick="testBabyVoice()" data-i18n="btnVoiceTest">Test Baby Voice</button>
+          </div>
+          <div class="app-mode-bar" role="group" aria-label="App Play Mode">
+            <button type="button" class="amb-btn active" id="heroModeManual" onclick="setFullAppMode('manual')">
+              <span data-i18n="modeManual">Manual Mode</span>
+            </button>
+            <button type="button" class="amb-btn auto" id="heroModeAuto" onclick="setFullAppMode('auto')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <span data-i18n="modeFullAuto">Full App Auto-Play</span>
+            </button>
           </div>
           <div class="p-strip">
             <span class="b-av" style="width:40px;height:40px;"><img id="progBuddy" src="/assets/aistudio/fairy_6bc25dc3.jpg" alt="" /></span>
@@ -448,7 +645,10 @@
           </div>
           <div class="tbar" id="studyTabs"></div>
         </div>
-        <div class="sbar" id="studySub"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div class="sbar" id="studySub" style="margin-bottom:0;"></div>
+          <div class="ap-bar" id="apBar-study" data-ap-bar="study"></div>
+        </div>
         <div class="grid-cards" id="studyGrid"></div>
       </div>
     </section>
@@ -461,6 +661,7 @@
             <span class="s-bi"><img src="/src/assets/images/mantra_vishnu_1798109459754.jpg" alt="" /></span>
             <div><h2 class="s-h" style="color:#7c2d12;" data-i18n="dashHeading">10 Avatars of Lord Vishnu (दशावतार)</h2><p class="s-p" style="color:#9a3412;" data-i18n="dashSub">Tap any avatar to hear its simple story and importance in a sweet voice.</p></div>
           </div>
+          <div class="ap-bar" id="apBar-dashavatar" data-ap-bar="dashavatar"></div>
         </div>
         <div class="wide-banner"><img src="/src/assets/images/dashavatar_banner_1798284953108.jpg" alt="Lord Vishnu Dashavatar cartoon banner" /></div>
         <div class="grid-3" id="dashGrid"></div>
@@ -475,6 +676,7 @@
             <span class="s-bi"><img src="/src/assets/images/story_ram_krishna_1798284954638.jpg" alt="" /></span>
             <div><h2 class="s-h" data-i18n="godHeading">God Stories &amp; Video Player</h2><p class="s-p" data-i18n="godSub">Ramayana, Mahabharata, Krishna, Hanuman &amp; Ganesha — plus add your own YouTube videos!</p></div>
           </div>
+          <div class="ap-bar" id="apBar-godstories" data-ap-bar="godstories"></div>
         </div>
 
         <div class="wide-player" id="godWidePlayer">
@@ -505,6 +707,7 @@
             <span class="s-bi"><img src="/src/assets/images/sanskar_ceremony_1798284953253.jpg" alt="" /></span>
             <div><h2 class="s-h" style="color:#7c2d12;" data-i18n="sansHeading">16 Sanskar (सनातन धर्म के 16 संस्कार)</h2><p class="s-p" style="color:#9a3412;" data-i18n="sansSub">Simple meanings of all 16 sacred traditions with voice narration.</p></div>
           </div>
+          <div class="ap-bar" id="apBar-sanskar" data-ap-bar="sanskar"></div>
         </div>
         <div class="wide-banner"><img src="/src/assets/images/sanskar_ceremony_1798284953253.jpg" alt="Indian family 16 Sanskar blessing ceremony" /></div>
         <div class="grid-4" id="sanskarGrid"></div>
@@ -540,6 +743,14 @@
           </button>
         </div>
         <div class="play-folder-grid" id="playFolderGrid"></div>
+        <div class="feature-stage-wrap" id="featureStageWrap" aria-live="polite">
+          <div class="feature-stage-bar">
+            <button type="button" class="fsb-back" onclick="closeActiveFeature()">← Back to Folders</button>
+            <div class="fsb-title" id="featureStageTitle">Feature</div>
+            <button type="button" class="fsb-close" onclick="closeActiveFeature()">Close</button>
+          </div>
+          <div id="featureStageMount"></div>
+        </div>
       </div>
     </section>
 
@@ -555,6 +766,7 @@
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div class="ap-bar" id="apBar-relations" data-ap-bar="relations"></div>
             <button type="button" class="pf-back-btn" onclick="scrollToId('appFolders')">2 Folders</button>
             <button type="button" class="bg" onclick="openPosterModal('/assets/aistudio/Name-of-Relations-in-Hindi-and-English_a75fb36f.webp','Name of Relations (रिश्तों के नाम)')" data-i18n="btnViewPoster">Zoom Poster</button>
           </div>
@@ -583,6 +795,7 @@
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div class="ap-bar dark" id="apBar-solarSystem" data-ap-bar="solarSystem"></div>
             <button type="button" class="pf-back-btn" onclick="scrollToId('appFolders')">2 Folders</button>
             <button type="button" class="bg" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4);" onclick="openPosterModal('/assets/aistudio/image_e0dd395_d8e94cc0.jpg','हमारे सौर मंडल के 8 ग्रह (Solar System)')" data-i18n="btnViewPoster">Zoom Poster</button>
           </div>
@@ -606,6 +819,7 @@
         <div id="actionSection" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 12px;">
           <h3 style="font-family:var(--fd);font-size:1.45rem;" data-i18n="actTitle">28 Action Verbs (गतिविधियाँ)</h3>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div class="ap-bar" id="apBar-actions" data-ap-bar="actions"></div>
             <button type="button" class="pf-back-btn" onclick="scrollToId('appFolders')">2 Folders</button>
             <button type="button" class="bg" onclick="openActionChart()" data-i18n="btnActChart">View Full Action Poster</button>
           </div>
@@ -628,17 +842,19 @@
         <div class="s-hd">
           <div class="s-tg">
             <span class="s-bi"><img src="/src/assets/images/ocean_world_scene_1798284953517.jpg" alt="" /></span>
-            <div><h2 class="s-h" style="color:#0c4a6e;" data-i18n="oceanHeading">Ocean World (समुद्र की दुनिया)</h2><p class="s-p" style="color:#0369a1;" data-i18n="oceanSub">Meet amazing sea creatures and hear fun facts aloud.</p></div>
+            <div><h2 class="s-h" style="color:#0c4a6e;" data-i18n="oceanHeading">Sea Animals &amp; Ocean World (समुद्र की दुनिया)</h2><p class="s-p" style="color:#0369a1;" data-i18n="oceanSub">Meet 12 colorful 3D sea creatures — tap any card or turn on Auto-Play to hear fun facts!</p></div>
           </div>
+          <div class="ap-bar" id="apBar-ocean" data-ap-bar="ocean"></div>
         </div>
         <div class="wide-banner"><img src="/src/assets/images/ocean_world_scene_1798284953517.jpg" alt="Underwater ocean creatures panorama" /></div>
-        <div class="grid-4" id="oceanGrid"></div>
+        <div class="sea-grid" id="oceanGrid"></div>
 
         <div class="s-hd" style="margin-top:44px;">
           <div class="s-tg">
             <span class="s-bi"><img src="/src/assets/images/wonder_taj_mahal_1798284955395.jpg" alt="" /></span>
             <div><h2 class="s-h" style="color:#1e3a8a;" data-i18n="wondersHeading">7 Wonders of the World (दुनिया के 7 अजूबे)</h2><p class="s-p" style="color:#334155;" data-i18n="wondersSub">Explore the Taj Mahal and 6 more famous wonders around Earth.</p></div>
           </div>
+          <div class="ap-bar" id="apBar-wonders" data-ap-bar="wonders"></div>
         </div>
         <div class="wide-banner"><img src="/src/assets/images/wonders_world_collage_1798284953348.jpg" alt="Seven wonders of the world collage" /></div>
         <div class="grid-3" id="wondersGrid"></div>
@@ -727,6 +943,7 @@
             <div><h2 class="s-h" style="color:#7c2d12;" data-i18n="mantrasHeading">Mantras &amp; Prayers</h2><p class="s-p" style="color:#9a3412;" data-i18n="mantrasSub">Crystal-clear calm devotional voice with line-by-line highlights.</p></div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <div class="ap-bar" id="apBar-mantras" data-ap-bar="mantras"></div>
             <button type="button" class="bg" id="mantraBellBtn" style="background:#fff;color:#78350f;border:1.5px solid #f59e0b;" onclick="toggleMantraBell()">Bell: ON</button>
             <button type="button" class="bg" style="background:#fde68a;color:#78350f;" onclick="stopMantra()">Stop Audio</button>
           </div>
@@ -743,6 +960,7 @@
             <span class="s-bi"><img src="/assets/aistudio/fairy_6bc25dc3.jpg" alt="" /></span>
             <div><h2 class="s-h" data-i18n="storiesHeading">Fairy &amp; Hero Stories</h2><p class="s-p" data-i18n="storiesSub">Read illustrated stories aloud.</p></div>
           </div>
+          <div class="ap-bar" id="apBar-stories" data-ap-bar="stories"></div>
         </div>
         <div class="grid-4" id="storiesGrid"></div>
       </div>
@@ -756,6 +974,7 @@
             <span class="s-bi"><img src="/src/assets/images/story_space_cloud_1798093800614.jpg" alt="" /></span>
             <div><h2 class="s-h" data-i18n="vidHeading">Animated Mini-Shows</h2><p class="s-p" data-i18n="vidSub">Watch friendly bilingual mini-episodes with sweet narration.</p></div>
           </div>
+          <div class="ap-bar" id="apBar-videos" data-ap-bar="videos"></div>
         </div>
         <div class="poster-split" style="gap:18px;align-items:start;">
           <div>
@@ -783,14 +1002,17 @@
             <span class="s-bi"><img src="/src/assets/images/boy_spider_cloud_read_1798104543401.jpg" alt="" /></span>
             <div><h2 class="s-h" data-i18n="quizHeading">Spider Hero Quiz</h2><p class="s-p" data-i18n="quizSub">Answer fun questions and collect reward stars.</p></div>
           </div>
-          <div class="tbar">
-            <button class="tbtn active" onclick="setQuizTopic('letters',this)">Letters</button>
-            <button class="tbtn" onclick="setQuizTopic('counting',this)">Counting</button>
-            <button class="tbtn" onclick="setQuizTopic('gk',this)">GK</button>
-            <button class="tbtn" onclick="setQuizTopic('stories',this)">Stories</button>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <div class="tbar">
+              <button class="tbtn active" onclick="setQuizTopic('letters',this)">Letters</button>
+              <button class="tbtn" onclick="setQuizTopic('counting',this)">Counting</button>
+              <button class="tbtn" onclick="setQuizTopic('gk',this)">GK</button>
+              <button class="tbtn" onclick="setQuizTopic('stories',this)">Stories</button>
+            </div>
+            <div class="ap-bar" id="apBar-quiz" data-ap-bar="quiz"></div>
           </div>
         </div>
-        <div class="quiz-sh">
+        <div class="quiz-sh" data-ap-card="quiz-0">
           <div style="text-align:center;background:linear-gradient(160deg,var(--sky1),var(--sky3));border-radius:18px;padding:18px;">
             <img id="quizBuddyImg" src="/src/assets/images/boy_spider_cloud_read_1798104543401.jpg" alt="" style="width:110px;height:110px;object-fit:contain;background:#fff;border-radius:22px;padding:5px;margin:0 auto 10px;border:3px solid #fff;" />
             <div id="quizBuddyMsg" style="font-family:var(--fd);font-weight:700;">Ready?</div>
@@ -807,6 +1029,30 @@
         </div>
       </div>
     </section>
+
+    <!-- 11. PARENT ZONE (5 PRACTICAL BILINGUAL CATEGORIES FOR AGES 1–6) -->
+    <section class="sec pz-sec" id="parentZoneSection">
+      <div class="container">
+        <div class="s-hd">
+          <div class="s-tg">
+            <span class="s-bi" style="border-color:#ec4899;"><img src="/assets/aistudio/fairy_6bc25dc3.jpg" alt="" referrerpolicy="no-referrer" /></span>
+            <div>
+              <h2 class="s-h" style="color:#831843;" data-i18n="pzHeading">Parent Zone (पैरेंट ज़ोन · बच्चों की परवरिश गाइड)</h2>
+              <p class="s-p" style="color:#9d174d;" data-i18n="pzSub">Practical Hindi &amp; English tips for Indian parents (ages 1–6). Tap Read Aloud on any card or turn on Auto-Play to listen hands-free!</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <div class="ap-bar" id="apBar-parent" data-ap-bar="parent"></div>
+            <button type="button" class="bg" style="background:#fff;color:#831843;border:1.5px solid #f472b6;" onclick="openParentZone()" data-i18n="btnPzSettings">Progress &amp; Settings</button>
+          </div>
+        </div>
+        <div class="pz-tabs" id="parentZoneTabs"></div>
+        <div class="pz-grid" id="parentZoneGrid"></div>
+      </div>
+    </section>
+
+    <!-- Hidden Feature Pool: sections live here until opened right INSIDE #appFolders! -->
+    <div id="featurePool" aria-hidden="true"></div>
 
     <!-- ADSTERRA AD CODE 2 (300x250 Banner) -->
     <div class="container ad-slot" id="adsterraSlot2">
@@ -832,7 +1078,7 @@
       <div><strong style="font-family:var(--fd);font-size:1.1rem;">Nanhi Udaan · Little Steps, Big Learning</strong><div style="font-size:.84rem;color:#d8c2f4;">Safe, colorful bilingual learning for curious kids.</div></div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;font-weight:600;font-size:.88rem;">
         <a href="#appFolders">2 Folders</a><a href="#relations">Relations</a><a href="#solarSystem">Solar System</a><a href="#study">Study</a><a href="#actionSection">Activities</a><a href="#mantras">Mantras</a><a href="#game">Game</a>
-        <button onclick="openParentZone()" style="color:#f9a8d4;font-weight:700;">Parent Zone</button>
+        <a href="#ocean">Sea</a><a href="#parentZoneSection" style="color:#f9a8d4;font-weight:700;">Parent Zone</a>
       </div>
     </div>
   </footer>
@@ -883,6 +1129,10 @@
       <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--bdr);">
         <strong>Sweet Baby Voice</strong><button class="bg" id="sndBtn" onclick="state.sound=!state.sound;saveState();this.textContent=state.sound?'On':'Off';">On</button>
       </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--bdr);">
+        <strong>Parenting Guide (5 Categories)</strong>
+        <button class="bp" style="min-height:36px;padding:6px 14px;font-size:.82rem;" onclick="closeModal('parentModal');openFeature('parentZoneSection');">Open Guide</button>
+      </div>
       <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--bdr);">
         <strong>Reset Progress</strong>
         <button class="bg" style="background:#fef2f2;color:var(--err);" onclick="resetAll()">Clear Data</button>
@@ -891,6 +1141,20 @@
   </div></div>
 
 
+
+  <!-- Floating Full-App Auto-Play Control Dock -->
+  <div class="full-ap-dock" id="fullApDock" aria-live="polite">
+    <div class="fad-info">
+      <span class="fad-kicker" id="fadKicker">Full App Auto-Play · 1/14</span>
+      <span class="fad-title" id="fadTitle">Study Board · 1/26</span>
+    </div>
+    <div class="fad-btns">
+      <button type="button" class="fad-b" onclick="jumpFullApSection(-1)" title="Previous Section">Prev</button>
+      <button type="button" class="fad-b pause" id="fadPauseBtn" onclick="togglePauseFullAp()">Pause</button>
+      <button type="button" class="fad-b" onclick="jumpFullApSection(1)" title="Next Section">Next</button>
+      <button type="button" class="fad-b stop" onclick="stopAutoPlay(true)">Manual</button>
+    </div>
+  </div>
 
   <div class="toast" id="toast"></div>
 
@@ -944,10 +1208,10 @@
         u.lang = forceLang === 'hi' ? 'hi-IN' : 'en-IN';
         const v = pickSweetIndianVoice(u.lang);
         if(v) u.voice = v;
-        const tonePitch = voiceTone==='baby' ? 1.28 : voiceTone==='kid' ? 1.18 : 1.08;
-        const toneRate  = voiceTone==='baby' ? 0.94 : voiceTone==='kid' ? 0.96 : 0.89;
+        const tonePitch = voiceTone==='baby' ? 1.22 : voiceTone==='kid' ? 1.14 : 1.06;
+        const toneRate  = voiceTone==='baby' ? 0.78 : voiceTone==='kid' ? 0.80 : 0.74;
         u.pitch = customPitch !== null ? customPitch : tonePitch;
-        u.rate = forceLang === 'hi' ? Math.max(0.86, toneRate - 0.02) : toneRate;
+        u.rate = forceLang === 'hi' ? Math.max(0.70, toneRate - 0.03) : toneRate;
         if(hooks.onstart) u.onstart = hooks.onstart;
         if(hooks.onend) u.onend = hooks.onend;
         u.onerror = () => { if(hooks.onend) hooks.onend(); };
@@ -988,7 +1252,100 @@
       document.getElementById('quizScoreLine').textContent=(state.lang==='hi'?'तारे: ':'Stars: ')+state.stars;
     }
     function closeModal(id){ document.getElementById(id).classList.remove('open'); stopVoice(); }
-    function scrollToId(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'}); }
+    const FEATURE_IDS = ['study','dashavatar','godstories','sanskar','relations','solarSystem','funplay','ocean','game','writing','mantras','stories','videos','quiz','parentZoneSection'];
+    const FEATURE_ALIAS = { actionSection:'funplay', wondersGrid:'ocean', actions:'funplay', wonders:'ocean', parent:'parentZoneSection' };
+    const FEATURE_META = {
+      study:{ f:'study', en:'Complete Learning Board', hi:'संपूर्ण पढ़ाई बोर्ड' },
+      dashavatar:{ f:'study', en:'10 Avatars of Lord Vishnu', hi:'भगवान विष्णु के दशावतार' },
+      godstories:{ f:'study', en:'God Stories & Video Player', hi:'भगवान की कहानियाँ' },
+      sanskar:{ f:'study', en:'16 Sanskar', hi:'सनातन धर्म के 16 संस्कार' },
+      relations:{ f:'study', en:'Name of Relations', hi:'रिश्तों के नाम' },
+      solarSystem:{ f:'play', en:'Our Solar System · 8 Planets', hi:'हमारे सौर मंडल के 8 ग्रह' },
+      funplay:{ f:'play', en:'28 Action Verbs', hi:'28 गतिविधियाँ' },
+      ocean:{ f:'play', en:'Sea Animals & 7 Wonders', hi:'समुद्र की दुनिया व 7 अजूबे' },
+      game:{ f:'play', en:'Balloon Pop Game', hi:'गुब्बारे फोड़ो गेम' },
+      writing:{ f:'play', en:'Magic Writing Slate', hi:'मैजिक लेखन स्लेट' },
+      mantras:{ f:'study', en:'Mantras & Prayers', hi:'मंत्र और प्रार्थना' },
+      stories:{ f:'play', en:'Fairy & Hero Stories', hi:'परी और हीरो की कहानियाँ' },
+      videos:{ f:'play', en:'Animated Mini-Shows', hi:'एनिमेटेड मिनी-शो' },
+      quiz:{ f:'play', en:'Spider Hero Quiz', hi:'स्पाइडर हीरो क्विज़' },
+      parentZoneSection:{ f:'study', en:'Parent Zone Guide', hi:'पैरेंट ज़ोन गाइड' }
+    };
+    let activeFeatureId = null;
+
+    function parkAllFeatures(){
+      const pool = document.getElementById('featurePool');
+      if(!pool) return;
+      FEATURE_IDS.forEach(fid=>{
+        const el = document.getElementById(fid);
+        if(el && el.parentElement !== pool) pool.appendChild(el);
+      });
+    }
+
+    function openFeature(rawId, scrollStage=true){
+      const id = FEATURE_ALIAS[rawId] || rawId;
+      if(!FEATURE_IDS.includes(id)){
+        document.getElementById(rawId)?.scrollIntoView({behavior:'smooth',block:'start'});
+        return;
+      }
+      const pool = document.getElementById('featurePool');
+      const mount = document.getElementById('featureStageMount');
+      const wrap = document.getElementById('featureStageWrap');
+      const hub = document.getElementById('appFolders');
+      const targetEl = document.getElementById(id);
+      if(!pool || !mount || !wrap || !hub || !targetEl) return;
+
+      // Return previously open section back to hidden pool
+      if(activeFeatureId && activeFeatureId !== id){
+        const prev = document.getElementById(activeFeatureId);
+        if(prev && prev.parentElement === mount) pool.appendChild(prev);
+      }
+
+      // Mount ONLY the requested section right inside #appFolders!
+      mount.appendChild(targetEl);
+      activeFeatureId = id;
+      hub.classList.add('has-open-feature');
+      wrap.classList.add('open');
+
+      const meta = FEATURE_META[id];
+      if(meta){
+        activeFolder = meta.f;
+        document.getElementById('tabFolderStudy')?.classList.toggle('active', meta.f==='study');
+        document.getElementById('tabFolderSpace')?.classList.toggle('active', meta.f==='play');
+        document.getElementById('featureStageTitle').textContent = state.lang==='hi' ? meta.hi : meta.en;
+      }
+      if(id === 'writing') setTimeout(()=>resWC(), 40);
+      if(id === 'parentZoneSection') renderParentZone();
+      if(scrollStage) hub.scrollIntoView({behavior:'smooth',block:'start'});
+      if(rawId === 'wondersGrid') setTimeout(()=>document.getElementById('wondersGrid')?.scrollIntoView({behavior:'smooth',block:'nearest'}), 200);
+      if(typeof renderAllApBars === 'function') renderAllApBars();
+    }
+
+    function closeActiveFeature(stopAudio=true){
+      if(stopAudio && typeof stopAutoPlay === 'function') stopAutoPlay(true);
+      const pool = document.getElementById('featurePool');
+      const mount = document.getElementById('featureStageMount');
+      if(activeFeatureId && pool && mount){
+        const cur = document.getElementById(activeFeatureId);
+        if(cur && cur.parentElement === mount) pool.appendChild(cur);
+      }
+      activeFeatureId = null;
+      document.getElementById('appFolders')?.classList.remove('has-open-feature');
+      document.getElementById('featureStageWrap')?.classList.remove('open');
+    }
+
+    function scrollToId(id){
+      if(id === 'appFolders'){
+        document.getElementById('appFolders')?.scrollIntoView({behavior:'smooth',block:'start'});
+        return;
+      }
+      const mapped = FEATURE_ALIAS[id] || id;
+      if(FEATURE_IDS.includes(mapped)){
+        openFeature(id, true);
+        return;
+      }
+      document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+    }
 
     /* =====================================================================
        EYE PROTECTION, KID MODE & LANGUAGE
@@ -1018,8 +1375,8 @@
     }
 
     const I18N = {
-      en:{brand:'Nanhi Udaan',navFolders:'2 Folders',navRelations:'Relations',navSolar:'Solar System',navActivities:'Activities',navGame:'Games',navMantras:'Mantras',eyeLabel:'Eye Protection',heroKicker:'Welcome, little learners!',heroTitle:'Little Steps,<br /><span class="ac">Big Learning</span>',heroSub:'Organized into 2 separate folders: Name of Relations (रिश्तों के नाम) & Study, plus Solar System (सौर मंडल के 8 ग्रह), 28 Action Verbs, 10 Dashavatar, 16 Sanskar, Crystal-Clear Mantras & Games.',modeGirl:'Girl · Pari',modeBoy:'Boy · Spider Hero',btnStart:'Open 2 Folders',btnParent:'Parent Zone',btnVoiceTest:'Test Baby Voice',foldersTitle:'2 Separate Folders',foldersSub:'Folder 1 has Relations & Study. Folder 2 has Solar System, Action Verbs & Games — neatly separated!',f1Title:'Folder 1: Relations & Study',f1Desc:'Name of Relations chart + 33 cards, A–Z, Varnamala, 1–100, Dashavatar, 16 Sanskar & Mantras.',f2Title:'Folder 2: Solar System & Play',f2Desc:'8 Planets of Solar System poster + cards, 28 Action Verbs, Ocean, 7 Wonders, Games & Quiz.',relHeading:'Name of Relations (रिश्तों के नाम)',relSub:'Tap the chart to zoom or tap any card below to hear it clearly in Hindi & English!',solarHeading:'Our Solar System · 8 Planets',solarSub:'Tap the poster to zoom or tap any planet card to hear its Hindi name, English name & fun fact!',studyHeading:'Complete Learning Board',studySub:'3-word A–Z, full Hindi Varnamala, Hindi Word Builder, 1–100 counting & 8 GK worlds.',dashHeading:'10 Avatars of Lord Vishnu (दशावतार)',dashSub:'Tap any avatar to hear its simple Hindi story & importance.',godHeading:'God Stories & Wide Video Player',godSub:'Ramayana, Mahabharata, Krishna, Hanuman & Ganesha — plus add your own YouTube link.',btnAddYT:'Add & Play Video',btnCloseYT:'Stop Video',sansHeading:'16 Sanskar (सनातन धर्म के 16 संस्कार)',sansSub:'All 16 sacred life milestones with simple meanings & voice.',actTitle:'28 Action Verbs (Illustrated Cards)',btnActChart:'Action Chart Poster',oceanHeading:'Ocean World',oceanSub:'Friendly sea creatures with voiced facts.',wondersHeading:'7 Wonders of the World',wondersSub:'Taj Mahal and all 6 other wonders around the globe.',gameHeading:'Balloon Pop Game',gameSub:'Pop colorful ABC or 123 balloons with cute sounds!',writeHeading:'Magic Writing Slate',writeSub:'Trace A–Z, Hindi letters & numbers.',mantrasHeading:'Mantras & Prayers',mantrasSub:'Crystal-clear calm devotional voice with line-by-line highlights.',storiesHeading:'Fairy & Hero Stories',storiesSub:'Illustrated read-aloud stories.',vidHeading:'Animated Mini-Shows',vidSub:'Watch friendly bilingual mini-episodes with sweet narration.',quizHeading:'Spider Hero Quiz',quizSub:'Play and collect shiny stars!'},
-      hi:{brand:'नन्ही उड़ान',navFolders:'2 फ़ोल्डर',navRelations:'रिश्तों के नाम',navSolar:'सौर मंडल',navActivities:'गतिविधियाँ',navGame:'गेम',navMantras:'मंत्र',eyeLabel:'आँखों की सुरक्षा',heroKicker:'प्यारे नन्हे बच्चों, स्वागत है!',heroTitle:'छोटे कदम,<br /><span class="ac">बड़ी सीख</span>',heroSub:'2 अलग-अलग फ़ोल्डर: रिश्तों के नाम व पढ़ाई (Folder 1) और हमारे सौर मंडल के 8 ग्रह, 28 Action Verbs व गेम (Folder 2) — साथ में दशावतार, 16 संस्कार और साफ़ आवाज़ में मंत्र।',modeGirl:'लड़की · परी',modeBoy:'लड़का · स्पाइडर हीरो',btnStart:'2 फ़ोल्डर खोलें',btnParent:'पैरेंट ज़ोन',btnVoiceTest:'आवाज़ सुनें',foldersTitle:'2 अलग-अलग फ़ोल्डर',foldersSub:'फ़ोल्डर 1 में रिश्तों के नाम व पढ़ाई है, और फ़ोल्डर 2 में सौर मंडल के 8 ग्रह, गतिविधियाँ व गेम हैं।',f1Title:'फ़ोल्डर 1: रिश्तों के नाम व पढ़ाई',f1Desc:'रिश्तों के नाम का पूरा चार्ट + 33 कार्ड, A–Z, वर्णमाला, 1–100, दशावतार, 16 संस्कार और मंत्र।',f2Title:'फ़ोल्डर 2: सौर मंडल व खेल',f2Desc:'हमारे सौर मंडल के 8 ग्रह, 28 Action Verbs, समुद्र, 7 अजूबे, गेम और क्विज़।',relHeading:'रिश्तों के नाम (Name of Relations)',relSub:'पूरे चार्ट को ज़ूम करके देखें या नीचे किसी भी कार्ड पर दबाकर हिंदी व इंग्लिश में सुनें!',solarHeading:'हमारे सौर मंडल के 8 ग्रह (Solar System)',solarSub:'पोस्टर को ज़ूम करें या किसी भी ग्रह पर दबाकर उसका नाम व खास जानकारी सुनें!',studyHeading:'संपूर्ण पढ़ाई बोर्ड',studySub:'हर अक्षर के 3 शब्द, पूरी वर्णमाला, हिंदी शब्द बनाओ, 1–100 गिनती और 8 GK विषय।',dashHeading:'भगवान विष्णु के दशावतार',dashSub:'किसी भी अवतार को छूकर उसकी सरल हिंदी कहानी और महत्व सुनें।',godHeading:'भगवान की कहानियाँ और बड़ा वीडियो प्लेयर',godSub:'रामायण, महाभारत, श्रीकृष्ण, हनुमान जी, गणेश जी — और अपना YouTube लिंक भी जोड़ें।',btnAddYT:'वीडियो जोड़ें और चलाएँ',btnCloseYT:'वीडियो रोकें',sansHeading:'सनातन धर्म के 16 संस्कार',sansSub:'सभी 16 संस्कारों के सुंदर चित्र, अर्थ और आवाज़।',actTitle:'28 Action Verbs (चित्र गतिविधियाँ)',btnActChart:'पूरा Action Chart देखें',oceanHeading:'समुद्र की दुनिया',oceanSub:'समुद्र और जलजीवों की मज़ेदार जानकारी।',wondersHeading:'दुनिया के 7 अजूबे',wondersSub:'ताजमहल सहित दुनिया के सभी 7 अजूबे।',gameHeading:'गुब्बारे फोड़ो गेम',gameSub:'रंग-बिरंगे ABC या 123 गुब्बारे फोड़ें!',writeHeading:'मैजिक लेखन स्लेट',writeSub:'उँगली या माउस से लिखना सीखें।',mantrasHeading:'मंत्र और प्रार्थना',mantrasSub:'बिल्कुल साफ़ और शांत आवाज़ में एक-एक पंक्ति पढ़कर सुनाएँ।',storiesHeading:'परी और हीरो की कहानियाँ',storiesSub:'बोलकर सुनाने वाली कहानियाँ।',vidHeading:'एनिमेटेड मिनी-शो',vidSub:'आवाज़ और उपशीर्षक के साथ छोटे मज़ेदार एपिसोड।',quizHeading:'स्पाइडर हीरो क्विज़',quizSub:'सही जवाब दें और तारे जीतें!'}
+      en:{brand:'Nanhi Udaan',navFolders:'2 Folders',navRelations:'Relations',navSolar:'Solar System',navActivities:'Activities',navGame:'Games',navMantras:'Mantras',navSea:'Sea',navParent:'Parent Zone',pzHeading:'Parent Zone (पैरेंट ज़ोन · बच्चों की परवरिश गाइड)',pzSub:'Practical Hindi & English tips for Indian parents (ages 1–6). Tap Read Aloud on any card or turn on Auto-Play to listen hands-free!',btnPzSettings:'Progress & Settings',eyeLabel:'Eye Protection',heroKicker:'Welcome, little learners!',heroTitle:'Little Steps,<br /><span class="ac">Big Learning</span>',heroSub:'Organized into 2 separate folders: Name of Relations (रिश्तों के नाम) & Study, plus Solar System (सौर मंडल के 8 ग्रह), 28 Action Verbs, 10 Dashavatar, 16 Sanskar, Crystal-Clear Mantras & Games.',modeGirl:'Girl · Pari',modeBoy:'Boy · Spider Hero',modeManual:'Manual Mode',modeFullAuto:'Full App Auto-Play',btnStart:'Open 2 Folders',btnParent:'Parent Zone',btnVoiceTest:'Test Baby Voice',foldersTitle:'2 Separate Folders',foldersSub:'Folder 1 has Relations & Study. Folder 2 has Solar System, Action Verbs & Games — neatly separated!',f1Title:'Folder 1: Relations & Study',f1Desc:'Name of Relations chart + 33 cards, A–Z, Varnamala, 1–100, Dashavatar, 16 Sanskar & Mantras.',f2Title:'Folder 2: Solar System & Play',f2Desc:'8 Planets of Solar System poster + cards, 28 Action Verbs, Ocean, 7 Wonders, Games & Quiz.',relHeading:'Name of Relations (रिश्तों के नाम)',relSub:'Tap the chart to zoom or tap any card below to hear it clearly in Hindi & English!',solarHeading:'Our Solar System · 8 Planets',solarSub:'Tap the poster to zoom or tap any planet card to hear its Hindi name, English name & fun fact!',studyHeading:'Complete Learning Board',studySub:'3-word A–Z, full Hindi Varnamala, Hindi Word Builder, 1–100 counting & 8 GK worlds.',dashHeading:'10 Avatars of Lord Vishnu (दशावतार)',dashSub:'Tap any avatar to hear its simple Hindi story & importance.',godHeading:'God Stories & Wide Video Player',godSub:'Ramayana, Mahabharata, Krishna, Hanuman & Ganesha — plus add your own YouTube link.',btnAddYT:'Add & Play Video',btnCloseYT:'Stop Video',sansHeading:'16 Sanskar (सनातन धर्म के 16 संस्कार)',sansSub:'All 16 sacred life milestones with simple meanings & voice.',actTitle:'28 Action Verbs (Illustrated Cards)',btnActChart:'Action Chart Poster',oceanHeading:'Ocean World',oceanSub:'Friendly sea creatures with voiced facts.',wondersHeading:'7 Wonders of the World',wondersSub:'Taj Mahal and all 6 other wonders around the globe.',gameHeading:'Balloon Pop Game',gameSub:'Pop colorful ABC or 123 balloons with cute sounds!',writeHeading:'Magic Writing Slate',writeSub:'Trace A–Z, Hindi letters & numbers.',mantrasHeading:'Mantras & Prayers',mantrasSub:'Crystal-clear calm devotional voice with line-by-line highlights.',storiesHeading:'Fairy & Hero Stories',storiesSub:'Illustrated read-aloud stories.',vidHeading:'Animated Mini-Shows',vidSub:'Watch friendly bilingual mini-episodes with sweet narration.',quizHeading:'Spider Hero Quiz',quizSub:'Play and collect shiny stars!'},
+      hi:{brand:'नन्ही उड़ान',navFolders:'2 फ़ोल्डर',navRelations:'रिश्तों के नाम',navSolar:'सौर मंडल',navActivities:'गतिविधियाँ',navGame:'गेम',navMantras:'मंत्र',navSea:'समुद्र',navParent:'पैरेंट ज़ोन',pzHeading:'पैरेंट ज़ोन (बच्चों की परवरिश गाइड)',pzSub:'1 से 6 साल के बच्चों के माता-पिता के लिए सरल हिंदी और इंग्लिश टिप्स। सुनें बटन दबाएं या Auto-Play चालू करें!',btnPzSettings:'प्रगति व सेटिंग्स',eyeLabel:'आँखों की सुरक्षा',heroKicker:'प्यारे नन्हे बच्चों, स्वागत है!',heroTitle:'छोटे कदम,<br /><span class="ac">बड़ी सीख</span>',heroSub:'2 अलग-अलग फ़ोल्डर: रिश्तों के नाम व पढ़ाई (Folder 1) और हमारे सौर मंडल के 8 ग्रह, 28 Action Verbs व गेम (Folder 2) — साथ में दशावतार, 16 संस्कार और साफ़ आवाज़ में मंत्र।',modeGirl:'लड़की · परी',modeBoy:'लड़का · स्पाइडर हीरो',modeManual:'मैनुअल मोड',modeFullAuto:'पूरा ऐप Auto-Play',btnStart:'2 फ़ोल्डर खोलें',btnParent:'पैरेंट ज़ोन',btnVoiceTest:'आवाज़ सुनें',foldersTitle:'2 अलग-अलग फ़ोल्डर',foldersSub:'फ़ोल्डर 1 में रिश्तों के नाम व पढ़ाई है, और फ़ोल्डर 2 में सौर मंडल के 8 ग्रह, गतिविधियाँ व गेम हैं।',f1Title:'फ़ोल्डर 1: रिश्तों के नाम व पढ़ाई',f1Desc:'रिश्तों के नाम का पूरा चार्ट + 33 कार्ड, A–Z, वर्णमाला, 1–100, दशावतार, 16 संस्कार और मंत्र।',f2Title:'फ़ोल्डर 2: सौर मंडल व खेल',f2Desc:'हमारे सौर मंडल के 8 ग्रह, 28 Action Verbs, समुद्र, 7 अजूबे, गेम और क्विज़।',relHeading:'रिश्तों के नाम (Name of Relations)',relSub:'पूरे चार्ट को ज़ूम करके देखें या नीचे किसी भी कार्ड पर दबाकर हिंदी व इंग्लिश में सुनें!',solarHeading:'हमारे सौर मंडल के 8 ग्रह (Solar System)',solarSub:'पोस्टर को ज़ूम करें या किसी भी ग्रह पर दबाकर उसका नाम व खास जानकारी सुनें!',studyHeading:'संपूर्ण पढ़ाई बोर्ड',studySub:'हर अक्षर के 3 शब्द, पूरी वर्णमाला, हिंदी शब्द बनाओ, 1–100 गिनती और 8 GK विषय।',dashHeading:'भगवान विष्णु के दशावतार',dashSub:'किसी भी अवतार को छूकर उसकी सरल हिंदी कहानी और महत्व सुनें।',godHeading:'भगवान की कहानियाँ और बड़ा वीडियो प्लेयर',godSub:'रामायण, महाभारत, श्रीकृष्ण, हनुमान जी, गणेश जी — और अपना YouTube लिंक भी जोड़ें।',btnAddYT:'वीडियो जोड़ें और चलाएँ',btnCloseYT:'वीडियो रोकें',sansHeading:'सनातन धर्म के 16 संस्कार',sansSub:'सभी 16 संस्कारों के सुंदर चित्र, अर्थ और आवाज़।',actTitle:'28 Action Verbs (चित्र गतिविधियाँ)',btnActChart:'पूरा Action Chart देखें',oceanHeading:'समुद्र की दुनिया',oceanSub:'समुद्र और जलजीवों की मज़ेदार जानकारी।',wondersHeading:'दुनिया के 7 अजूबे',wondersSub:'ताजमहल सहित दुनिया के सभी 7 अजूबे।',gameHeading:'गुब्बारे फोड़ो गेम',gameSub:'रंग-बिरंगे ABC या 123 गुब्बारे फोड़ें!',writeHeading:'मैजिक लेखन स्लेट',writeSub:'उँगली या माउस से लिखना सीखें।',mantrasHeading:'मंत्र और प्रार्थना',mantrasSub:'बिल्कुल साफ़ और शांत आवाज़ में एक-एक पंक्ति पढ़कर सुनाएँ।',storiesHeading:'परी और हीरो की कहानियाँ',storiesSub:'बोलकर सुनाने वाली कहानियाँ।',vidHeading:'एनिमेटेड मिनी-शो',vidSub:'आवाज़ और उपशीर्षक के साथ छोटे मज़ेदार एपिसोड।',quizHeading:'स्पाइडर हीरो क्विज़',quizSub:'सही जवाब दें और तारे जीतें!'}
     };
     function setLang(l){
       state.lang=l; saveState(); document.documentElement.lang=l;
@@ -1029,7 +1386,7 @@
       document.getElementById('heroTitle').innerHTML = I18N[l].heroTitle;
       const gb=document.getElementById('gameToggleBtn'); if(gb) gb.textContent=gRunning?(l==='hi'?'गेम रोकें':'Stop Game'):(l==='hi'?'गेम शुरू करें':'Start Game');
       renderQuickHub(); renderDualFolders(); renderRelations(); renderSolarSystem(); renderStudyTabs(); renderStudy(); renderDash(); renderGodStories(); renderSanskar();
-      renderOcean(); renderWonders(); renderMantras(); renderStories(); renderMiniShows(); renderQuiz(); updProg(); renderActions();
+      renderOcean(); renderWonders(); renderMantras(); renderStories(); renderMiniShows(); renderQuiz(); updProg(); renderActions(); renderParentZone(); renderAllApBars(); if(activeFeatureId && FEATURE_META[activeFeatureId]){ document.getElementById('featureStageTitle').textContent = l==='hi' ? FEATURE_META[activeFeatureId].hi : FEATURE_META[activeFeatureId].en; }
     }
 
     /* =====================================================================
@@ -1119,7 +1476,7 @@
     function renderStudyTabs(){
       document.getElementById('studyTabs').innerHTML = STABS.map(([id,en,hi])=>`<button class="tbtn ${studyCat===id?'active':''}" onclick="setStudyCat('${id}')">${state.lang==='hi'?hi:en}</button>`).join('');
     }
-    function setStudyCat(c){ studyCat=c; studySub=c==='counting'?'1-20':c==='words'?'w2':'swar'; renderStudyTabs(); renderStudy(); }
+    function setStudyCat(c){ if(apState.sec==='study') stopAutoPlay(); studyCat=c; studySub=c==='counting'?'1-20':c==='words'?'w2':'swar'; renderStudyTabs(); renderStudy(); }
     function shapeSvg(sh){
       const m={circle:'<circle cx="32" cy="32" r="22" fill="#7c3aed"/>',square:'<rect x="12" y="12" width="40" height="40" rx="8" fill="#ec4899"/>',triangle:'<polygon points="32,10 54,52 10,52" fill="#2563eb"/>',star:'<polygon points="32,6 39,23 58,24 43,36 48,54 32,44 16,54 21,36 6,24 25,23" fill="#eab308"/>',heart:'<path d="M32 54C32 54 10 38 10 22 10 13 17 8 24 8c5 0 7 3 8 6 1-3 3-6 8-6 7 0 14 5 14 14 0 16-22 32-22 32z" fill="#f43f5e"/>',diamond:'<polygon points="32,6 54,32 32,58 10,32" fill="#06b6d4"/>'};
       return `<svg width="48" height="48" viewBox="0 0 64 64">${m[sh]||m.circle}</svg>`;
@@ -1128,24 +1485,24 @@
       const sub=document.getElementById('studySub'), g=document.getElementById('studyGrid');
       sub.innerHTML=''; g.className='grid-cards';
       if(studyCat==='az'){
-        g.innerHTML = AZ_3.map(([l,ws,col])=>`
-          <div class="fcard" style="padding:12px 8px;">
+        g.innerHTML = AZ_3.map(([l,ws,col],idx)=>`
+          <div class="fcard" data-ap-card="study-${idx}" style="padding:12px 8px;">
             <div style="width:48px;height:48px;border-radius:15px;background:${col};color:#fff;font-family:var(--fd);font-size:1.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;">${l}</div>
             <div class="az-mini-list">
-              ${ws.map(([e,h])=>`<button class="az-pill" onclick="learnSpeak('${l} for ${e}. ${h}','${l}-${e}')"><span>${e}</span><span>${h}</span></button>`).join('')}
+              ${ws.map(([e,h])=>`<button class="az-pill" onclick="manualPick('study',${idx});learnSpeak('${l} for ${e}. ${h}','${l}-${e}')"><span>${e}</span><span>${h}</span></button>`).join('')}
             </div>
           </div>`).join('');
       } else if(studyCat==='varnamala'){
         sub.innerHTML=`<button class="chip ${studySub==='swar'?'active':''}" onclick="studySub='swar';renderStudy()">स्वर (अ–अः · 13)</button><button class="chip ${studySub==='vyan'?'active':''}" onclick="studySub='vyan';renderStudy()">व्यंजन (क–ज्ञ · 36)</button>`;
         const arr=studySub==='vyan'?VYAN:SWAR;
-        g.innerHTML=arr.map(([l,h])=>`<button class="fcard" onclick="speak('${l} से ${h}','hi');markLearn('v-${l}')"><span class="fsym">${l}</span><span class="fword">${h}</span></button>`).join('');
+        g.innerHTML=arr.map(([l,h],idx)=>`<button class="fcard" data-ap-card="study-${idx}" onclick="manualPick('study',${idx});speak('${l} से ${h}','hi');markLearn('v-${l}')"><span class="fsym">${l}</span><span class="fword">${h}</span></button>`).join('');
       } else if(studyCat==='words'){
         sub.innerHTML=`<button class="chip ${studySub==='w2'?'active':''}" onclick="studySub='w2';renderStudy()">2 अक्षर वाले शब्द</button><button class="chip ${studySub==='w3'?'active':''}" onclick="studySub='w3';renderStudy()">3 अक्षर वाले शब्द</button>`;
         const arr=studySub==='w3'?WORDS_3:WORDS_2;
         g.className='grid-4';
-        g.innerHTML=arr.map(row=>{
+        g.innerHTML=arr.map((row,idx)=>{
           const res=row[row.length-1], parts=row.slice(0,-1).join(' + ');
-          return `<button class="word-box" onclick="speak('${row.slice(0,-1).join(', ')}, मिलाकर बना ${res}','hi');markLearn('w-${res}')"><span class="wb-parts">${parts}</span><span class="wb-res">= ${res}</span></button>`;
+          return `<button class="word-box" data-ap-card="study-${idx}" onclick="manualPick('study',${idx});speak('${row.slice(0,-1).join(', ')}, मिलाकर बना ${res}','hi');markLearn('w-${res}')"><span class="wb-parts">${parts}</span><span class="wb-res">= ${res}</span></button>`;
         }).join('');
       } else if(studyCat==='counting'){
         const rng=['1-20','21-40','41-60','61-80','81-100'];
@@ -1153,16 +1510,17 @@
         const [a,b]=studySub.split('-').map(Number);
         g.innerHTML=Array.from({length:b-a+1},(_,i)=>{const n=a+i, en=enNum(n), hi=HI_NUMS[n];
           const dots=n<=20?`<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:90px;">${'<span style="width:7px;height:7px;border-radius:50%;background:var(--c2);display:block;"></span>'.repeat(n)}</div>`:'';
-          return `<button class="fcard" onclick="speak('${state.lang==='hi'?hi:en}', '${state.lang}');markLearn('n-${n}')"><span class="fsym">${n}</span>${dots}<span class="fword">${state.lang==='hi'?hi:en}</span>${state.lang==='en'?`<span class="fmean">${hi}</span>`:''}</button>`;
+          return `<button class="fcard" data-ap-card="study-${i}" onclick="manualPick('study',${i});speak('${state.lang==='hi'?hi:en}', '${state.lang}');markLearn('n-${n}')"><span class="fsym">${n}</span>${dots}<span class="fword">${state.lang==='hi'?hi:en}</span>${state.lang==='en'?`<span class="fmean">${hi}</span>`:''}</button>`;
         }).join('');
       } else {
         const d=GK[studyCat];
-        g.innerHTML=d.list.map(it=>{
+        g.innerHTML=d.list.map((it,idx)=>{
           const [en,hi,extra]=it;
           const vis=studyCat==='colors'?`<span style="width:46px;height:46px;border-radius:50%;background:${extra};border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.15);"></span>`:studyCat==='shapes'?shapeSvg(extra):`<div style="width:50px;height:50px;border-radius:15px;background:${d.col};color:#fff;font-family:var(--fd);font-size:1.35rem;font-weight:700;display:flex;align-items:center;justify-content:center;">${(state.lang==='hi'?hi:en).slice(0,2)}</div>`;
-          return `<button class="fcard" onclick="speak('${state.lang==='hi'?hi:en}', '${state.lang}');markLearn('${studyCat}-${en}')">${vis}<span class="fword">${state.lang==='hi'?hi:en}</span>${state.lang==='en'?`<span class="fmean">${hi}</span>`:''}</button>`;
+          return `<button class="fcard" data-ap-card="study-${idx}" onclick="manualPick('study',${idx});speak('${state.lang==='hi'?hi:en}', '${state.lang}');markLearn('${studyCat}-${en}')">${vis}<span class="fword">${state.lang==='hi'?hi:en}</span>${state.lang==='en'?`<span class="fmean">${hi}</span>`:''}</button>`;
         }).join('');
       }
+      if(typeof renderAllApBars==='function') renderAllApBars();
     }
     function learnSpeak(txt,id){ speak(txt, state.lang); markLearn(id); }
     function markLearn(id){ if(!state.learned.includes(id)){ state.learned.push(id); state.stars+=2; saveState(); updProg(); } chime('tap'); }
@@ -1184,18 +1542,18 @@
     ];
     function renderDash(){
       document.getElementById('dashGrid').innerHTML = DASHAVATAR.map(([name,img,why,story,lesson],i)=>`
-        <article class="icard">
+        <article class="icard" data-ap-card="dashavatar-${i}" onclick="speakDash(${i})">
           <div class="icard-art"><img src="${img}" alt="${name}" loading="lazy" /></div>
           <div class="icard-body">
             <h3 class="icard-t">${name}</h3>
             <div class="why-box"><strong>अवतार क्यों लिया था?</strong> ${why}</div>
             <p class="icard-p">${story}</p>
             <p class="icard-p" style="color:#9a3412;font-weight:700;">सीख: ${lesson}</p>
-            <div class="icard-ft"><button class="bsf" style="min-height:36px;padding:6px 14px;font-size:.84rem;" onclick="speakDash(${i})">सुनें</button></div>
+            <div class="icard-ft"><button class="bsf" style="min-height:36px;padding:6px 14px;font-size:.84rem;" onclick="event.stopPropagation();speakDash(${i})">सुनें</button></div>
           </div>
         </article>`).join('');
     }
-    function speakDash(i){ const [name,,why,story,lesson]=DASHAVATAR[i]; chime('bell'); speak(`${name}। अवतार क्यों लिया था? ${why} ${story} सीख: ${lesson}`,'hi'); }
+    function speakDash(i, hooks={}){ const [name,,why,story,lesson]=DASHAVATAR[i]; if(!hooks._fromAP) manualPick('dashavatar',i); chime('bell'); speak(`${name}। अवतार क्यों लिया था? ${why} ${story} सीख: ${lesson}`,'hi',null,hooks); }
 
     /* =====================================================================
        SECTION 3: GOD STORIES + YOUTUBE VIDEO LINK PLAYER
@@ -1208,8 +1566,8 @@
       {id:'ganesha',t:'गणेश जी — बुद्धि की जीत',img:'/src/assets/images/mantra_ganesha_1798109460347.jpg',txt:'श्री गणेश जी ने अपने माता-पिता को ही संपूर्ण संसार माना और उनकी परिक्रमा करके अपनी बुद्धि से सबको जीत लिया।'}
     ];
     function renderGodStories(){
-      document.getElementById('godStoriesGrid').innerHTML = GOD_STORIES.map(s=>`
-        <article class="icard">
+      document.getElementById('godStoriesGrid').innerHTML = GOD_STORIES.map((s,i)=>`
+        <article class="icard" data-ap-card="godstories-${i}">
           <div class="icard-art"><img src="${s.img}" alt="${s.t}" /></div>
           <div class="icard-body">
             <h3 class="icard-t">${s.t}</h3>
@@ -1219,15 +1577,16 @@
         </article>`).join('');
       renderSavedYT();
     }
-    function playGodStory(id){
+    function playGodStory(id, hooks={}){
       closeYouTubeFrame();
-      const s=GOD_STORIES.find(x=>x.id===id); if(!s) return;
+      const idx=GOD_STORIES.findIndex(x=>x.id===id); if(idx<0) return;
+      const s=GOD_STORIES[idx];
+      if(!hooks._fromAP){ manualPick('godstories',idx); scrollToId('godstories'); }
       document.getElementById('godPlayerVisual').innerHTML=`<img src="${s.img}" style="width:100%;height:100%;object-fit:cover;"/>`;
       document.getElementById('godPlayerTitle').textContent=s.t;
       document.getElementById('godPlayerText').textContent=s.txt;
-      scrollToId('godstories');
       chime('bell');
-      speak(`${s.t}। ${s.txt}`, 'hi');
+      speak(`${s.t}। ${s.txt}`, 'hi', null, hooks);
     }
     function extractYtId(url){
       const m = (url||'').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
@@ -1264,7 +1623,7 @@
     function renderSanskar(){
       const cols=['#f59e0b','#ec4899','#8b5cf6','#0ea5e9','#10b981','#ea580c','#db2777','#2563eb'];
       document.getElementById('sanskarGrid').innerHTML = SANSKAR.map(([n,m],i)=>`
-        <button class="fcard" style="text-align:left;align-items:flex-start;padding:12px;" onclick="speakSanskar(${i})">
+        <button class="fcard" data-ap-card="sanskar-${i}" style="text-align:left;align-items:flex-start;padding:12px;" onclick="speakSanskar(${i})">
           <div style="display:flex;align-items:center;gap:8px;">
             <span style="width:32px;height:32px;border-radius:10px;background:${cols[i%8]};color:#fff;font-family:var(--fd);font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${i+1}</span>
             <strong style="font-family:var(--fd);font-size:1rem;">${n}</strong>
@@ -1272,7 +1631,7 @@
           <span style="font-size:.82rem;color:var(--ink2);">${m}</span>
         </button>`).join('');
     }
-    function speakSanskar(i){ const [n,m]=SANSKAR[i]; chime('bell'); speak(`${i+1}. ${n} संस्कार। ${m}`,'hi'); }
+    function speakSanskar(i, hooks={}){ const [n,m]=SANSKAR[i]; if(!hooks._fromAP) manualPick('sanskar',i); chime('bell'); speak(`${i+1}. ${n} संस्कार। ${m}`,'hi',null,hooks); }
 
     /* =====================================================================
        SECTION 5C: 28 ILLUSTRATED ACTION VERBS (From Attached Activity Poster)
@@ -1316,37 +1675,52 @@
       document.getElementById('actWordEn').textContent=en;
       document.getElementById('actWordHi').textContent=hi;
       document.getElementById('actionsGrid').innerHTML=ACTIONS.map(([e,h,c,im],i)=>`
-        <button class="act-card ${i===curActionIdx?'active':''}" onclick="pickAction(${i})">
+        <button class="act-card ${i===curActionIdx?'active':''}" data-ap-card="actions-${i}" onclick="pickAction(${i})">
           <img src="${im}" alt="${e}" loading="lazy" />
           <strong style="font-family:var(--fd);font-size:1rem;color:#111827;">${e}</strong>
           <span style="font-size:.82rem;color:${c};font-weight:700;">${h}</span>
         </button>`).join('');
     }
-    function pickAction(i){ curActionIdx=i; renderActions(); chime('tap'); speakCurrentAction(); }
-    function speakCurrentAction(){ const [e,h]=ACTIONS[curActionIdx]; speak(state.lang==='hi'?`${h}, यानी ${e}`:`${e}, ${h}`, state.lang); }
+    function pickAction(i, hooks={}){ if(!hooks._fromAP) manualPick('actions',i); curActionIdx=i; renderActions(); if(hooks._fromAP) highlightApCard('actions',i); chime('tap'); speakCurrentAction(hooks); }
+    function speakCurrentAction(hooks={}){ const [e,h]=ACTIONS[curActionIdx]; speak(state.lang==='hi'?`${h}, यानी ${e}`:`${e}, ${h}`, state.lang, null, hooks); }
 
     /* =====================================================================
        SECTION 6: OCEAN WORLD & 7 WONDERS
        ===================================================================== */
     const OCEAN=[
-      ['Blue Whale','नीली व्हेल','#0284c7','पृथ्वी का सबसे बड़ा जानवर समुद्र में रहता है!'],
-      ['Dolphin','डॉल्फिन','#06b6d4','डॉल्फिन बहुत समझदार और मिलनसार होती है।'],
-      ['Octopus','ऑक्टोपस','#8b5cf6','ऑक्टोपस के 8 हाथ और 3 दिल होते हैं!'],
-      ['Shark','शार्क','#334155','शार्क समुद्र की सबसे तेज़ तैरने वाली मछली है।'],
-      ['Sea Turtle','समुद्री कछुआ','#10b981','कछुआ अपने घर जैसे खोल में सुरक्षित रहता है।'],
-      ['Starfish','स्टारफिश','#f97316','स्टारफिश बिल्कुल तारे जैसी सुंदर दिखती है!'],
-      ['Clownfish','क्लाउनफिश','#ea580c','यह नारंगी-सफेद प्यारी मछली मूंगे में रहती है।'],
-      ['Submarine','पनडुब्बी','#eab308','पनडुब्बी हमें पानी के नीचे की दुनिया दिखाती है।']
+      ['Blue Whale','नीली व्हेल','/assets/sea/sea_whale.jpg','पृथ्वी का सबसे बड़ा जीव समुद्र में रहता है!','The largest animal on Earth lives in the ocean!'],
+      ['Dolphin','डॉल्फिन','/assets/sea/sea_dolphin.jpg','डॉल्फिन बहुत समझदार और मिलनसार होती है।','Dolphins are super smart and friendly swimmers.'],
+      ['Shark','शार्क','/assets/sea/sea_shark.jpg','शार्क समुद्र की सबसे तेज़ तैरने वाली मछली है।','Sharks are very fast ocean swimmers.'],
+      ['Octopus','ऑक्टोपस','/assets/sea/sea_octopus.jpg','ऑक्टोपस के 8 हाथ और 3 दिल होते हैं!','An octopus has 8 arms and 3 hearts!'],
+      ['Sea Turtle','समुद्री कछुआ','/assets/sea/sea_turtle.jpg','कछुआ अपने घर जैसे खोल में सुरक्षित रहता है।','A turtle carries a safe shell on its back.'],
+      ['Starfish','स्टारफिश','/assets/sea/sea_starfish.jpg','स्टारफिश बिल्कुल तारे जैसी सुंदर दिखती है!','Starfish shine like bright stars in the sea!'],
+      ['Seahorse','समुद्री घोड़ा','/assets/sea/sea_seahorse.jpg','समुद्री घोड़ा पानी में सीधा खड़ा होकर तैरता है!','A seahorse swims upright with a curly tail.'],
+      ['Crab','केकड़ा','/assets/sea/sea_crab.jpg','केकड़ा रेत और समुद्र में तिरछा चलता है!','Crabs happily walk sideways on the sandy shore.'],
+      ['Jellyfish','जेलीफिश','/assets/sea/sea_jellyfish.jpg','जेलीफिश पानी में तैरते हुए गुलाबी रोशनी जैसी दिखती है।','Jellyfish float softly like glowing umbrellas.'],
+      ['Clownfish','क्लाउनफिश','/assets/sea/sea_clownfish.jpg','यह नारंगी-सफ़ेद प्यारी मछली मूंगे में रहती है।','This bright striped fish loves coral homes.'],
+      ['Baby Seal','नन्ही सील','/assets/sea/sea_seal.jpg','नन्ही सील पानी में बहुत तेज़ और खुशी से तैरती है।','Baby seals splash and glide joyfully in cold seas.'],
+      ['Submarine','पनडुब्बी','/assets/sea/sea_submarine.jpg','पनडुब्बी हमें पानी के नीचे की रंगीन दुनिया दिखाती है।','A submarine lets us explore deep under the sea!']
     ];
+    const SEA_SVG_FB = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23bae6fd'/%3E%3Cpath d='M40 105c30-45 80-45 110 0-30 40-80 40-110 0z' fill='%230284c7'/%3E%3Cpath d='M148 105l28-26v52z' fill='%230369a1'/%3E%3Ccircle cx='74' cy='98' r='7' fill='%23fff'/%3E%3C/svg%3E";
     function renderOcean(){
-      document.getElementById('oceanGrid').innerHTML=OCEAN.map(([en,hi,col,fact],i)=>`
-        <button class="fcard" style="text-align:left;align-items:flex-start;padding:14px;" onclick="speakOcean(${i})">
-          <div style="width:44px;height:44px;border-radius:14px;background:${col};color:#fff;font-family:var(--fd);font-weight:700;display:flex;align-items:center;justify-content:center;">${en[0]}</div>
-          <strong style="font-family:var(--fd);font-size:1rem;">${state.lang==='hi'?hi:`${en} · ${hi}`}</strong>
-          <span style="font-size:.82rem;color:var(--ink2);">${fact}</span>
+      document.getElementById('oceanGrid').innerHTML=OCEAN.map(([en,hi,img,fHi,fEn],i)=>`
+        <button type="button" class="sea-card" data-ap-card="ocean-${i}" onclick="speakOcean(${i})">
+          <div class="sea-img-wrap">
+            <img src="${img}" alt="${en} - ${hi}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${SEA_SVG_FB}';" />
+          </div>
+          <div class="sea-en">${en}</div>
+          <div class="sea-hi">${hi}</div>
+          <span class="sea-fact">${state.lang==='hi'?fHi:fEn}</span>
         </button>`).join('');
     }
-    function speakOcean(i){ const [en,hi,,fact]=OCEAN[i]; chime('tap'); speak(`${state.lang==='hi'?hi:en}। ${fact}`,'hi'); }
+    function speakOcean(i, hooks={}){
+      const [en,hi,,fHi,fEn]=OCEAN[i];
+      if(!hooks._fromAP) manualPick('ocean',i);
+      chime('tap');
+      const txt = state.lang==='hi' ? `${hi}, इंग्लिश में ${en}। ${fHi}` : `${en}, ${hi}. ${fEn}`;
+      speak(txt, state.lang, null, hooks);
+      markLearn('sea-'+en);
+    }
     const WONDERS=[
       ['Taj Mahal · ताजमहल','Agra, India (भारत)','सफेद संगमरमर से बना दुनिया का सबसे सुंदर स्मारक!','/src/assets/images/wonder_taj_mahal_1798284955395.jpg'],
       ['Great Wall · चीन की दीवार','China (चीन)','पहाड़ों पर बनी दुनिया की सबसे लंबी ऐतिहासिक दीवार।','/src/assets/images/wonder_great_wall_1798286436220.jpg'],
@@ -1358,17 +1732,17 @@
     ];
     function renderWonders(){
       document.getElementById('wondersGrid').innerHTML=WONDERS.map(([t,loc,fact,img],i)=>`
-        <article class="icard">
+        <article class="icard" data-ap-card="wonders-${i}" onclick="speakWonder(${i})">
           ${img?`<div class="icard-art"><img src="${img}" alt="${t}"/></div>`:''}
           <div class="icard-body">
             <h3 class="icard-t">${t}</h3>
             <div style="font-size:.8rem;font-weight:700;color:var(--c1d);">${loc}</div>
             <p class="icard-p">${fact}</p>
-            <div class="icard-ft"><button class="bg" onclick="speakWonder(${i})">सुनें</button></div>
+            <div class="icard-ft"><button class="bg" onclick="event.stopPropagation();speakWonder(${i})">सुनें</button></div>
           </div>
         </article>`).join('');
     }
-    function speakWonder(i){ const [t,loc,fact]=WONDERS[i]; chime('tap'); speak(`${t}। ${loc}। ${fact}`,'hi'); }
+    function speakWonder(i, hooks={}){ const [t,loc,fact]=WONDERS[i]; if(!hooks._fromAP) manualPick('wonders',i); chime('tap'); speak(`${t}। ${loc}। ${fact}`,'hi',null,hooks); }
 
     /* =====================================================================
        SECTION 7: BALLOON POP TOUCH GAME
@@ -1443,17 +1817,30 @@
        ===================================================================== */
     let activeFolder = 'study';
     const FOLDER_ITEMS = [
-      { f:'study', id:'relations', tabEn:'Poster + 33', tabHi:'चार्ट + 33 कार्ड', col:'#c026d3', img:'/assets/aistudio/Name-of-Relations-in-Hindi-and-English_a75fb36f.webp', en:'Name of Relations', hi:'रिश्तों के नाम', dEn:'Full family chart + 33 tap-to-hear Hindi & English relation cards.', dHi:'पूरा परिवार चार्ट + 33 हिंदी व इंग्लिश बोलने वाले कार्ड।' },
-      { f:'study', id:'study', tabEn:'ABC & 1-100', tabHi:'पढ़ाई बोर्ड', col:'#7c3aed', img:'/src/assets/images/story_magic_forest_1798093798991.jpg', en:'A–Z, Varnamala & Counting', hi:'पूरी पढ़ाई बोर्ड', dEn:'3-word A–Z, Hindi Varnamala, Word Builder, 1–100 & 8 GK topics.', dHi:'3-शब्द A–Z, वर्णमाला, शब्द बनाओ, 1–100 गिनती और 8 GK।' },
-      { f:'study', id:'dashavatar', tabEn:'10 Avatars', tabHi:'दशावतार', col:'#ea580c', img:'/src/assets/images/dashavatar_banner_1798284953108.jpg', en:'10 Avatars & 16 Sanskar', hi:'दशावतार व 16 संस्कार', dEn:'All 10 Vishnu avatars with why they appeared, God Stories & Mantras.', dHi:'दसों अवतारों की कहानी, 16 संस्कार और साफ़ आवाज़ में मंत्र।' },
-      { f:'play', id:'solarSystem', tabEn:'Poster + 8 Planets', tabHi:'सौर मंडल', col:'#0284c7', img:'/assets/aistudio/image_e0dd395_d8e94cc0.jpg', en:'Our Solar System (8 Planets)', hi:'हमारे सौर मंडल के 8 ग्रह', dEn:'Sun + Mercury to Neptune poster with tap-to-hear Hindi & English facts.', dHi:'सूर्य व 8 ग्रहों का सुंदर पोस्टर और बोलकर सुनाने वाले कार्ड।' },
-      { f:'play', id:'actionSection', tabEn:'28 Cards', tabHi:'28 गतिविधियाँ', col:'#ec4899', img:'/src/assets/images/act_01_run.jpg', en:'28 Illustrated Action Verbs', hi:'28 चित्र वाले Action Verbs', dEn:'Run, Jump, Dance, Swim, Paint, Fly & more with bilingual voice.', dHi:'Run, Jump, Dance, Swim आदि चित्र व आवाज़ के साथ सीखें।' },
-      { f:'play', id:'game', tabEn:'Games & Slate', tabHi:'गेम व स्लेट', col:'#10b981', img:'/src/assets/images/story_space_cloud_1798093800614.jpg', en:'Balloon Game, Slate & Quiz', hi:'गुब्बारा गेम, स्लेट व क्विज़', dEn:'Pop ABC/123 balloons, trace letters on Magic Slate & play Quiz!', dHi:'गुब्बारे फोड़ो गेम, मैजिक लेखन स्लेट और क्विज़ खेलें।' }
+      // Folder 1: Relations & Study
+      { f:'study', id:'relations', tabEn:'Poster + 33', tabHi:'चार्ट + 33 कार्ड', col:'#c026d3', img:'/assets/aistudio/Name-of-Relations-in-Hindi-and-English_a75fb36f.webp', en:'Name of Relations', hi:'रिश्तों के नाम', dEn:'Full family chart + 33 Hindi & English voice cards.', dHi:'पूरा परिवार चार्ट + 33 हिंदी व इंग्लिश बोलने वाले कार्ड।' },
+      { f:'study', id:'study', tabEn:'ABC & 1-100', tabHi:'पढ़ाई बोर्ड', col:'#7c3aed', img:'/src/assets/images/story_magic_forest_1798093798991.jpg', en:'A–Z, Varnamala & Counting', hi:'पूरी पढ़ाई बोर्ड', dEn:'3-word A–Z, Hindi Varnamala, Words, 1–100 & 8 GK topics.', dHi:'3-शब्द A–Z, वर्णमाला, शब्द बनाओ, 1–100 गिनती और 8 GK।' },
+      { f:'study', id:'dashavatar', tabEn:'10 Avatars', tabHi:'दशावतार', col:'#ea580c', img:'/src/assets/images/dashavatar_banner_1798284953108.jpg', en:'10 Avatars of Vishnu', hi:'भगवान विष्णु के दशावतार', dEn:'All 10 avatars with images, why they appeared & simple stories.', dHi:'दसों अवतारों की तस्वीर, कारण और सरल हिंदी कहानी।' },
+      { f:'study', id:'godstories', tabEn:'Stories + YT', tabHi:'भगवान कथा', col:'#d97706', img:'/src/assets/images/story_ram_krishna_1798284954638.jpg', en:'God Stories & Video Player', hi:'भगवान की कहानियाँ व वीडियो', dEn:'Ramayana, Mahabharata, Krishna, Hanuman, Ganesha + YouTube.', dHi:'रामायण, महाभारत, श्रीकृष्ण, हनुमान जी, गणेश जी + YouTube।' },
+      { f:'study', id:'sanskar', tabEn:'16 Traditions', tabHi:'16 संस्कार', col:'#b45309', img:'/src/assets/images/sanskar_ceremony_1798284953253.jpg', en:'16 Sanskar', hi:'सनातन धर्म के 16 संस्कार', dEn:'All 16 sacred life milestones with simple Hindi meanings.', dHi:'सभी 16 संस्कारों के सरल अर्थ और आवाज़।' },
+      { f:'study', id:'mantras', tabEn:'5 Mantras', tabHi:'मंत्र', col:'#9a3412', img:'/src/assets/images/mantra_ganesha_1798109460347.jpg', en:'Mantras & Prayers', hi:'मंत्र और प्रार्थना', dEn:'Calm crystal-clear chanting with line-by-line highlights.', dHi:'बिल्कुल साफ़ और शांत आवाज़ में एक-एक पंक्ति मंत्र।' },
+      { f:'study', id:'parentZoneSection', tabEn:'5 Categories', tabHi:'पैरेंट ज़ोन', col:'#db2777', img:'/assets/aistudio/fairy_6bc25dc3.jpg', en:'Parent Zone Guide (1–6 yrs)', hi:'पैरेंट ज़ोन गाइड (1–6 साल)', dEn:'19 bilingual parenting tips with Read Aloud voice.', dHi:'5 श्रेणियों में 19 हिंदी व इंग्लिश परवरिश टिप्स।' },
+
+      // Folder 2: Solar System & Play
+      { f:'play', id:'solarSystem', tabEn:'Poster + 8', tabHi:'सौर मंडल', col:'#0284c7', img:'/assets/aistudio/image_e0dd395_d8e94cc0.jpg', en:'Our Solar System (8 Planets)', hi:'हमारे सौर मंडल के 8 ग्रह', dEn:'Sun + Mercury to Neptune poster & tap-to-hear cards.', dHi:'सूर्य व 8 ग्रहों का पोस्टर और बोलकर सुनाने वाले कार्ड।' },
+      { f:'play', id:'funplay', tabEn:'28 Cards', tabHi:'28 गतिविधियाँ', col:'#ec4899', img:'/src/assets/images/act_01_run.jpg', en:'28 Illustrated Action Verbs', hi:'28 चित्र वाले Action Verbs', dEn:'Run, Jump, Dance, Swim, Paint, Fly & more with voice.', dHi:'Run, Jump, Dance, Swim आदि चित्र व आवाज़ के साथ सीखें।' },
+      { f:'play', id:'ocean', tabEn:'12 Sea 3D', tabHi:'समुद्र व अजूबे', col:'#06b6d4', img:'/assets/sea/sea_dolphin.jpg', en:'Sea Animals & 7 Wonders', hi:'समुद्र की दुनिया व 7 अजूबे', dEn:'12 3D cartoon sea creatures + 7 Wonders with photos.', dHi:'12 रंगीन 3D जलजीव और दुनिया के 7 अजूबे।' },
+      { f:'play', id:'game', tabEn:'ABC / 123', tabHi:'गुब्बारा गेम', col:'#10b981', img:'/src/assets/images/boy_spider_cloud_read_1798104543401.jpg', en:'Balloon Pop Game', hi:'गुब्बारे फोड़ो गेम', dEn:'Tap floating ABC & 123 balloons with cute pop sounds.', dHi:'उड़ते ABC व 123 गुब्बारे फोड़ें और खेलें!' },
+      { f:'play', id:'writing', tabEn:'Magic Slate', tabHi:'लेखन स्लेट', col:'#8b5cf6', img:'/src/assets/images/story_space_cloud_1798093800614.jpg', en:'Magic Writing Slate', hi:'मैजिक लेखन स्लेट', dEn:'Trace A–Z, Hindi letters & numbers with finger or mouse.', dHi:'उँगली या माउस से लिखने का अभ्यास करें।' },
+      { f:'play', id:'stories', tabEn:'4 Stories', tabHi:'कहानियाँ', col:'#f43f5e', img:'/src/assets/images/story_magic_forest_1798093798991.jpg', en:'Fairy & Hero Stories', hi:'परी और हीरो की कहानियाँ', dEn:'Short illustrated read-aloud stories with morals.', dHi:'बोलकर सुनाने वाली छोटी सुंदर कहानियाँ।' },
+      { f:'play', id:'videos', tabEn:'Mini-Shows', tabHi:'मिनी-शो', col:'#2563eb', img:'/src/assets/images/wonder_taj_mahal_1798284955395.jpg', en:'Animated Mini-Shows', hi:'एनिमेटेड मिनी-शो', dEn:'Watch friendly bilingual mini-episodes with narration.', dHi:'आवाज़ और सबटाइटल के साथ मज़ेदार एपिसोड।' },
+      { f:'play', id:'quiz', tabEn:'Star Quiz', tabHi:'क्विज़', col:'#f59e0b', img:'/src/assets/images/act_14_play.jpg', en:'Spider Hero Quiz', hi:'स्पाइडर हीरो क्विज़', dEn:'Answer fun questions and earn shiny reward stars.', dHi:'सही जवाब देकर तारे जीतें!' }
     ];
-    function setFolderFilter(f){
+    function setFolderFilter(f, keepOpen=false){
       activeFolder = f;
       document.getElementById('tabFolderStudy').classList.toggle('active', f==='study');
       document.getElementById('tabFolderSpace').classList.toggle('active', f==='play');
+      if(!keepOpen && activeFeatureId) closeActiveFeature(false);
       renderDualFolders();
       chime('tap');
     }
@@ -1461,7 +1848,7 @@
       const el = document.getElementById('playFolderGrid'); if(!el) return;
       const hi = state.lang==='hi';
       el.innerHTML = FOLDER_ITEMS.filter(x=>x.f===activeFolder).map(x=>`
-        <button type="button" class="pf-card" data-tab="${hi?x.tabHi:x.tabEn}" style="--pf-col:${x.col};" onclick="scrollToId('${x.id}')">
+        <button type="button" class="pf-card" data-tab="${hi?x.tabHi:x.tabEn}" style="--pf-col:${x.col};" onclick="openFeature('${x.id}')">
           <div class="pf-thumb"><img src="${x.img}" alt="${hi?x.hi:x.en}" loading="lazy" /></div>
           <div class="pf-title">${hi?x.hi:x.en}</div>
           <div class="pf-desc">${hi?x.dHi:x.dEn}</div>
@@ -1488,15 +1875,16 @@
     function renderRelations(){
       const el = document.getElementById('relationsGrid'); if(!el) return;
       el.innerHTML = RELATIONS.map(([en,hi],i)=>`
-        <button type="button" class="rel-card" onclick="speakRelation(${i})">
+        <button type="button" class="rel-card" data-ap-card="relations-${i}" onclick="speakRelation(${i})">
           <span class="rel-en">${en}</span>
           <span class="rel-hi">${hi}</span>
         </button>`).join('');
     }
-    function speakRelation(i){
+    function speakRelation(i, hooks={}){
       const [en,hi] = RELATIONS[i];
+      if(!hooks._fromAP) manualPick('relations',i);
       chime('tap');
-      speak(state.lang==='hi' ? `${hi}, इंग्लिश में ${en}` : `${en}, ${hi}`, state.lang);
+      speak(state.lang==='hi' ? `${hi}, इंग्लिश में ${en}` : `${en}, ${hi}`, state.lang, null, hooks);
       markLearn('rel-'+en);
     }
 
@@ -1517,16 +1905,17 @@
     function renderSolarSystem(){
       const el = document.getElementById('solarGrid'); if(!el) return;
       el.innerHTML = PLANETS.map(([hi,en,fact,col,num],i)=>`
-        <button type="button" class="planet-card" onclick="speakPlanet(${i})">
+        <button type="button" class="planet-card" data-ap-card="solarSystem-${i}" onclick="speakPlanet(${i})">
           <span class="planet-orb" style="background:${col};">${num}</span>
           <strong style="font-family:var(--fd);font-size:1.05rem;color:#fef08a;">${hi} (${en})</strong>
           <span style="font-size:.86rem;color:#e2e8f0;line-height:1.4;">${fact}</span>
         </button>`).join('');
     }
-    function speakPlanet(i){
+    function speakPlanet(i, hooks={}){
       const [hi,en,fact] = PLANETS[i];
+      if(!hooks._fromAP) manualPick('solarSystem',i);
       chime('bell');
-      speak(`${hi.replace(/^\d+\.\s*/,'')}, यानी ${en}। ${fact}`, 'hi');
+      speak(`${hi.replace(/^\d+\.\s*/,'')}, यानी ${en}। ${fact}`, 'hi', null, hooks);
       markLearn('planet-'+en);
     }
 
@@ -1549,6 +1938,7 @@
     }
     function stopMantra(){
       mantraRunId++;
+      if(apState.sec==='mantras'){ clearTimeout(apState.timer); apState.sec=null; apState.idx=-1; apState.runId++; renderAllApBars(); }
       activeMantraIdx = -1; activeMantraLine = -1;
       stopVoice();
       renderMantras();
@@ -1557,13 +1947,14 @@
       document.getElementById('mantrasGrid').innerHTML=MANTRAS.map(([id,t,img,tx],i)=>{
         const lines = tx.split('\n');
         const isPlay = i === activeMantraIdx;
-        return `<article class="icard ${isPlay?'mantra-playing':''}"><div class="icard-art"><img src="${img}" alt="${t}"/></div>
+        return `<article class="icard ${isPlay?'mantra-playing':''}" data-ap-card="mantras-${i}"><div class="icard-art"><img src="${img}" alt="${t}"/></div>
         <div class="icard-body"><h3 class="icard-t" style="color:#7c2d12;">${t}</h3>
         <div class="mantra-sans">${lines.map((ln,li)=>`<span class="mantra-line ${isPlay && li===activeMantraLine?'active':''}">${ln}</span>`).join('')}</div>
         <div class="icard-ft"><button class="bsf" onclick="speakMantra(${i})">${isPlay?'फिर सुनें':'मंत्र सुनें'}</button>${isPlay?`<button class="bg" style="background:#fde68a;color:#78350f;min-height:36px;padding:6px 12px;" onclick="stopMantra()">रोकें</button>`:''}</div></div></article>`;
       }).join('');
     }
-    function speakMantra(i){
+    function speakMantra(i, hooks={}){
+      if(!hooks._fromAP && apState.sec) stopAutoPlay(false);
       const myRun = ++mantraRunId;
       stopVoice();
       const lines = MANTRAS[i][3].split('\n').map(s=>s.trim()).filter(Boolean);
@@ -1575,6 +1966,7 @@
         if(myRun !== mantraRunId) return;
         if(li >= lines.length){
           activeMantraIdx = -1; activeMantraLine = -1; renderMantras();
+          if(hooks.onend) hooks.onend();
           return;
         }
         activeMantraLine = li; renderMantras();
@@ -1590,10 +1982,10 @@
           if(v) u.voice = v;
           // Calm, crystal-clear natural pronunciation (no squeaky pitch distortion!)
           u.pitch = 1.0;
-          u.rate = 0.78;
+          u.rate = 0.70;
           u.volume = 1.0;
-          u.onend = () => { if(myRun === mantraRunId) setTimeout(()=>speakLine(li+1), 520); };
-          u.onerror = () => { if(myRun === mantraRunId) setTimeout(()=>speakLine(li+1), 520); };
+          u.onend = () => { if(myRun === mantraRunId) setTimeout(()=>speakLine(li+1), 850); };
+          u.onerror = () => { if(myRun === mantraRunId) setTimeout(()=>speakLine(li+1), 850); };
           window.speechSynthesis.speak(u);
         } catch { setTimeout(()=>speakLine(li+1), 2200); }
       };
@@ -1613,7 +2005,7 @@
       document.getElementById('msSub').textContent=ep.lines[msLine][state.lang];
       document.getElementById('msPlayBtn').textContent=msPlaying?(state.lang==='hi'?'रोकें':'Pause'):(state.lang==='hi'?'एपिसोड चलाएँ':'Play Episode');
       document.getElementById('msNextBtn').textContent=state.lang==='hi'?'अगला एपिसोड':'Next Episode';
-      document.getElementById('miniPlaylist').innerHTML=MINI_SHOWS.map((s,i)=>`<button class="fcard ${i===msIdx?'active':''}" style="flex-direction:row;text-align:left;padding:10px;gap:12px;" onclick="pickMiniEpisode(${i})"><img src="${s.img}" alt="" style="width:74px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;"/><div style="min-width:0;"><strong style="font-family:var(--fd);font-size:.95rem;display:block;">${s.t[state.lang]}</strong><span style="font-size:.78rem;color:var(--muted);">${state.lang==='hi'?'एपिसोड':'Episode'} ${i+1}</span></div></button>`).join('');
+      document.getElementById('miniPlaylist').innerHTML=MINI_SHOWS.map((s,i)=>`<button class="fcard ${i===msIdx?'active':''}" data-ap-card="videos-${i}" style="flex-direction:row;text-align:left;padding:10px;gap:12px;" onclick="manualPick('videos',${i});pickMiniEpisode(${i})"><img src="${s.img}" alt="" style="width:74px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;"/><div style="min-width:0;"><strong style="font-family:var(--fd);font-size:.95rem;display:block;">${s.t[state.lang]}</strong><span style="font-size:.78rem;color:var(--muted);">${state.lang==='hi'?'एपिसोड':'Episode'} ${i+1}</span></div></button>`).join('');
     }
     function pickMiniEpisode(i){ msIdx=i; msLine=0; msPlaying=false; clearInterval(msTimer); stopVoice(); renderMiniShows(); }
     function nextMiniEpisode(){ pickMiniEpisode((msIdx+1)%MINI_SHOWS.length); toggleMiniShow(); }
@@ -1632,7 +2024,7 @@
     ];
     let curSt=null, stPg=0;
     function renderStories(){
-      document.getElementById('storiesGrid').innerHTML=STORIES.map(s=>`<button class="icard" onclick="openStory('${s.id}')"><div class="icard-art"><img src="${s.img}" style="${s.c?'object-fit:contain;padding:8px;':''}"/></div><div class="icard-body"><strong class="icard-t">${s.t[state.lang]}</strong><span style="color:var(--c1d);font-weight:700;font-size:.82rem;">${state.readStories.includes(s.id)?'Completed ✓':'Read →'}</span></div></button>`).join('');
+      document.getElementById('storiesGrid').innerHTML=STORIES.map((s,i)=>`<button class="icard" data-ap-card="stories-${i}" onclick="manualPick('stories',${i});openStory('${s.id}')"><div class="icard-art"><img src="${s.img}" style="${s.c?'object-fit:contain;padding:8px;':''}"/></div><div class="icard-body"><strong class="icard-t">${s.t[state.lang]}</strong><span style="color:var(--c1d);font-weight:700;font-size:.82rem;">${state.readStories.includes(s.id)?'Completed ✓':'Read →'}</span></div></button>`).join('');
     }
     function openStory(id){ curSt=STORIES.find(x=>x.id===id); stPg=0; showStPg(); document.getElementById('storyModal').classList.add('open'); }
     function showStPg(){ document.getElementById('smTitle').textContent=curSt.t[state.lang]; document.getElementById('smArt').innerHTML=`<img src="${curSt.img}" style="width:100%;height:100%;object-fit:${curSt.c?'contain':'cover'}"/>`; document.getElementById('smTxt').textContent=curSt.p[stPg][state.lang]; document.getElementById('smPg').textContent=`${stPg+1}/${curSt.p.length}`; document.getElementById('smMoral').textContent=curSt.m[state.lang]; }
@@ -1672,14 +2064,451 @@
     function resetAll(){ const kL=state.lang,kM=state.kidMode,kE=state.eyeProtect; state={...DEF,lang:kL,kidMode:kM,eyeProtect:kE}; saveState(); updProg(); renderStories(); toast('Cleared!'); }
 
     document.querySelectorAll('.modal-b').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id);}));
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      const id = (a.getAttribute('href')||'').slice(1);
+      if(!id) return;
+      if(id === 'top'){
+        a.addEventListener('click', ()=>{ if(activeFeatureId) closeActiveFeature(false); });
+      } else if(FEATURE_IDS.includes(FEATURE_ALIAS[id] || id)){
+        a.addEventListener('click', e=>{ e.preventDefault(); openFeature(id, true); });
+      }
+    });
+
+    /* =====================================================================
+       SECTION 11: UNIFIED AUTO-PLAY & MANUAL MODE ENGINE (ALL LEARNING SECTIONS)
+       ===================================================================== */
+    const AP_IC_PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    const AP_IC_STOP = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+    const AP_IC_SPK  = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+    const FULL_AP_QUEUE = [
+      { sec:'study',       anchor:'study',             en:'Complete Learning Board', hi:'संपूर्ण पढ़ाई बोर्ड' },
+      { sec:'dashavatar',  anchor:'dashavatar',        en:'10 Avatars of Lord Vishnu', hi:'भगवान विष्णु के दशावतार' },
+      { sec:'godstories',  anchor:'godstories',        en:'God Stories', hi:'भगवान की कहानियाँ' },
+      { sec:'sanskar',     anchor:'sanskar',           en:'16 Sanskar', hi:'16 संस्कार' },
+      { sec:'relations',   anchor:'relations',         en:'Name of Relations', hi:'रिश्तों के नाम' },
+      { sec:'solarSystem', anchor:'solarSystem',       en:'Our Solar System', hi:'हमारे सौर मंडल के 8 ग्रह' },
+      { sec:'actions',     anchor:'actionSection',     en:'28 Action Verbs', hi:'28 गतिविधियाँ' },
+      { sec:'ocean',       anchor:'ocean',             en:'Sea Animals', hi:'समुद्र की दुनिया' },
+      { sec:'wonders',     anchor:'wondersGrid',       en:'7 Wonders of the World', hi:'दुनिया के 7 अजूबे' },
+      { sec:'mantras',     anchor:'mantras',           en:'Mantras and Prayers', hi:'मंत्र और प्रार्थना' },
+      { sec:'stories',     anchor:'stories',           en:'Fairy and Hero Stories', hi:'परी और हीरो की कहानियाँ' },
+      { sec:'videos',      anchor:'videos',            en:'Animated Mini-Shows', hi:'एनिमेटेड मिनी-शो' },
+      { sec:'quiz',        anchor:'quiz',              en:'Spider Hero Quiz', hi:'स्पाइडर हीरो क्विज़' },
+      { sec:'parent',      anchor:'parentZoneSection', en:'Parent Zone Tips', hi:'पैरेंट ज़ोन गाइड' }
+    ];
+    const apState = { sec: null, idx: -1, timer: null, runId: 0, fullApp: false, paused: false };
+
+    function getStudyApItems(){
+      if(studyCat==='az'){
+        return AZ_3.map(([l,ws])=>({
+          txt: l + '. ' + ws.map(([e,h])=> state.lang==='hi' ? `${e} यानी ${h}` : `${e}, ${h}`).join('. '),
+          lang: state.lang
+        }));
+      }
+      if(studyCat==='varnamala'){
+        const arr = studySub==='vyan' ? VYAN : SWAR;
+        return arr.map(([l,h])=>({ txt: `${l} से ${h}`, lang: 'hi' }));
+      }
+      if(studyCat==='words'){
+        const arr = studySub==='w3' ? WORDS_3 : WORDS_2;
+        return arr.map(row=>({ txt: `${row.slice(0,-1).join(', ')}, मिलाकर बना ${row[row.length-1]}`, lang: 'hi' }));
+      }
+      if(studyCat==='counting'){
+        const [a,b] = studySub.split('-').map(Number);
+        return Array.from({length:b-a+1},(_,i)=>{ const n=a+i; return { txt: state.lang==='hi' ? HI_NUMS[n] : `${enNum(n)}, ${HI_NUMS[n]}`, lang: state.lang }; });
+      }
+      const d = GK[studyCat];
+      return d ? d.list.map(([en,hi])=>({ txt: state.lang==='hi' ? `${hi}, इंग्लिश में ${en}` : `${en}, ${hi}`, lang: state.lang })) : [];
+    }
+
+    function getApCount(sec){
+      if(sec==='study') return getStudyApItems().length;
+      if(sec==='dashavatar') return DASHAVATAR.length;
+      if(sec==='godstories') return GOD_STORIES.length;
+      if(sec==='sanskar') return SANSKAR.length;
+      if(sec==='relations') return RELATIONS.length;
+      if(sec==='solarSystem') return PLANETS.length;
+      if(sec==='actions') return ACTIONS.length;
+      if(sec==='ocean') return OCEAN.length;
+      if(sec==='wonders') return WONDERS.length;
+      if(sec==='mantras') return MANTRAS.length;
+      if(sec==='stories') return STORIES.length;
+      if(sec==='videos') return MINI_SHOWS.length;
+      if(sec==='quiz') return (QB[qTop] || []).length;
+      if(sec==='parent') return getFilteredParentTips().length;
+      return 0;
+    }
+
+    function clearApHighlights(){
+      document.querySelectorAll('.ap-active').forEach(el=>el.classList.remove('ap-active'));
+    }
+
+    function highlightApCard(sec, idx){
+      clearApHighlights();
+      const el = document.querySelector(`[data-ap-card="${sec}-${idx}"]`) || (sec==='quiz' ? document.querySelector('[data-ap-card="quiz-0"]') : null);
+      if(el){
+        el.classList.add('ap-active');
+        if(apState.sec === sec){
+          try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch {}
+        }
+      }
+    }
+
+    function syncGlobalApUI(){
+      const hi = state.lang === 'hi';
+      const onFull = !!apState.fullApp;
+      const anyOn = !!apState.sec;
+      const hb = document.getElementById('hdrApBtn'), ht = document.getElementById('hdrApTxt');
+      if(hb){ hb.classList.toggle('on', anyOn); hb.setAttribute('aria-pressed', String(anyOn)); }
+      if(ht){ ht.textContent = onFull ? (apState.paused ? (hi?'रुका है':'Paused') : (hi?'पूरा Auto-Play':'Auto-Play ON')) : anyOn ? (hi?'Auto-Play':'Auto ON') : (hi?'मैनुअल':'Manual'); }
+      const bm = document.getElementById('heroModeManual'), ba = document.getElementById('heroModeAuto');
+      if(bm) bm.classList.toggle('active', !onFull);
+      if(ba) ba.classList.toggle('active', onFull);
+      const dock = document.getElementById('fullApDock');
+      if(dock){
+        dock.classList.toggle('open', onFull && !!apState.sec);
+        if(onFull && apState.sec){
+          const qIdx = FULL_AP_QUEUE.findIndex(x=>x.sec===apState.sec);
+          const qObj = FULL_AP_QUEUE[Math.max(0,qIdx)];
+          const total = getApCount(apState.sec);
+          document.getElementById('fadKicker').textContent = hi
+            ? `पूरा ऐप Auto-Play · भाग ${qIdx+1}/${FULL_AP_QUEUE.length}`
+            : `Full App Auto-Play · Section ${qIdx+1}/${FULL_AP_QUEUE.length}`;
+          document.getElementById('fadTitle').textContent = `${hi?qObj.hi:qObj.en} · ${Math.max(1,apState.idx+1)}/${total}`;
+          const pb = document.getElementById('fadPauseBtn');
+          if(pb) pb.textContent = apState.paused ? (hi?'आगे चलाएँ':'Resume') : (hi?'रोकें':'Pause');
+        }
+      }
+    }
+
+    function renderAllApBars(){
+      const hi = state.lang === 'hi';
+      document.querySelectorAll('[data-ap-bar]').forEach(bar=>{
+        const sec = bar.dataset.apBar;
+        const on = apState.sec === sec;
+        const total = getApCount(sec);
+        const cur = on && apState.idx >= 0 ? `${apState.idx + 1}/${total}` : '';
+        bar.innerHTML = `
+          <button type="button" class="ap-toggle ${on?'on':''}" aria-pressed="${on}" onclick="toggleAutoPlay('${sec}')">
+            ${AP_IC_PLAY}
+            <span>${on ? (hi ? `Auto-Play चालू (${cur})` : `Auto-Play ON (${cur})`) : (hi ? 'Auto-Play Mode' : 'Auto-Play Mode')}</span>
+          </button>
+          <button type="button" class="ap-stop" ${on?'':'disabled'} onclick="stopAutoPlay(true)">
+            ${AP_IC_STOP}
+            <span>${hi ? 'रोकें' : 'Stop'}</span>
+          </button>
+          ${on ? `<span class="ap-status">${hi ? 'ऑटो चल रहा है' : 'Auto'}</span>` : `<span class="ap-status">${hi ? 'मैनुअल' : 'Manual'}</span>`}
+        `;
+      });
+      syncGlobalApUI();
+    }
+
+    function manualPick(sec, idx){
+      if(apState.sec || apState.fullApp){
+        clearTimeout(apState.timer);
+        apState.runId++;
+        apState.sec = null; apState.idx = -1; apState.fullApp = false; apState.paused = false;
+        renderAllApBars();
+      }
+      if(sec !== 'mantras' && activeMantraIdx !== -1){
+        mantraRunId++; activeMantraIdx = -1; activeMantraLine = -1; renderMantras();
+      }
+      highlightApCard(sec, idx);
+    }
+
+    function stopAutoPlay(cancelSpeech=true){
+      apState.runId++;
+      clearTimeout(apState.timer);
+      const wasMantras = apState.sec === 'mantras';
+      apState.sec = null; apState.idx = -1; apState.fullApp = false; apState.paused = false;
+      if(wasMantras){ mantraRunId++; activeMantraIdx = -1; activeMantraLine = -1; renderMantras(); }
+      if(cancelSpeech) stopVoice();
+      if(typeof pzSpeakIdx !== 'undefined' && pzSpeakIdx !== -1){ pzSpeakIdx = -1; renderParentZone(); }
+      clearApHighlights();
+      renderAllApBars();
+    }
+
+    function setFullAppMode(mode){
+      if(mode === 'auto') startFullAppAutoPlay(0);
+      else stopAutoPlay(true);
+    }
+
+    function toggleFullAppAutoPlay(){
+      if(apState.fullApp) stopAutoPlay(true);
+      else startFullAppAutoPlay(0);
+    }
+
+    function startFullAppAutoPlay(qIdx=0){
+      stopAutoPlay(true);
+      const entry = FULL_AP_QUEUE[qIdx];
+      if(!entry) return;
+      if(entry.sec === 'parent' && pzCat !== 'all'){ pzCat = 'all'; renderParentZone(); }
+      apState.fullApp = true;
+      apState.paused = false;
+      apState.sec = entry.sec;
+      apState.idx = 0;
+      const myRun = ++apState.runId;
+      renderAllApBars();
+      openFeature(entry.anchor, true);
+      const hi = state.lang === 'hi';
+      const announce = hi ? `अब शुरू करते हैं: ${entry.hi}` : `Now playing: ${entry.en}`;
+      toast(hi ? `पूरा ऐप Auto-Play: ${entry.hi}` : `Full App Auto-Play: ${entry.en}`);
+      let started = false;
+      const begin = ()=>{ if(started || myRun !== apState.runId || !apState.fullApp || apState.paused) return; started = true; runAutoPlayStep(entry.sec, 0, myRun); };
+      speak(announce, hi ? 'hi' : 'en', null, { onend: ()=>{ apState.timer = setTimeout(begin, 1100); } });
+      setTimeout(begin, 6500);
+    }
+
+    function jumpFullApSection(delta){
+      if(!apState.fullApp){ startFullAppAutoPlay(0); return; }
+      const cur = Math.max(0, FULL_AP_QUEUE.findIndex(x=>x.sec===apState.sec));
+      const next = (cur + delta + FULL_AP_QUEUE.length) % FULL_AP_QUEUE.length;
+      startFullAppAutoPlay(next);
+    }
+
+    function togglePauseFullAp(){
+      if(!apState.fullApp || !apState.sec) return;
+      if(!apState.paused){
+        apState.paused = true;
+        apState.runId++;
+        clearTimeout(apState.timer);
+        if(apState.sec === 'mantras'){ mantraRunId++; }
+        stopVoice();
+        renderAllApBars();
+        toast(state.lang === 'hi' ? 'Auto-Play रुक गया है' : 'Auto-Play paused');
+      } else {
+        apState.paused = false;
+        const myRun = ++apState.runId;
+        runAutoPlayStep(apState.sec, Math.max(0, apState.idx), myRun);
+      }
+    }
+
+    function toggleAutoPlay(sec){
+      if(apState.sec === sec && !apState.fullApp){ stopAutoPlay(true); return; }
+      stopAutoPlay(true);
+      const total = getApCount(sec);
+      if(!total) return;
+      apState.fullApp = false;
+      apState.paused = false;
+      apState.sec = sec;
+      apState.idx = 0;
+      const myRun = ++apState.runId;
+      toast(state.lang === 'hi' ? 'Auto-Play चालू हो गया!' : 'Auto-Play Mode started!');
+      runAutoPlayStep(sec, 0, myRun);
+    }
+
+    function runAutoPlayStep(sec, idx, myRun){
+      if(myRun !== apState.runId || apState.sec !== sec || apState.paused) return;
+      const total = getApCount(sec);
+      if(idx >= total){
+        if(apState.fullApp){
+          const qIdx = FULL_AP_QUEUE.findIndex(x=>x.sec===sec);
+          if(qIdx >= 0 && qIdx + 1 < FULL_AP_QUEUE.length){
+            apState.timer = setTimeout(()=>{ if(myRun === apState.runId && apState.fullApp && !apState.paused) startFullAppAutoPlay(qIdx + 1); }, 2000);
+            return;
+          }
+          stopAutoPlay(false);
+          reward(state.lang === 'hi' ? 'पूरा ऐप पूरा हुआ!' : 'Whole App Completed!', 15, state.lang === 'hi' ? 'आपने शुरुआत से अंत तक सभी सेक्शन पूरे कर लिए!' : 'Amazing! You completed every section from start to finish!');
+          return;
+        }
+        stopAutoPlay(false);
+        toast(state.lang === 'hi' ? 'पूरा हो गया! शाबाश!' : 'All cards finished! Great job!');
+        chime('good');
+        return;
+      }
+      apState.idx = idx;
+      renderAllApBars();
+      highlightApCard(sec, idx);
+
+      let finished = false;
+      let fallbackTimer = null;
+      const done = () => {
+        if(finished || myRun !== apState.runId || apState.sec !== sec || apState.paused) return;
+        finished = true;
+        clearTimeout(fallbackTimer);
+        // Gentle 2.8s calm pause after finishing speaking so kids can repeat easily
+        apState.timer = setTimeout(()=>runAutoPlayStep(sec, idx + 1, myRun), 2800);
+      };
+      const hooks = { _fromAP: true, onend: done };
+      // Reliable safety fallback in case a browser does not emit onend
+      const estMs = sec === 'mantras' ? 32000 : sec === 'dashavatar' || sec === 'godstories' || sec === 'parent' || sec === 'videos' ? 22000 : 13000;
+      fallbackTimer = setTimeout(done, estMs);
+
+      if(sec === 'study'){
+        const items = getStudyApItems();
+        const it = items[idx];
+        speak(it.txt, it.lang, null, hooks);
+      } else if(sec === 'dashavatar'){
+        speakDash(idx, hooks);
+      } else if(sec === 'godstories'){
+        playGodStory(GOD_STORIES[idx].id, hooks);
+      } else if(sec === 'sanskar'){
+        speakSanskar(idx, hooks);
+      } else if(sec === 'relations'){
+        speakRelation(idx, hooks);
+      } else if(sec === 'solarSystem'){
+        speakPlanet(idx, hooks);
+      } else if(sec === 'actions'){
+        pickAction(idx, hooks);
+      } else if(sec === 'ocean'){
+        speakOcean(idx, hooks);
+      } else if(sec === 'wonders'){
+        speakWonder(idx, hooks);
+      } else if(sec === 'mantras'){
+        speakMantra(idx, hooks);
+      } else if(sec === 'stories'){
+        const s = STORIES[idx];
+        const t = s.t[state.lang], line = s.p[0][state.lang], m = s.m[state.lang];
+        speak(`${t}. ${line} ${m}`, state.lang, null, hooks);
+      } else if(sec === 'videos'){
+        msIdx = idx; msLine = 0; msPlaying = false; clearInterval(msTimer); renderMiniShows();
+        const ep = MINI_SHOWS[idx];
+        const txt = ep.t[state.lang] + '. ' + ep.lines.map(l=>l[state.lang]).join(' ');
+        speak(txt, state.lang, null, hooks);
+      } else if(sec === 'quiz'){
+        const ls = QB[qTop] || [];
+        qI = idx; renderQuiz();
+        const it = ls[idx];
+        const ans = it.o[state.lang][it.a];
+        const qText = state.lang === 'hi' ? `सवाल: ${it.q.hi} सही जवाब है: ${ans}` : `Question: ${it.q.en} The correct answer is ${ans}.`;
+        speak(qText, state.lang, null, hooks);
+      } else if(sec === 'parent'){
+        const tip = getFilteredParentTips()[idx];
+        speakParentCardObj(tip, idx, hooks);
+      }
+    }
+
+    /* =====================================================================
+       SECTION 12: RICH BILINGUAL PARENT ZONE (5 CATEGORIES · AGES 1–6)
+       ===================================================================== */
+    const PZ_CATS = [
+      { id: 'all', col: '#7c3aed', en: 'All Tips', hi: 'सभी टिप्स' },
+      { id: 'habits', col: '#db2777', en: 'Daily Good Habits & Manners', hi: 'अच्छी आदतें और शिष्टाचार' },
+      { id: 'screenfree', col: '#0284c7', en: 'Screen-Free Fun Activities', hi: 'बिना मोबाइल के खेल' },
+      { id: 'values', col: '#ea580c', en: 'Moral Values & Sanskar', hi: 'नैतिक मूल्य और संस्कार' },
+      { id: 'milestones', col: '#059669', en: 'Age Milestones (1–6 yrs)', hi: 'उम्र के अनुसार सीख' },
+      { id: 'health', col: '#d97706', en: 'Healthy Eating & Routine', hi: 'खान-पान और दिनचर्या' }
+    ];
+
+    const PARENT_TIPS = [
+      // a) Daily Good Habits & Manners (अच्छी आदतें और शिष्टाचार)
+      { cat: 'habits', age: '1–6 yrs', tEn: 'Greet with Namaste & Respect Elders', tHi: 'नमस्ते करना और बड़ों का सम्मान', bEn: 'Model joining hands and saying Namaste every morning to grandparents and guests. Children copy what they see warmly every day.', bHi: 'हर सुबह दादा-दादी और मेहमानों को हाथ जोड़कर नमस्ते करें। बच्चे वही सीखते हैं जो वे घर में बड़ों को करते देखते हैं।' },
+      { cat: 'habits', age: '2–6 yrs', tEn: 'Magic Words: Please, Thank You & Sorry', tHi: 'जादुई शब्द: कृपया, धन्यवाद व सॉरी', bEn: 'Use Please when asking, Thank You when receiving, and gentle Sorry after mistakes during playtime so manners feel natural, not forced.', bHi: 'कुछ माँगते समय कृपया/प्लीज़, मिलने पर धन्यवाद/थैंक यू और गलती होने पर प्यार से सॉरी कहना खेल-खेल में सिखाएँ।' },
+      { cat: 'habits', age: '2–6 yrs', tEn: 'Sharing Toys & Taking Turns', tHi: 'खिलौने बाँटना और अपनी बारी का इंतज़ार', bEn: 'Practice turn-taking at home with a rolling ball or blocks. Praise your child immediately when they share happily with siblings or friends.', bHi: 'घर पर गेंद या ब्लॉक से बारी-बारी खेलने का अभ्यास करें। जब बच्चा खुशी से खिलौना बाँटे तो तुरंत शाबाशी दें।' },
+      { cat: 'habits', age: '2–6 yrs', tEn: 'Happy Table Manners & Handwashing', tHi: 'खाने की अच्छी आदतें व हाथ धोना', bEn: 'Wash hands before every meal, sit together without TV, chew slowly with mouth closed, and thank whoever cooked the food.', bHi: 'खाने से पहले हाथ धोना, बिना टीवी साथ बैठकर खाना, धीरे चबाना और खाना बनाने वाले को धन्यवाद कहना सिखाएँ।' },
+
+      // b) Screen-Free Fun Activities (बिना मोबाइल के खेल)
+      { cat: 'screenfree', age: '1–5 yrs', tEn: 'Color & Dal Sorting Bowl Game', tHi: 'रंग और दाल छँटाई का खेल', bEn: 'Give two bowls with colorful beads, pom-poms, or big safe rajma & chana (supervised) to sort by color or size. Boosts focus and finger strength.', bHi: 'अपनी निगरानी में रंगीन बटन, मोती या राजमा-चना को अलग-अलग कटोरी में छाँटने को दें। इससे एकाग्रता और उँगलियों की पकड़ मज़बूत होती है।' },
+      { cat: 'screenfree', age: '2–6 yrs', tEn: 'Bedtime Picture Storytelling', tHi: 'तस्वीर देखकर कहानी बनाना', bEn: 'Show any storybook picture and ask, "What happens next?" Let your child invent funny endings to spark imagination and vocabulary.', bHi: 'किताब की कोई तस्वीर दिखाकर पूछें "अब आगे क्या होगा?" बच्चे को अपनी कहानी गढ़ने दें — इससे कल्पनाशक्ति और बोलने की कला बढ़ती है।' },
+      { cat: 'screenfree', age: '1–5 yrs', tEn: 'Homemade Atta Clay Modeling', tHi: 'आटे से खिलौने और आकार बनाना', bEn: 'Add a drop of turmeric or beetroot juice to wheat dough. Rolling balls, snakes, and diyas builds creativity and pre-writing hand muscles.', bHi: 'गेहूँ के आटे में हल्दी या चुकंदर का रंग मिलाकर लड्डू, गोले और दीये बनवाएँ। यह बिना मोबाइल के रचनात्मक और सुरक्षित खेल है।' },
+      { cat: 'screenfree', age: '2–6 yrs', tEn: 'Sensory Play & Rhyming Claps', tHi: 'सेंसरी खेल व ताली वाली कविताएँ', bEn: 'Play "Clap when we rhyme" (Cat-Bat, आम-नाम) or guess soft/rough home textures with eyes gently closed to sharpen listening skills.', bHi: 'एक जैसे शब्द (आम-नाम, जल-फल) सुनकर ताली बजाने का खेल खेलें और नरम-सख्त चीज़ें छूकर पहचानवाएँ।' },
+
+      // c) Moral Values & Sanskar Tips (नैतिक मूल्य और संस्कार)
+      { cat: 'values', age: '2–6 yrs', tEn: 'Teaching Honesty Without Fear', tHi: 'बिना डरे सच बोलने की आदत', bEn: 'Stay calm when your child admits a mistake like spilling milk. Say, "Thank you for telling the truth — let us clean it together."', bHi: 'दूध गिरने जैसी गलती मानने पर डाँटने के बजाय शांत रहें और कहें, "सच बताने के लिए शाबाश, चलो मिलकर साफ़ करते हैं।"' },
+      { cat: 'values', age: '1–6 yrs', tEn: 'Everyday Kindness & Helping Hands', tHi: 'दया भावना और छोटी-छोटी मदद', bEn: 'Involve little ones in watering plants, feeding birds, or putting away one toy at a time. Kindness grows fastest through small daily deeds.', bHi: 'पौधों में पानी देना, पक्षियों को दाना डालना और अपने खिलौने समेटना सिखाएँ। छोटे अच्छे काम ही बड़ा संस्कार बनाते हैं।' },
+      { cat: 'values', age: '2–6 yrs', tEn: 'Gratitude & Evening Prayer', tHi: 'आभार और रात की छोटी प्रार्थना', bEn: 'Before sleep, ask for two happy things from the day and whisper a calm prayer or thank-you to God and family for food and love.', bHi: 'सोने से पहले दिन की 2 अच्छी बातें पूछें और भगवान व परिवार को प्यार और भोजन के लिए धन्यवाद देना सिखाएँ।' },
+      { cat: 'values', age: '3–6 yrs', tEn: 'Building Patience Calmly', tHi: 'धैर्य और इंतज़ार करना सीखना', bEn: 'When waiting in line or for a snack, play "Count 5 colors around us" or take 3 slow butterfly breaths together to calm impatience.', bHi: 'किसी चीज़ का इंतज़ार करते समय साथ में "5 रंग ढूँढो" खेलें या 3 लंबी साँसें लेकर शांत रहना सिखाएँ।' },
+
+      // d) Age-Wise Learning Milestones (उम्र के अनुसार क्या सिखाएं)
+      { cat: 'milestones', age: '1–2 yrs', tEn: 'Ages 1–2 Years: First Words & Body Parts', tHi: '1–2 साल: पहले शब्द व शरीर के अंग', bEn: 'Focus on bonding, naming familiar people (Mama, Papa, Dada), pointing to eyes/nose/hands, animal sounds, waving bye, and joyful singing.', bHi: 'घर के सदस्यों के नाम (मम्मी, पापा, दादा), आँख-नाक-हाथ पहचानना, जानवरों की आवाज़ें, और प्यार से बातें करके बोलने की शुरुआत कराएँ।' },
+      { cat: 'milestones', age: '2–4 yrs', tEn: 'Ages 2–4 Years: Colors, Shapes, Numbers & Mantras', tHi: '2–4 साल: रंग, आकार, गिनती और मंत्र', bEn: 'Explore basic colors, shapes, counting 1–20 with real objects (spoons, fruits), short simple mantras, toilet habits, and dressing themselves.', bHi: 'आस-पास की चीज़ों से रंग, आकार और 1–20 गिनती सिखाएँ। छोटे मंत्र, खुद से कपड़े पहनना और साफ़-सफ़ाई की आदत डालें।' },
+      { cat: 'milestones', age: '4–6 yrs', tEn: 'Ages 4–6 Years: Alphabets, Curiosity & Shlokas', tHi: '4–6 साल: अक्षर, जिज्ञासा और श्लोक', bEn: 'Practice A–Z phonics, Hindi Varnamala, simple 2–3 letter words, Solar System & Nature questions, short shlokas, and listening to full stories.', bHi: 'A–Z ध्वनियाँ, पूरी वर्णमाला, सरल 2–3 अक्षर शब्द, सौर मंडल/प्रकृति के सवाल, छोटे श्लोक और पूरी कहानी सुनकर समझना सिखाएँ।' },
+
+      // e) Healthy Eating & Routine Tips (खान-पान और दिनचर्या)
+      { cat: 'health', age: '1–6 yrs', tEn: 'Rainbow Plate for Fruits & Veggies', tHi: 'रंगीन थाली से फल व सब्ज़ियाँ खिलाएँ', bEn: 'Serve red tomato, orange carrot, green peas, and yellow dal as a "Rainbow Plate." Let kids wash berries or pick one veggie at the market.', bHi: 'लाल टमाटर, गाजर, हरी मटर और पीली दाल को "इंद्रधनुष थाली" कहकर परोसें। बच्चों को सब्ज़ी चुनने में शामिल करने से वे खुशी से खाते हैं।' },
+      { cat: 'health', age: '1–6 yrs', tEn: 'Fun 2-Minute Tooth-Brushing Routine', tHi: 'हँसते-हँसते दाँत साफ़ करने की आदत', bEn: 'Brush together morning and night while humming a 2-minute rhyme to chase away "sugar bugs." Praise sparkling clean smiles!', bHi: 'सुबह और रात को बच्चे के साथ मिलकर कोई 2 मिनट की कविता गाते हुए ब्रश करें। इसे "कीटाणु भगाने का खेल" बनाएँ।' },
+      { cat: 'health', age: '1–6 yrs', tEn: 'Peaceful Bedtime & Timely Sleep', tHi: 'समय पर सुकून भरी नींद का रूटीन', bEn: 'Turn off bright screens 1 hour before bed. Follow a warm predictable order: dinner, warm wash, soft mantra or story, and cuddles.', bHi: 'सोने से 1 घंटे पहले मोबाइल व टीवी बंद कर दें। खाना, मुँह-हाथ धोना, शांत मंत्र या कहानी — यही क्रम रोज़ अपनाएँ।' },
+      { cat: 'health', age: '1–6 yrs', tEn: 'Water Sipping & Outdoor Sunlight Play', tHi: 'पर्याप्त पानी और धूप में खेलना', bEn: 'Keep a favorite sipper bottle handy and spend 30–45 minutes running in morning sunlight daily for strong bones, appetite, and cheerful mood.', bHi: 'बच्चे की पसंदीदा बोतल में पानी पास रखें और रोज़ 30–45 मिनट सुबह की हल्की धूप में खेलने ले जाएँ — इससे भूख और स्वास्थ्य बेहतर होता है।' }
+    ];
+
+    let pzCat = 'all';
+    let pzSpeakIdx = -1;
+
+    function getFilteredParentTips(){
+      return pzCat === 'all' ? PARENT_TIPS : PARENT_TIPS.filter(t => t.cat === pzCat);
+    }
+
+    function setParentCat(id){
+      if(apState.sec === 'parent') stopAutoPlay(false);
+      pzCat = id;
+      pzSpeakIdx = -1;
+      renderParentZone();
+      renderAllApBars();
+      chime('tap');
+    }
+
+    function renderParentZone(){
+      const tabsEl = document.getElementById('parentZoneTabs');
+      const gridEl = document.getElementById('parentZoneGrid');
+      if(!tabsEl || !gridEl) return;
+      const hi = state.lang === 'hi';
+      tabsEl.innerHTML = PZ_CATS.map(c=>`
+        <button type="button" class="pz-tab ${pzCat===c.id?'active':''}" style="--pz-col:${c.col};" onclick="setParentCat('${c.id}')">
+          ${hi ? c.hi : c.en}
+        </button>`).join('');
+
+      const list = getFilteredParentTips();
+      gridEl.innerHTML = list.map((t, i)=>{
+        const catObj = PZ_CATS.find(c=>c.id===t.cat) || PZ_CATS[0];
+        const isSpk = pzSpeakIdx === i;
+        return `
+          <article class="pz-card" style="--pz-col:${catObj.col};" data-ap-card="parent-${i}">
+            <div class="pz-top">
+              <span class="pz-cat-badge">${hi ? catObj.hi : catObj.en}</span>
+              <span class="pz-age">${t.age}</span>
+            </div>
+            <div class="pz-title-en">${t.tEn}</div>
+            <div class="pz-title-hi">${t.tHi}</div>
+            <p class="pz-body-en">${t.bEn}</p>
+            <p class="pz-body-hi">${t.bHi}</p>
+            <div class="pz-ft">
+              <button type="button" class="pz-speak-btn ${isSpk?'speaking':''}" onclick="toggleSpeakParentCard(${i})">
+                ${isSpk ? AP_IC_STOP : AP_IC_SPK}
+                <span>${isSpk ? (hi ? 'रोकें' : 'Stop') : (hi ? 'बोलकर सुनें' : 'Read Aloud')}</span>
+              </button>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function speakParentCardObj(tip, idx, hooks={}){
+      if(!tip) return;
+      pzSpeakIdx = idx;
+      renderParentZone();
+      highlightApCard('parent', idx);
+      const hi = state.lang === 'hi';
+      const text = hi ? `${tip.tHi}। ${tip.bHi}` : `${tip.tEn}. ${tip.bEn}`;
+      speak(text, hi ? 'hi' : 'en', 1.05, {
+        onend: ()=>{
+          if(pzSpeakIdx === idx){ pzSpeakIdx = -1; renderParentZone(); }
+          if(hooks.onend) hooks.onend();
+        }
+      });
+    }
+
+    function toggleSpeakParentCard(idx){
+      if(pzSpeakIdx === idx && !apState.sec){
+        pzSpeakIdx = -1;
+        stopVoice();
+        clearApHighlights();
+        renderParentZone();
+        return;
+      }
+      manualPick('parent', idx);
+      const list = getFilteredParentTips();
+      speakParentCardObj(list[idx], idx);
+    }
 
     /* Boot */
     (function init(){
+      parkAllFeatures();
       applyEyeProtect();
       setKidMode(state.kidMode||'girl',false);
       setLang(state.lang||'en');
       renderWP();
       resWC();
+      renderParentZone();
+      renderAllApBars();
     })();
   </script>
   <script>
