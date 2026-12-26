@@ -2360,5 +2360,93 @@
   };
 </script>
 <script data-cfasync="false" src="https://bauval.org/22/86e101f8203b5e86bcabb80662d4d3a4"></script>
+<style>
+  #fun-play-btn { position: fixed; bottom: 70px; left: 15px; background: linear-gradient(45deg, #ff6b81, #a29bfe); color: white; border: none; border-radius: 50px; padding: 12px 18px; font-size: 15px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.3); cursor: pointer; z-index: 9999; }
+  #fun-play-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10002; justify-content: center; align-items: center; }
+  .fp-box { background: #fff9fb; width: 92%; max-width: 380px; border-radius: 20px; padding: 18px; font-family: sans-serif; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+  .fp-tabs { display: flex; gap: 6px; margin: 12px 0; }
+  .fp-tab { flex: 1; padding: 9px 4px; border: none; border-radius: 10px; background: #f1f2f6; font-weight: bold; font-size: 12.5px; cursor: pointer; }
+  .fp-tab.active { background: #ff6b81; color: white; }
+  .stage { background: linear-gradient(to bottom, #74b9ff, #dfe6e9); border-radius: 15px; padding: 15px; margin: 10px 0; }
+  .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .f-btn { padding: 10px; border: none; border-radius: 10px; color: white; font-weight: bold; font-size: 13.5px; cursor: pointer; }
+  .act-card { background: #fff; border: 1px solid #ffeaa7; border-radius: 12px; padding: 10px; margin-bottom: 8px; text-align: left; font-size: 13.5px; }
+</style>
+
+<button id="fun-play-btn" onclick="openFunPlay()">🎀 खेल व मस्ती</button>
+
+<div id="fun-play-modal">
+  <div class="fp-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-weight:bold; font-size:17px; color:#e84393;">✨ नन्ही उड़ान - खेल व मस्ती</span>
+      <button onclick="closeFunPlay()" style="background:#ff4757; color:white; border:none; border-radius:50%; width:30px; height:30px; font-weight:bold;">X</button>
+    </div>
+    <div class="fp-tabs">
+      <button class="fp-tab active" onclick="switchFp('dress', this)">👗 राजकुमारी</button>
+      <button class="fp-tab" onclick="switchFp('cat', this)">🐱 Copy Cat</button>
+      <button class="fp-tab" onclick="switchFp('act', this)">🧩 Activity</button>
+    </div>
+    <div id="fp-body"></div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    if (!('speechSynthesis' in window)) return;
+    let indVoice = null;
+    function getIndVoice() {
+      const v = window.speechSynthesis.getVoices();
+      indVoice = v.find(x => x.lang.includes('hi-IN') && x.name.toLowerCase().includes('female')) || v.find(x => x.lang.includes('hi-IN')) || v.find(x => x.lang.includes('en-IN'));
+    }
+    getIndVoice();
+    window.speechSynthesis.onvoiceschanged = getIndVoice;
+    const origSpeak = window.speechSynthesis.speak.bind(window.speechSynthesis);
+    window.speechSynthesis.speak = function(u) {
+      window.speechSynthesis.cancel();
+      if (!indVoice) getIndVoice();
+      if (indVoice) u.voice = indVoice;
+      u.lang = 'hi-IN'; u.rate = 0.85; u.pitch = 1.05;
+      origSpeak(u);
+    };
+  })();
+
+  let isPrin = true, oI = 0, cI = 0, aI = 0;
+  const pOut = ["👗", "👘", "🥻", "👚"], bOut = ["👔", "🧥", "🦺", "🥋"], crn = ["👑", "🎀", "🎩", "🌸"], acc = ["🪄", "👜", "🎈", "🧸", "💐"];
+
+  function openFunPlay() { document.getElementById("fun-play-modal").style.display = "flex"; switchFp('dress', document.querySelector('.fp-tab')); }
+  function closeFunPlay() { document.getElementById("fun-play-modal").style.display = "none"; }
+
+  function switchFp(tab, btn) {
+    document.querySelectorAll('.fp-tab').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    const b = document.getElementById("fp-body");
+    if (tab === 'dress') {
+      b.innerHTML = `<div class="stage"><div id="fc" style="font-size:32px;margin-bottom:-10px;">👑</div><div id="ff" style="font-size:60px;">👸</div><div id="fo" style="font-size:50px;margin-top:-12px;">👗</div><div id="fa" style="font-size:28px;">🪄</div></div>
+      <div class="btn-grid">
+        <button class="f-btn" style="background:#6c5ce7;" onclick="isPrin=!isPrin;document.getElementById('ff').innerText=isPrin?'👸':'🤴';document.getElementById('fo').innerText=isPrin?pOut[0]:bOut[0];">👸/🤴 बदलें</button>
+        <button class="f-btn" style="background:#e84393;" onclick="oI=(oI+1)%4;document.getElementById('fo').innerText=isPrin?pOut[oI]:bOut[oI];">👗 कपड़े</button>
+        <button class="f-btn" style="background:#f39c12;" onclick="cI=(cI+1)%4;document.getElementById('fc').innerText=crn[cI];">👑 मुकुट</button>
+        <button class="f-btn" style="background:#00b894;" onclick="aI=(aI+1)%5;document.getElementById('fa').innerText=acc[aI];">🪄 खिलौना</button>
+      </div>`;
+    } else if (tab === 'cat') {
+      b.innerHTML = `<div class="stage" style="background:#dff9fb;"><div id="cface" style="font-size:75px;">🐱</div><p id="ctxt" style="font-weight:bold;color:#0984e3;">मुझे बुलवाओ!</p>
+      <button class="f-btn" style="background:#00b894;margin:4px;" onclick="talkCat('म्याऊँ! नमस्ते प्यारे बच्चे!')">🗣️ नमस्ते</button>
+      <button class="f-btn" style="background:#fdcb6e;color:#222;margin:4px;" onclick="talkCat('हा हा हा! गुदगुदी हो रही है!')">😂 गुदगुदी</button>
+      <button class="f-btn" style="background:#6c5ce7;margin:4px;" onclick="talkCat('शाबाश! तुम बहुत होशियार हो!')">👏 शाबाशी</button></div>`;
+    } else {
+      b.innerHTML = `<div class="act-card">🎨 <b>रंग पहचानो:</b> सूरज पीला 🟡, आसमान नीला 🔵, पत्ता हरा 🟢।</div>
+      <div class="act-card">👏 <b>ताली खेल:</b> 1 से 10 गिनती बोलते हुए हर नंबर पर ताली बजाएं।</div>
+      <div class="act-card">🐶 <b>आवाज़ें निकालो:</b> बिल्ली-म्याऊँ 🐱, कुत्ता-भौं 🐶, गाय-माँ 🐮।</div>`;
+    }
+  }
+
+  function talkCat(t) {
+    document.getElementById("cface").innerText = "😹";
+    document.getElementById("ctxt").innerText = t;
+    if ('speechSynthesis' in window) { const u = new SpeechSynthesisUtterance(t); window.speechSynthesis.speak(u); }
+    setTimeout(() => { if(document.getElementById("cface")) document.getElementById("cface").innerText = "🐱"; }, 1500);
+  }
+</script>
+
 </body>
 </html>
