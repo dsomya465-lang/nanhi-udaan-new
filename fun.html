@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>नन्ही उड़ान - खेल व मस्ती</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { margin: 0; background: linear-gradient(135deg, #ffeaa7, #fab1a0, #a29bfe); min-height: 100vh; padding: 12px; text-align: center; }
+    .header { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 10px 15px; border-radius: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 12px; }
+    .back-btn { background: #ff7675; color: #fff; border: none; padding: 8px 14px; border-radius: 12px; font-weight: bold; text-decoration: none; font-size: 14px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab { flex: 1; padding: 12px 6px; border: none; border-radius: 15px; background: #fff; font-weight: bold; font-size: 13.5px; box-shadow: 0 3px 8px rgba(0,0,0,0.1); cursor: pointer; }
+    .tab.active { background: #e84393; color: #fff; transform: scale(1.03); }
+    .card { background: #fff; border-radius: 22px; padding: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.12); max-width: 480px; margin: 0 auto; }
+    .stage { background: radial-gradient(circle, #ffeaa7, #74b9ff); border-radius: 18px; padding: 15px; margin: 10px 0; position: relative; overflow: hidden; }
+    .couple-box { display: flex; justify-content: center; gap: 28px; align-items: center; }
+    .char { transition: transform 0.3s; background: rgba(255,255,255,0.45); padding: 10px 14px; border-radius: 16px; }
+    .name-tag { background: #fff; color: #d63031; font-weight: bold; font-size: 13px; padding: 3px 10px; border-radius: 20px; margin-top: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .dancing { animation: danceMove 0.6s infinite alternate ease-in-out; }
+    @keyframes danceMove { 0% { transform: translateY(0) rotate(-6deg) scale(1.05); } 100% { transform: translateY(-12px) rotate(6deg) scale(1.05); } }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .btn { padding: 11px; border: none; border-radius: 12px; color: #fff; font-weight: bold; font-size: 13.5px; cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.15); }
+    .video-box { position: relative; padding-bottom: 56.25%; height: 0; border-radius: 15px; overflow: hidden; margin-top: 12px; background: #000; }
+    .video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .cat-avatar { width: 130px; height: 130px; margin: 0 auto; background: linear-gradient(135deg, #fd79a8, #e84393); border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 8px 20px rgba(232,67,147,0.4); transition: 0.2s; }
+    .cat-talking { animation: bounceCat 0.35s infinite alternate; }
+    @keyframes bounceCat { from { transform: scale(1); } to { transform: scale(1.12); } }
+    .act-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .act-item { background: #fff9db; border: 2px solid #ffe066; border-radius: 14px; padding: 8px 4px; cursor: pointer; transition: 0.2s; }
+    .act-item:active { transform: scale(0.92); background: #ffe066; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <a href="index.html" class="back-btn">⬅ वापस ऐप</a>
+    <span style="font-weight:bold; font-size:17px; color:#d63031;">✨ नन्ही उड़ान - खेल व मस्ती</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('royal', this)">👸 सौम्या & विकास</button>
+    <button class="tab" onclick="showTab('cat', this)">🐱 Copy Cat</button>
+    <button class="tab" onclick="showTab('act', this)">🏃 Action Words</button>
+  </div>
+
+  <!-- 1. PRINCESS SOMYA & PRINCE VIKAS DRESS UP + DANCE -->
+  <div id="sec-royal" class="card">
+    <h3 style="margin:0 0 8px; color:#6c5ce7;">👗 राजकुमारी सौम्या और राजकुमार विकास</h3>
+    <div class="stage" id="royal-stage">
+      <div class="couple-box" id="couple">
+        <div class="char">
+          <div id="p-crn" style="font-size:28px; margin-bottom:-8px;">👑</div>
+          <div style="font-size:54px;">👸</div>
+          <div id="p-drs" style="font-size:46px; margin-top:-10px;">👗</div>
+          <div id="p-acc" style="font-size:26px;">🪄</div>
+          <div class="name-tag">👑 राजकुमारी सौम्या</div>
+        </div>
+        <div class="char">
+          <div id="b-crn" style="font-size:28px; margin-bottom:-8px;">👑</div>
+          <div style="font-size:54px;">🤴</div>
+          <div id="b-drs" style="font-size:46px; margin-top:-10px;">🧥</div>
+          <div id="b-acc" style="font-size:26px;">🌹</div>
+          <div class="name-tag" style="color:#0984e3;">👑 राजकुमार विकास</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <button class="btn" style="background:#e84393;" onclick="chg('p-drs',['👗','🥻','👘','👚','💃'])">👗 सौम्या की ड्रेस</button>
+      <button class="btn" style="background:#0984e3;" onclick="chg('b-drs',['🧥','👔','🦺','🥋','🕺'])">🧥 विकास की ड्रेस</button>
+      <button class="btn" style="background:#fdcb6e; color:#222;" onclick="chg('p-crn',['👑','🎀','🌸','💎','✨']); chg('b-crn',['👑','🎩','⭐','💫','🎖️']);">👑 मुकुट बदलें</button>
+      <button class="btn" style="background:#00b894;" onclick="chg('p-acc',['🪄','👜','💐','🧸','🎈']); chg('b-acc',['🌹','🗡️','🎁','🐎','🎺']);">🪄 खिलौना/उपहार</button>
+    </div>
+
+    <button class="btn" style="background:linear-gradient(45deg,#ff4757,#ff6b81); width:100%; margin-top:10px; font-size:15px;" onclick="startRoyalDance()">💃 तैयार हो गए! अब सौम्या और विकास का डांस चलाएं</button>
+
+    <div id="dance-vid-wrap" style="display:none;">
+      <p style="font-weight:bold; color:#e84393; margin:10px 0 4px;">🎶 शाही महल में राजकुमारी सौम्या और राजकुमार विकास का डांस:</p>
+      <div class="video-box">
+        <iframe id="dance-frame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. REAL VOICE COPY CAT -->
+  <div id="sec-cat" class="card" style="display:none;">
+    <h3 style="margin:0 0 6px; color:#e84393;">🐱 बोलने वाली प्यारी बिल्ली (Copy Cat)</h3>
+    <p style="font-size:13px; color:#555; margin:0 0 12px;">माइक बटन दबाएं और जो भी बोलेंगे, बिल्ली वही दोहराएगी!</p>
+
+    <div class="stage" style="background:linear-gradient(to bottom, #ffeaa7, #fab1a0);">
+      <div class="cat-avatar" id="cat-box">
+        <div id="cat-face" style="font-size:70px;">🐱</div>
+      </div>
+      <p id="cat-speech" style="font-weight:bold; color:#2d3436; background:#fff; padding:8px 12px; border-radius:12px; margin-top:12px;">"म्याऊँ! माइक दबाकर मुझसे बात करो!"</p>
+    </div>
+
+    <button class="btn" id="mic-btn" style="background:#00b894; width:100%; font-size:16px; padding:14px;" onclick="listenAndRepeat()">🎤 माइक दबाएं और बोलें</button>
+    
+    <div class="grid-2" style="margin-top:10px;">
+      <button class="btn" style="background:#6c5ce7;" onclick="catSpeak('नमस्ते! मैं प्यारी बिल्ली हूँ!')">👋 नमस्ते बोलो</button>
+      <button class="btn" style="background:#e17055;" onclick="catSpeak('हा हा हा! मुझे गुदगुदी हो रही है!')">😂 गुदगुदी करो</button>
+    </div>
+  </div>
+
+  <!-- 3. ACTION WORDS ANIMATED VIDEO & INTERACTIVE CARDS -->
+  <div id="sec-act" class="card" style="display:none;">
+    <h3 style="margin:0 0 6px; color:#0984e3;">🏃 Action Words (बोल-बोल कर सीखें)</h3>
+    <div class="video-box" style="margin-top:6px;">
+      <iframe src="https://youtube.com" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+    <p style="font-size:13px; font-weight:bold; color:#d63031; margin:10px 0 4px;">👇 किसी भी बच्चे पर टच करें, वह बोलकर सिखाएगा:</p>
+    <div class="act-grid" id="act-grid"></div>
+  </div>
+
+<script>
+  function showTab(name, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    ['royal', 'cat', 'act'].forEach(id => document.getElementById('sec-' + id).style.display = (id === name) ? 'block' : 'none');
+  }
+
+  const idxMap = {};
+  function chg(id, arr) {
+    idxMap[id] = ((idxMap[id] || 0) + 1) % arr.length;
+    document.getElementById(id).innerText = arr[idxMap[id]];
+  }
+
+  function startRoyalDance() {
+    document.getElementById('couple').classList.add('dancing');
+    document.getElementById('dance-vid-wrap').style.display = 'block';
+    document.getElementById('dance-frame').src = "https://youtube.com";
+    speakHindi("वाह! राजकुमारी सौम्या और राजकुमार विकास बहुत सुंदर लग रहे हैं। अब दोनों डांस कर रहे हैं!");
+  }
+
+  function speakHindi(text, pitch = 1.15) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const voices = window.speechSynthesis.getVoices();
+    const v = voices.find(x => x.lang.includes('hi-IN')) || voices.find(x => x.lang.includes('en-IN'));
+    if (v) u.voice = v;
+    u.lang = 'hi-IN';
+    u.rate = 0.9;
+    u.pitch = pitch;
+    window.speechSynthesis.speak(u);
+  }
+
+  function catSpeak(text) {
+    const face = document.getElementById('cat-face');
+    const box = document.getElementById('cat-box');
+    document.getElementById('cat-speech').innerText = "🐱: " + text;
+    face.innerText = "😹";
+    box.classList.add('cat-talking');
+    speakHindi(text, 1.45);
+    setTimeout(() => { face.innerText = "🐱"; box.classList.remove('cat-talking'); }, 2500);
+  }
+
+  function listenAndRepeat() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      catSpeak("म्याऊँ! आपके फ़ोन में माइक सपोर्ट नहीं है, नीचे दिए बटन दबाएं!");
+      return;
+    }
+    const rec = new SpeechRec();
+    rec.lang = 'hi-IN';
+    const btn = document.getElementById('mic-btn');
+    btn.innerText = "👂 बिल्ली सुन रही है... बोलिए!";
+    btn.style.background = "#d63031";
+    document.getElementById('cat-face').innerText = "😺";
+rec.onresult = function(e) {
+const spoken = e.results[0][0].transcript;
+btn.innerText = "🎤 माइक दबाएं और बोलें";
+btn.style.background = "#00b894";
+catSpeak(spoken);
+};
+rec.onerror = function() {
+btn.innerText = "🎤 माइक दबाएं और बोलें";
+btn.style.background = "#00b894";
+catSpeak("म्याऊँ! सुनाई नहीं दिया, फिर से बोलो!");
+};
+rec.start();
+}
+const actions = [
+{ e: "🏃", en: "Run", hi: "रन मतलब दौड़ना!" },
+{ e: "🦘", en: "Jump", hi: "जम्प मतलब कूदना!" },
+{ e: "🚶", en: "Walk", hi: "वॉक मतलब चलना!" },
+{ e: "😴", en: "Sleep", hi: "स्लीप मतलब सोना!" },
+{ e: "🍽️", en: "Eat", hi: "ईट मतलब खाना!" },
+{ e: "🥤", en: "Drink", hi: "ड्रिंक मतलब पीना!" },
+{ e: "📖", en: "Read", hi: "रीड मतलब पढ़ना!" },
+{ e: "✍️", en: "Write", hi: "राइट मतलब लिखना!" },
+{ e: "🧸", en: "Play", hi: "प्ले मतलब खेलना!" },
+{ e: "🤔", en: "Think", hi: "थिंक मतलब सोचना!" },
+{ e: "🗣️", en: "Talk", hi: "टॉक मतलब बात करना!" },
+{ e: "👂", en: "Listen", hi: "लिसन मतलब सुनना!" },
+{ e: "👏", en: "Clap", hi: "क्लैप मतलब ताली बजाना!" },
+{ e: "💃", en: "Dance", hi: "डांस मतलब नाचना!" },
+{ e: "🫸", en: "Push", hi: "पुश मतलब धक्का देना!" },
+{ e: "🫷", en: "Pull", hi: "पुल मतलब खींचना!" }
+];
+const grid = document.getElementById('act-grid');
+actions.forEach(a => {
+const div = document.createElement('div');
+div.className = 'act-item';
+div.innerHTML = '<div style="font-size:30px;">${a.e}</div><div style="font-weight:bold;font-size:11px;color:#2d3436;">${a.en}</div>;
+div.onclick = () => speakHindi(a.en + "... " + a.hi, 1.1);
+grid.appendChild(div);
+});
+  </script>
+</body>
+</html>
