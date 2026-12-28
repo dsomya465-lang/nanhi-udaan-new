@@ -213,3 +213,18 @@ button:focus-visible {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Eye Protection gentle blue-light filter mode */
+.eye-protect-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: rgba(255, 193, 99, 0.22);
+  mix-blend-mode: multiply;
+  transition: opacity 220ms ease;
+}
+
+html.eye-protect body {
+  filter: brightness(0.95) contrast(0.96) sepia(0.08);
+}

@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { AutoPlayItem, Lang } from '../types';
 
 let cachedVoices: SpeechSynthesisVoice[] = [];
+let activeUtterance: SpeechSynthesisUtterance | null = null;
+let globalSpeechToken = 0;
 
 function loadVoices(): SpeechSynthesisVoice[] {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
@@ -54,7 +56,50 @@ export function pickBestVoice(targetLang: Lang): SpeechSynthesisVoice | null {
   return best;
 }
 
+function splitIntoChunks(text: string, maxLen = 160): string[] {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (!clean) return [];
+  if (clean.length <= maxLen) return [clean];
+
+  // Prefer splitting on sentence boundaries (Hindi danda, period, question, exclamation)
+  const sentences = clean.split(/(?<=[।.!?])\s+/);
+  const chunks: string[] = [];
+  let current = '';
+
+  for (const s of sentences) {
+    const part = s.trim();
+    if (!part) continue;
+    if (part.length > maxLen) {
+      if (current) {
+        chunks.push(current);
+        current = '';
+      }
+      // Fallback split on commas or spaces
+      const words = part.split(/\s+/);
+      let buf = '';
+      for (const w of words) {
+        if ((buf + ' ' + w).trim().length > maxLen) {
+          if (buf) chunks.push(buf.trim());
+          buf = w;
+        } else {
+          buf = buf ? `${buf} ${w}` : w;
+        }
+      }
+      if (buf) chunks.push(buf.trim());
+    } else if ((current + ' ' + part).trim().length > maxLen) {
+      if (current) chunks.push(current);
+      current = part;
+    } else {
+      current = current ? `${current} ${part}` : part;
+    }
+  }
+  if (current) chunks.push(current);
+  return chunks;
+}
+
 export function stopSpeaking(): void {
+  globalSpeechToken += 1;
+  activeUtterance = null;
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     try {
       window.speechSynthesis.cancel();
@@ -69,47 +114,90 @@ export function speakText(
   lang: Lang,
   hooks?: { onStart?: () => void; onEnd?: () => void; rate?: number; pitch?: number }
 ): void {
-  const clean = text.trim();
-  if (!clean || typeof window === 'undefined' || !('speechSynthesis' in window)) {
+  const chunks = splitIntoChunks(text);
+  if (chunks.length === 0 || typeof window === 'undefined' || !('speechSynthesis' in window)) {
     hooks?.onEnd?.();
     return;
   }
 
+  const myToken = ++globalSpeechToken;
+  const wasBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
   try {
     if (window.speechSynthesis.paused) {
       window.speechSynthesis.resume();
     }
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(clean);
-    const chosenVoice = pickBestVoice(lang);
-    utterance.lang = chosenVoice?.lang || (lang === 'hi' ? 'hi-IN' : 'en-IN');
-    if (chosenVoice) utterance.voice = chosenVoice;
-    // User spec: slightly slower rate (0.85 - 0.90) and natural pitch (1.05)
-    utterance.rate = hooks?.rate ?? (lang === 'hi' ? 0.86 : 0.88);
-    utterance.pitch = hooks?.pitch ?? 1.05;
-    utterance.volume = 1;
-
-    let ended = false;
-    const finish = () => {
-      if (ended) return;
-      ended = true;
-      hooks?.onEnd?.();
-    };
-
-    utterance.onstart = () => hooks?.onStart?.();
-    utterance.onend = finish;
-    utterance.onerror = finish;
-
-    window.speechSynthesis.speak(utterance);
+    if (wasBusy) {
+      window.speechSynthesis.cancel();
+    }
   } catch {
-    hooks?.onEnd?.();
+    // Ignore restricted synthesis errors
+  }
+
+  const speakChunk = (chunkIdx: number) => {
+    if (myToken !== globalSpeechToken) return;
+    if (chunkIdx >= chunks.length) {
+      activeUtterance = null;
+      hooks?.onEnd?.();
+      return;
+    }
+
+    const chunk = chunks[chunkIdx];
+    try {
+      const utterance = new SpeechSynthesisUtterance(chunk);
+      const chosenVoice = pickBestVoice(lang);
+      utterance.lang = chosenVoice?.lang || (lang === 'hi' ? 'hi-IN' : 'en-IN');
+      if (chosenVoice) utterance.voice = chosenVoice;
+      // Slightly slower rate (0.85 - 0.90) and warm natural pitch (1.05) for clarity
+      utterance.rate = hooks?.rate ?? (lang === 'hi' ? 0.86 : 0.88);
+      utterance.pitch = hooks?.pitch ?? 1.05;
+      utterance.volume = 1;
+
+      // Pin active utterance so Chromium never garbage-collects it mid-speech
+      activeUtterance = utterance;
+
+      let finished = false;
+      const doneChunk = () => {
+        if (finished || myToken !== globalSpeechToken) return;
+        finished = true;
+        window.setTimeout(() => speakChunk(chunkIdx + 1), chunkIdx + 1 < chunks.length ? 90 : 0);
+      };
+
+      utterance.onstart = () => {
+        if (chunkIdx === 0 && myToken === globalSpeechToken) {
+          hooks?.onStart?.();
+        }
+      };
+      utterance.onend = doneChunk;
+      utterance.onerror = (ev) => {
+        if (myToken !== globalSpeechToken) return;
+        // Ignore cancel/interrupt emitted by our own teardown
+        if (ev.error === 'canceled' || ev.error === 'interrupted') return;
+        doneChunk();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      if (myToken === globalSpeechToken) {
+        activeUtterance = null;
+        hooks?.onEnd?.();
+      }
+    }
+  };
+
+  // Give Chromium/Android WebView a tiny breath after cancel() so the next utterance isn't dropped
+  if (wasBusy) {
+    window.setTimeout(() => speakChunk(0), 65);
+  } else {
+    speakChunk(0);
   }
 }
 
 export function playChime(type: 'tap' | 'correct' | 'wrong' | 'win' = 'tap'): void {
   if (typeof window === 'undefined') return;
   try {
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
     const now = ctx.currentTime;
@@ -147,6 +235,9 @@ export function useAutoPlay(defaultLang: Lang) {
   const timerRef = useRef<number | null>(null);
   const keepAliveRef = useRef<number | null>(null);
   const onFinishRef = useRef<(() => void) | null>(null);
+  const itemsRef = useRef<AutoPlayItem[]>([]);
+  const currentIdxRef = useRef(0);
+  const shouldLoopRef = useRef(false);
 
   const clearKeepAlive = () => {
     if (keepAliveRef.current !== null) {
@@ -155,20 +246,28 @@ export function useAutoPlay(defaultLang: Lang) {
     }
   };
 
-  const stop = useCallback(() => {
-    runIdRef.current += 1;
-    clearKeepAlive();
+  const clearTimer = () => {
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
       timerRef.current = null;
     }
+  };
+
+  const internalStop = useCallback((notifyFinish: boolean) => {
+    runIdRef.current += 1;
+    clearKeepAlive();
+    clearTimer();
     stopSpeaking();
     setIsPlaying(false);
     setActiveId(null);
     const cb = onFinishRef.current;
     onFinishRef.current = null;
-    cb?.();
+    if (notifyFinish) cb?.();
   }, []);
+
+  const stop = useCallback(() => {
+    internalStop(true);
+  }, [internalStop]);
 
   const start = useCallback(
     (
@@ -177,14 +276,17 @@ export function useAutoPlay(defaultLang: Lang) {
       onFinish?: () => void,
       options?: { loop?: boolean }
     ) => {
-      stop();
+      // Do NOT fire previous onFinish when restarting/jumping so playScope never flickers to null
+      internalStop(false);
       if (!items.length) return;
+
+      itemsRef.current = items;
+      shouldLoopRef.current = Boolean(options?.loop);
       onFinishRef.current = onFinish ?? null;
-      const shouldLoop = Boolean(options?.loop);
       const myRun = ++runIdRef.current;
       setIsPlaying(true);
 
-      // Keep Chromium/Android WebView speechSynthesis awake during long non-stop playback
+      // Keep Chromium / Android WebView speechSynthesis awake during marathon nonstop sessions
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         keepAliveRef.current = window.setInterval(() => {
           if (runIdRef.current !== myRun) {
@@ -203,12 +305,15 @@ export function useAutoPlay(defaultLang: Lang) {
 
       const step = (idx: number) => {
         if (runIdRef.current !== myRun) return;
+        const list = itemsRef.current;
         let currentIdx = idx;
-        if (currentIdx >= items.length) {
-          if (shouldLoop) {
-            currentIdx = 0; // Non-stop: smoothly restart at Folder 1!
+
+        if (currentIdx >= list.length) {
+          if (shouldLoopRef.current) {
+            currentIdx = 0; // Nonstop: wrap cleanly back to Folder 1!
           } else {
             clearKeepAlive();
+            clearTimer();
             setIsPlaying(false);
             setActiveId(null);
             const cb = onFinishRef.current;
@@ -217,30 +322,37 @@ export function useAutoPlay(defaultLang: Lang) {
             return;
           }
         }
-        const item = items[currentIdx];
+
+        currentIdxRef.current = currentIdx;
+        const item = list[currentIdx];
         setActiveId(item.id);
         item.onSelect?.();
 
         requestAnimationFrame(() => {
-          const el = document.querySelector(`[data-ap-id="${CSS.escape(item.id)}"]`);
-          el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          try {
+            const el = document.querySelector(`[data-ap-id="${CSS.escape(item.id)}"]`);
+            el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          } catch {
+            // Ignore scroll errors
+          }
         });
 
         let advanced = false;
         const advance = () => {
           if (advanced || runIdRef.current !== myRun) return;
           advanced = true;
-          if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-          timerRef.current = window.setTimeout(() => step(currentIdx + 1), 420);
+          clearTimer();
+          timerRef.current = window.setTimeout(() => step(currentIdx + 1), 380);
         };
 
-        // Safety fallback so sequence NEVER stalls even if a mobile browser drops onend
-        const estDurationMs = Math.max(4200, Math.min(18000, item.text.length * 130));
+        // Generous fallback timeout proportional to chunk count so long stories finish naturally
+        // yet playback NEVER gets permanently stuck if a mobile browser drops onend
+        const estDurationMs = Math.max(4800, Math.min(45000, item.text.length * 145));
         timerRef.current = window.setTimeout(advance, estDurationMs);
 
         speakText(item.text, item.lang ?? defaultLang, {
           onEnd: () => {
-            if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+            clearTimer();
             advance();
           },
         });
@@ -248,12 +360,12 @@ export function useAutoPlay(defaultLang: Lang) {
 
       step(startIndex);
     },
-    [defaultLang, stop]
+    [defaultLang, internalStop]
   );
 
   const speakOne = useCallback(
     (id: string, text: string, lang?: Lang, onDone?: () => void) => {
-      stop();
+      internalStop(true);
       const myRun = ++runIdRef.current;
       onFinishRef.current = onDone ?? null;
       setActiveId(id);
@@ -269,10 +381,10 @@ export function useAutoPlay(defaultLang: Lang) {
         },
       });
     },
-    [defaultLang, stop]
+    [defaultLang, internalStop]
   );
 
-  useEffect(() => stop, [stop]);
+  useEffect(() => () => internalStop(false), [internalStop]);
 
   return { activeId, isPlaying, start, stop, speakOne };
 }

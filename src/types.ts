@@ -9,6 +9,12 @@ export type FolderId =
   | 'india-symbols'
   | 'body-safety'
   | 'helpers'
+  | 'writing-pad'
+  | 'world-flags'
+  | 'nature-world'
+  | 'animals-homes'
+  | 'science-weather'
+  | 'safety-transport'
   | 'scanner'
   | 'parent'
   | 'copy-cat';

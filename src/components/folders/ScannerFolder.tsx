@@ -21,9 +21,14 @@ interface ScanAnswer {
 interface ScannerFolderProps {
   lang: Lang;
   onSpeakOne: (id: string, text: string, itemLang?: Lang) => void;
+  suppressStopOnUnmount?: boolean;
 }
 
-export function ScannerFolder({ lang, onSpeakOne }: ScannerFolderProps) {
+export function ScannerFolder({
+  lang,
+  onSpeakOne,
+  suppressStopOnUnmount = false,
+}: ScannerFolderProps) {
   const isHi = lang === 'hi';
   const [question, setQuestion] = useState('');
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -47,10 +52,17 @@ export function ScannerFolder({ lang, onSpeakOne }: ScannerFolderProps) {
     setCameraOpen(false);
   }, []);
 
+  const suppressRef = useRef(suppressStopOnUnmount);
+  useEffect(() => {
+    suppressRef.current = suppressStopOnUnmount;
+  }, [suppressStopOnUnmount]);
+
   useEffect(() => {
     return () => {
       stopCamera();
-      stopSpeaking();
+      if (!suppressRef.current) {
+        stopSpeaking();
+      }
     };
   }, [stopCamera]);
 

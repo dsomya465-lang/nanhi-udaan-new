@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { SkipForward, Square, Volume2 } from 'lucide-react';
 import type { AutoPlayItem, FolderId, FolderMeta, Lang } from './types';
 import { Header } from './components/Header';
 import { SafeImage } from './components/SafeImage';
@@ -12,6 +13,12 @@ import { MathsGameFolder } from './components/folders/MathsGameFolder';
 import { IndiaSymbolsFolder, type IndiaTab } from './components/folders/IndiaSymbolsFolder';
 import { BodySafetyFolder, type BodyTab } from './components/folders/BodySafetyFolder';
 import { HelpersFolder } from './components/folders/HelpersFolder';
+import { WritingPadFolder } from './components/folders/WritingPadFolder';
+import { WorldFlagsFolder, type WorldTab } from './components/folders/WorldFlagsFolder';
+import { NatureWorldFolder, type NatureTab } from './components/folders/NatureWorldFolder';
+import { AnimalsHomesFolder } from './components/folders/AnimalsHomesFolder';
+import { ScienceWeatherFolder, type ScienceTab } from './components/folders/ScienceWeatherFolder';
+import { SafetyTransportFolder, type SafetyTransportTab } from './components/folders/SafetyTransportFolder';
 import { ScannerFolder } from './components/folders/ScannerFolder';
 import { ParentZoneFolder } from './components/folders/ParentZoneFolder';
 import { CopyCatFolder } from './components/folders/CopyCatFolder';
@@ -33,11 +40,36 @@ import {
 } from './data/basicsData';
 import { getEnglishNumberWord, getTableSpeakText, HI_NUMBERS } from './data/mathsData';
 import { INDIA_STATES, NATIONAL_SYMBOLS } from './data/indiaData';
-import { BODY_PARTS, SAFETY_STEPS, TOUCH_LESSONS } from './data/bodySafetyData';
+import {
+  BODY_PARTS,
+  BODY_RULES_EXTRA,
+  SAFETY_STEPS,
+  SECRETS_VS_SURPRISES,
+  TOUCH_EXAMPLES,
+  TOUCH_LESSONS,
+  TRUSTED_CIRCLE,
+} from './data/bodySafetyData';
 import { HELPERS_LIST } from './data/helpersData';
+import { CONTINENTS, OCEANS, WORLD_FLAGS } from './data/worldData';
+import { BIRDS, FLOWERS, PLANTS_TREES, VEGETABLES } from './data/natureData';
+import { ANIMALS_HOMES } from './data/animalsHomesData';
+import {
+  DAY_NIGHT,
+  DAYS_MONTHS_DIRECTIONS,
+  ELEMENTS_FIVE,
+  SEASONS,
+  TASTES_SIX,
+} from './data/scienceWeatherData';
+import {
+  HYGIENE_RULES,
+  SAFETY_RULES,
+  TRAFFIC_RULES,
+  TRANSPORT_LIST,
+} from './data/safetyTransportData';
 import { PARENT_TIPS, type ParentCategoryId } from './data/parentData';
 
 const LANG_KEY = 'nanhi_udaan_lang_v2';
+const EYE_PROTECT_KEY = 'nanhi_udaan_eye_protect_v1';
 
 const FOLDERS: FolderMeta[] = [
   {
@@ -137,6 +169,78 @@ const FOLDERS: FolderMeta[] = [
     lipColor: '#c7d2fe',
   },
   {
+    id: 'writing-pad',
+    title: { en: 'Magic Writing Pad', hi: 'जादुई राइटिंग पैड' },
+    subtitle: {
+      en: 'Draw, Paint & Trace ABC / कखग / 123',
+      hi: 'लिखें, चित्र बनाएँ और ट्रेस करें',
+    },
+    cover: '/src/assets/images/writing_pad_3d_banner_1798487449171.jpg',
+    accent: '#9333ea',
+    tintBg: '#faf5ff',
+    lipColor: '#e9d5ff',
+  },
+  {
+    id: 'world-flags',
+    title: { en: 'Flags, Continents & Oceans', hi: 'झंडे, महाद्वीप व महासागर' },
+    subtitle: {
+      en: 'World Flags, 7 Continents & 5 Oceans',
+      hi: 'देशों के झंडे, 7 महाद्वीप और 5 महासागर',
+    },
+    cover: '/src/assets/images/world_continents_3d_banner_1798487451838.jpg',
+    accent: '#2563eb',
+    tintBg: '#eff6ff',
+    lipColor: '#bfdbfe',
+  },
+  {
+    id: 'nature-world',
+    title: { en: 'Nature World', hi: 'प्रकृति की दुनिया' },
+    subtitle: {
+      en: 'Plants & Trees, Flowers, Vegetables & Birds',
+      hi: 'पौधे व पेड़, फूल, सब्ज़ियाँ और पक्षी',
+    },
+    cover: '/src/assets/images/nature_world_3d_banner_1798487451161.jpg',
+    accent: '#059669',
+    tintBg: '#ecfdf5',
+    lipColor: '#a7f3d0',
+  },
+  {
+    id: 'animals-homes',
+    title: { en: 'Animals, Babies & Homes', hi: 'जानवर, बच्चे व घर' },
+    subtitle: {
+      en: 'Animals, Their Young Ones, Homes & Sounds',
+      hi: 'जानवर, उनके बच्चे, रहने की जगह और आवाज़',
+    },
+    cover: '/src/assets/images/animals_babies_3d_banner_1798487450486.jpg',
+    accent: '#d97706',
+    tintBg: '#fffbeb',
+    lipColor: '#fde68a',
+  },
+  {
+    id: 'science-weather',
+    title: { en: 'Day, Seasons & Tastes', hi: 'दिन, ऋतुएँ, तत्व व स्वाद' },
+    subtitle: {
+      en: 'Day/Night, Seasons, 5 Elements, 6 Tastes & Days',
+      hi: 'दिन-रात, मौसम, आग-पानी, 6 स्वाद, दिन-महीने',
+    },
+    cover: '/src/assets/images/seasons_weather_3d_banner_1798487450597.jpg',
+    accent: '#0284c7',
+    tintBg: '#f0f9ff',
+    lipColor: '#bae6fd',
+  },
+  {
+    id: 'safety-transport',
+    title: { en: 'Hygiene, Safety & Transport', hi: 'स्वच्छता, सुरक्षा व यातायात' },
+    subtitle: {
+      en: 'Hygiene, Traffic, Safety & Sea/Land/Air Rides',
+      hi: 'सफ़ाई, ट्रैफ़िक, सुरक्षा व समुद्री यातायात',
+    },
+    cover: '/src/assets/images/sea_transport_3d_banner_1798487452522.jpg',
+    accent: '#0f766e',
+    tintBg: '#f0fdfa',
+    lipColor: '#99f6e4',
+  },
+  {
     id: 'scanner',
     title: { en: 'AI Question Scanner', hi: 'सवाल स्कैन करें' },
     subtitle: {
@@ -183,6 +287,11 @@ const FOLDER_PLAYABLE = new Set<FolderId>([
   'india-symbols',
   'body-safety',
   'helpers',
+  'world-flags',
+  'nature-world',
+  'animals-homes',
+  'science-weather',
+  'safety-transport',
   'parent',
 ]);
 
@@ -195,6 +304,13 @@ export default function App() {
       return 'en';
     }
   });
+  const [eyeProtect, setEyeProtect] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(EYE_PROTECT_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
   const [openFolder, setOpenFolder] = useState<FolderId | null>(null);
   const [kwTab, setKwTab] = useState<KwTab>('dashavatar');
   const [hindiTab, setHindiTab] = useState<HindiTab>('swar');
@@ -202,6 +318,10 @@ export default function App() {
   const [tableNum, setTableNum] = useState<number>(2);
   const [indiaTab, setIndiaTab] = useState<IndiaTab>('map');
   const [bodyTab, setBodyTab] = useState<BodyTab>('parts');
+  const [worldTab, setWorldTab] = useState<WorldTab>('flags');
+  const [natureTab, setNatureTab] = useState<NatureTab>('trees');
+  const [scienceTab, setScienceTab] = useState<ScienceTab>('day-night');
+  const [safetyTransportTab, setSafetyTransportTab] = useState<SafetyTransportTab>('hygiene');
   const [parentCat, setParentCat] = useState<ParentCategoryId>('all');
   const [playScope, setPlayScope] = useState<'full' | 'folder' | null>(null);
 
@@ -211,6 +331,15 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('eye-protect', eyeProtect);
+    try {
+      localStorage.setItem(EYE_PROTECT_KEY, eyeProtect ? '1' : '0');
+    } catch {
+      // Ignore storage errors
+    }
+  }, [eyeProtect]);
 
   useEffect(() => {
     if (!isPlaying) setPlayScope(null);
@@ -457,12 +586,274 @@ export default function App() {
             },
           })
         );
+        TOUCH_EXAMPLES.forEach((ex) =>
+          items.push({
+            id: ex.id,
+            text: isHi ? `${ex.title.hi}। ${ex.desc.hi}` : `${ex.title.en}. ${ex.desc.en}`,
+            onSelect: () => {
+              setOpenFolder('body-safety');
+              setBodyTab('touch');
+            },
+          })
+        );
+        BODY_RULES_EXTRA.forEach((rule) =>
+          items.push({
+            id: rule.id,
+            text: isHi ? `${rule.title.hi}। ${rule.desc.hi}` : `${rule.title.en}. ${rule.desc.en}`,
+            onSelect: () => {
+              setOpenFolder('body-safety');
+              setBodyTab('touch');
+            },
+          })
+        );
+        SECRETS_VS_SURPRISES.forEach((sec) =>
+          items.push({
+            id: sec.id,
+            text: isHi
+              ? `${sec.title.hi}। ${sec.meaning.hi} ${sec.example.hi}`
+              : `${sec.title.en}. ${sec.meaning.en} ${sec.example.en}`,
+            onSelect: () => {
+              setOpenFolder('body-safety');
+              setBodyTab('touch');
+            },
+          })
+        );
+        TRUSTED_CIRCLE.forEach((person) =>
+          items.push({
+            id: person.id,
+            text: isHi ? `${person.name.hi}। ${person.role.hi}` : `${person.name.en}. ${person.role.en}`,
+            onSelect: () => {
+              setOpenFolder('body-safety');
+              setBodyTab('touch');
+            },
+          })
+        );
       } else if (folderId === 'helpers') {
         HELPERS_LIST.forEach((h) =>
           items.push({
             id: h.id,
             text: isHi ? `${h.sentence.hi}। ${h.work.hi}` : `${h.sentence.en} ${h.work.en}`,
             onSelect: () => setOpenFolder('helpers'),
+          })
+        );
+      } else if (folderId === 'world-flags') {
+        WORLD_FLAGS.forEach((f) =>
+          items.push({
+            id: f.id,
+            text: isHi
+              ? `${f.country.hi}। राजधानी ${f.capital.hi}। महाद्वीप ${f.continent.hi}। ${f.fact.hi}`
+              : `${f.country.en}. Capital ${f.capital.en}. Continent ${f.continent.en}. ${f.fact.en}`,
+            onSelect: () => {
+              setOpenFolder('world-flags');
+              setWorldTab('flags');
+            },
+          })
+        );
+        CONTINENTS.forEach((c) =>
+          items.push({
+            id: c.id,
+            text: isHi
+              ? `${c.name.hi}। ${c.nickname.hi}। ${c.fact.hi}`
+              : `${c.name.en}. ${c.nickname.en}. ${c.fact.en}`,
+            onSelect: () => {
+              setOpenFolder('world-flags');
+              setWorldTab('continents');
+            },
+          })
+        );
+        OCEANS.forEach((o) =>
+          items.push({
+            id: o.id,
+            text: isHi
+              ? `${o.name.hi}। ${o.sizeNote.hi}। ${o.fact.hi}`
+              : `${o.name.en}. ${o.sizeNote.en}. ${o.fact.en}`,
+            onSelect: () => {
+              setOpenFolder('world-flags');
+              setWorldTab('oceans');
+            },
+          })
+        );
+      } else if (folderId === 'nature-world') {
+        PLANTS_TREES.forEach((n) =>
+          items.push({
+            id: n.id,
+            text: isHi ? `${n.name.hi}। ${n.fact.hi}` : `${n.name.en}. ${n.fact.en}`,
+            onSelect: () => {
+              setOpenFolder('nature-world');
+              setNatureTab('trees');
+            },
+          })
+        );
+        FLOWERS.forEach((n) =>
+          items.push({
+            id: n.id,
+            text: isHi ? `${n.name.hi}। ${n.fact.hi}` : `${n.name.en}. ${n.fact.en}`,
+            onSelect: () => {
+              setOpenFolder('nature-world');
+              setNatureTab('flowers');
+            },
+          })
+        );
+        VEGETABLES.forEach((n) =>
+          items.push({
+            id: n.id,
+            text: isHi ? `${n.name.hi}। ${n.fact.hi}` : `${n.name.en}. ${n.fact.en}`,
+            onSelect: () => {
+              setOpenFolder('nature-world');
+              setNatureTab('vegetables');
+            },
+          })
+        );
+        BIRDS.forEach((n) =>
+          items.push({
+            id: n.id,
+            text: isHi ? `${n.name.hi}। ${n.fact.hi}` : `${n.name.en}. ${n.fact.en}`,
+            onSelect: () => {
+              setOpenFolder('nature-world');
+              setNatureTab('birds');
+            },
+          })
+        );
+      } else if (folderId === 'animals-homes') {
+        ANIMALS_HOMES.forEach((item) =>
+          items.push({
+            id: item.id,
+            text: isHi
+              ? `${item.animal.hi}। बच्चा: ${item.baby.hi}। घर: ${item.home.hi}। आवाज़: ${item.sound.hi}`
+              : `${item.animal.en}. Baby: ${item.baby.en}. Home: ${item.home.en}. Sound: ${item.sound.en}.`,
+            onSelect: () => setOpenFolder('animals-homes'),
+          })
+        );
+      } else if (folderId === 'science-weather') {
+        DAY_NIGHT.forEach((item) =>
+          items.push({
+            id: item.id,
+            text: isHi
+              ? `${item.title.hi}। ${item.subtitle ? item.subtitle.hi + '। ' : ''}${item.desc.hi}`
+              : `${item.title.en}. ${item.subtitle ? item.subtitle.en + '. ' : ''}${item.desc.en}`,
+            onSelect: () => {
+              setOpenFolder('science-weather');
+              setScienceTab('day-night');
+            },
+          })
+        );
+        SEASONS.forEach((item) =>
+          items.push({
+            id: item.id,
+            text: isHi
+              ? `${item.title.hi}। ${item.subtitle ? item.subtitle.hi + '। ' : ''}${item.desc.hi}`
+              : `${item.title.en}. ${item.subtitle ? item.subtitle.en + '. ' : ''}${item.desc.en}`,
+            onSelect: () => {
+              setOpenFolder('science-weather');
+              setScienceTab('seasons');
+            },
+          })
+        );
+        ELEMENTS_FIVE.forEach((item) =>
+          items.push({
+            id: item.id,
+            text: isHi
+              ? `${item.title.hi}। ${item.subtitle ? item.subtitle.hi + '। ' : ''}${item.desc.hi}`
+              : `${item.title.en}. ${item.subtitle ? item.subtitle.en + '. ' : ''}${item.desc.en}`,
+            onSelect: () => {
+              setOpenFolder('science-weather');
+              setScienceTab('elements');
+            },
+          })
+        );
+        TASTES_SIX.forEach((item) =>
+          items.push({
+            id: item.id,
+            text: isHi
+              ? `${item.title.hi}। ${item.subtitle ? item.subtitle.hi + '। ' : ''}${item.desc.hi}`
+              : `${item.title.en}. ${item.subtitle ? item.subtitle.en + '. ' : ''}${item.desc.en}`,
+            onSelect: () => {
+              setOpenFolder('science-weather');
+              setScienceTab('tastes');
+            },
+          })
+        );
+        DAYS_MONTHS_DIRECTIONS.days.forEach((d) =>
+          items.push({
+            id: `day-${d.en}`,
+            text: isHi ? d.hi : d.en,
+            onSelect: () => {
+              setOpenFolder('science-weather');
+              setScienceTab('calendar');
+            },
+          })
+        );
+        DAYS_MONTHS_DIRECTIONS.months.forEach((m) =>
+          items.push({
+            id: `mon-${m.num}`,
+            text: isHi ? `${m.num}. ${m.hi} (${m.season.hi})` : `${m.num}. ${m.en} (${m.season.en})`,
+            onSelect: () => {
+              setOpenFolder('science-weather');
+              setScienceTab('calendar');
+            },
+          })
+        );
+        DAYS_MONTHS_DIRECTIONS.directions.forEach((dir) =>
+          items.push({
+            id: dir.id,
+            text: isHi ? `${dir.title.hi}। ${dir.desc.hi}` : `${dir.title.en}. ${dir.desc.en}`,
+            onSelect: () => {
+              setOpenFolder('science-weather');
+              setScienceTab('calendar');
+            },
+          })
+        );
+        DAYS_MONTHS_DIRECTIONS.colors.forEach((col) =>
+          items.push({
+            id: col.id,
+            text: isHi
+              ? `${col.name.hi}, जैसे ${col.example.hi}`
+              : `${col.name.en}, like ${col.example.en}`,
+            onSelect: () => {
+              setOpenFolder('science-weather');
+              setScienceTab('calendar');
+            },
+          })
+        );
+      } else if (folderId === 'safety-transport') {
+        HYGIENE_RULES.forEach((r) =>
+          items.push({
+            id: r.id,
+            text: isHi ? `${r.title.hi}। ${r.desc.hi}` : `${r.title.en}. ${r.desc.en}`,
+            onSelect: () => {
+              setOpenFolder('safety-transport');
+              setSafetyTransportTab('hygiene');
+            },
+          })
+        );
+        TRAFFIC_RULES.forEach((r) =>
+          items.push({
+            id: r.id,
+            text: isHi ? `${r.title.hi}। ${r.desc.hi}` : `${r.title.en}. ${r.desc.en}`,
+            onSelect: () => {
+              setOpenFolder('safety-transport');
+              setSafetyTransportTab('traffic');
+            },
+          })
+        );
+        SAFETY_RULES.forEach((r) =>
+          items.push({
+            id: r.id,
+            text: isHi ? `${r.title.hi}। ${r.desc.hi}` : `${r.title.en}. ${r.desc.en}`,
+            onSelect: () => {
+              setOpenFolder('safety-transport');
+              setSafetyTransportTab('safety');
+            },
+          })
+        );
+        TRANSPORT_LIST.forEach((t) =>
+          items.push({
+            id: t.id,
+            text: isHi ? `${t.name.hi}। ${t.desc.hi}` : `${t.name.en}. ${t.desc.en}`,
+            onSelect: () => {
+              setOpenFolder('safety-transport');
+              setSafetyTransportTab('transport');
+            },
           })
         );
       } else if (folderId === 'parent') {
@@ -540,6 +931,22 @@ export default function App() {
         if (indiaTab === 'symbols') targetPrefix = NATIONAL_SYMBOLS[0]?.id ?? '';
       } else if (folderId === 'body-safety') {
         if (bodyTab === 'touch') targetPrefix = TOUCH_LESSONS[0]?.id ?? '';
+      } else if (folderId === 'world-flags') {
+        if (worldTab === 'continents') targetPrefix = CONTINENTS[0]?.id ?? '';
+        else if (worldTab === 'oceans') targetPrefix = OCEANS[0]?.id ?? '';
+      } else if (folderId === 'nature-world') {
+        if (natureTab === 'flowers') targetPrefix = FLOWERS[0]?.id ?? '';
+        else if (natureTab === 'vegetables') targetPrefix = VEGETABLES[0]?.id ?? '';
+        else if (natureTab === 'birds') targetPrefix = BIRDS[0]?.id ?? '';
+      } else if (folderId === 'science-weather') {
+        if (scienceTab === 'seasons') targetPrefix = SEASONS[0]?.id ?? '';
+        else if (scienceTab === 'elements') targetPrefix = ELEMENTS_FIVE[0]?.id ?? '';
+        else if (scienceTab === 'tastes') targetPrefix = TASTES_SIX[0]?.id ?? '';
+        else if (scienceTab === 'calendar') targetPrefix = `day-${DAYS_MONTHS_DIRECTIONS.days[0]?.en ?? ''}`;
+      } else if (folderId === 'safety-transport') {
+        if (safetyTransportTab === 'traffic') targetPrefix = TRAFFIC_RULES[0]?.id ?? '';
+        else if (safetyTransportTab === 'safety') targetPrefix = SAFETY_RULES[0]?.id ?? '';
+        else if (safetyTransportTab === 'transport') targetPrefix = TRANSPORT_LIST[0]?.id ?? '';
       } else if (folderId === 'parent' && parentCat !== 'all') {
         const firstTip = PARENT_TIPS.find((t) => t.cat === parentCat);
         if (firstTip) targetPrefix = firstTip.id;
@@ -549,7 +956,7 @@ export default function App() {
       const idx = queue.findIndex((item) => item.id === targetPrefix);
       return idx >= 0 ? idx : 0;
     },
-    [bodyTab, hindiTab, indiaTab, kwTab, numTab, parentCat, tableNum]
+    [bodyTab, hindiTab, indiaTab, kwTab, natureTab, numTab, parentCat, safetyTransportTab, scienceTab, tableNum, worldTab]
   );
 
   const handleToggleHeaderPlay = useCallback(() => {
@@ -577,6 +984,19 @@ export default function App() {
     start,
     buildFullAppQueue,
   ]);
+
+  const handleSkipNextFolder = useCallback(() => {
+    const queue = buildFullAppQueue();
+    const curIdx = openFolder ? FOLDERS.findIndex((f) => f.id === openFolder) : -1;
+    const nextFolder = FOLDERS[(curIdx + 1) % FOLDERS.length];
+    const startAt = Math.max(
+      0,
+      queue.findIndex((item) => item.id === `intro-${nextFolder.id}`)
+    );
+    stopBhajanMusic();
+    setPlayScope('full');
+    start(queue, startAt, () => setPlayScope(null), { loop: true });
+  }, [buildFullAppQueue, openFolder, start]);
 
   const handleToggleLang = useCallback(
     (next: Lang) => {
@@ -617,9 +1037,15 @@ export default function App() {
 
   return (
     <div className="nanhi-bg flex min-h-screen flex-col text-[#2b2140]">
+      {eyeProtect && <div className="eye-protect-overlay" aria-hidden="true" />}
       <Header
         lang={lang}
         onToggleLang={handleToggleLang}
+        eyeProtect={eyeProtect}
+        onToggleEyeProtect={() => {
+          playChime('tap');
+          setEyeProtect((prev) => !prev);
+        }}
         activeFolderTitle={
           currentMeta && currentNumber
             ? isHi
@@ -646,12 +1072,45 @@ export default function App() {
               }
             : {
                 en: `Play All (1–${FOLDERS.length})`,
-                hi: `पूरा ऐप (1–${FOLDERS.length})`,
-                shortEn: 'Play All',
-                shortHi: 'सब सुनें',
+                hi: `सब सुनें (1–${FOLDERS.length})`,
+                shortEn: `Play 1–${FOLDERS.length}`,
+                shortHi: `1–${FOLDERS.length}`,
               }
         }
       />
+
+      {playScope === 'full' && isPlaying && currentMeta && currentNumber && (
+        <div className="sticky top-[60px] z-30 border-b border-emerald-200 bg-gradient-to-r from-emerald-50 via-teal-50 to-purple-50 px-3 py-2 shadow-sm sm:px-6">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2 text-xs font-bold text-emerald-900 sm:text-sm">
+              <Volume2 className="h-4 w-4 shrink-0 animate-pulse text-emerald-600" aria-hidden="true" />
+              <span className="truncate">
+                {isHi
+                  ? `नॉन-स्टॉप चल रहा है • फ़ोल्डर ${currentNumber}/${FOLDERS.length}: ${currentMeta.title.hi}`
+                  : `Nonstop Play • Folder ${currentNumber}/${FOLDERS.length}: ${currentMeta.title.en}`}
+              </span>
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onClick={handleSkipNextFolder}
+                className="btn-3d btn-white px-2.5 py-1 text-xs sm:px-3"
+              >
+                <SkipForward className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="hidden sm:inline">{isHi ? 'अगला फ़ोल्डर' : 'Next Folder'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={stopAllMedia}
+                className="btn-3d btn-rose px-2.5 py-1 text-xs sm:px-3"
+              >
+                <Square className="h-3 w-3 fill-current shrink-0" aria-hidden="true" />
+                <span>{isHi ? 'रोकें' : 'Stop'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {!openFolder ? (
@@ -794,7 +1253,53 @@ export default function App() {
             {openFolder === 'helpers' && (
               <HelpersFolder lang={lang} activeId={activeId} onSpeakOne={speakOne} />
             )}
-            {openFolder === 'scanner' && <ScannerFolder lang={lang} onSpeakOne={speakOne} />}
+            {openFolder === 'writing-pad' && <WritingPadFolder lang={lang} />}
+            {openFolder === 'world-flags' && (
+              <WorldFlagsFolder
+                lang={lang}
+                tab={worldTab}
+                onTabChange={setWorldTab}
+                activeId={activeId}
+                onSpeakOne={speakOne}
+              />
+            )}
+            {openFolder === 'nature-world' && (
+              <NatureWorldFolder
+                lang={lang}
+                tab={natureTab}
+                onTabChange={setNatureTab}
+                activeId={activeId}
+                onSpeakOne={speakOne}
+              />
+            )}
+            {openFolder === 'animals-homes' && (
+              <AnimalsHomesFolder lang={lang} activeId={activeId} onSpeakOne={speakOne} />
+            )}
+            {openFolder === 'science-weather' && (
+              <ScienceWeatherFolder
+                lang={lang}
+                tab={scienceTab}
+                onTabChange={setScienceTab}
+                activeId={activeId}
+                onSpeakOne={speakOne}
+              />
+            )}
+            {openFolder === 'safety-transport' && (
+              <SafetyTransportFolder
+                lang={lang}
+                tab={safetyTransportTab}
+                onTabChange={setSafetyTransportTab}
+                activeId={activeId}
+                onSpeakOne={speakOne}
+              />
+            )}
+            {openFolder === 'scanner' && (
+              <ScannerFolder
+                lang={lang}
+                onSpeakOne={speakOne}
+                suppressStopOnUnmount={playScope === 'full'}
+              />
+            )}
             {openFolder === 'parent' && (
               <ParentZoneFolder
                 lang={lang}
