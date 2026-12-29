@@ -1,11 +1,14 @@
 {
+  "id": "/",
   "name": "Nanhi Udaan",
   "short_name": "Nanhi Udaan",
-  "description": "Kids interactive learning app with Hindi Varnamala, stories, mantras, and fun educational activities.",
+  "description": "Kids interactive learning app in Hindi and English with Varnamala, stories, mantras, and fun quizzes.",
   "start_url": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#7c3aed",
+  "categories": ["education", "kids"],
   "icons": [
     {
       "src": "/icon-192(2).png",
@@ -17,7 +20,8 @@
       "src": "/icon-512(2).png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "maskable"
     }
   ]
 }
+
