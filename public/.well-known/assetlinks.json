@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.nanhi_udaan_new.twa",
+        "sha256_cert_fingerprints": ["C1:5E:C1:C3:A6:C0:CF:12:0D:C4:39:5C:EC:29:E0:5C:58:8A:7D:6F:77:A7:E1:2F:39:EB:91:15:93:C6:EB:D1"]
+      }
+    }]
